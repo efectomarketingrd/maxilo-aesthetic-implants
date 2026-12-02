@@ -40,6 +40,8 @@ export default async function LangLayout({ children, params }: { children: React
   return (
     <html lang={lang}>
       <body>
+        {/* Que el navegador no devuelva la página a mitad de camino al recargar (ver ScrollTop). */}
+        <script dangerouslySetInnerHTML={{ __html: "try{history.scrollRestoration='manual'}catch(e){}" }} />
         <ScrollTop />
         {children}
         <Analytics c={{ ...dictionaries[lang as Locale].consent, href: `/${lang}/privacidad` }} />

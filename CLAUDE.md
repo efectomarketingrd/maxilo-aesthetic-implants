@@ -35,6 +35,7 @@ Cada push publica la web en Vercel en ~1 minuto.
 - "Sobre nosotros" no va en la home; Marcas e Instituciones tienen páginas propias.
 - El blog sustituye a "Noticias" (`/noticias` redirige a `/blog`).
 - Cambio de idioma con enlace `<a>` (recarga completa) para que abra arriba de la página.
+- Scroll (2 dic 2026, Omar: al recargar o pulsar Inicio/servicios la página aparecía abajo): `history.scrollRestoration = "manual"` (script al inicio del body en el layout) + `components/ScrollTop.tsx`: al cargar, recargar o pulsar un enlace → arriba (también si el enlace es la misma página); con atrás/adelante → vuelve a la posición guardada (sessionStorage `mx_scroll`); enlaces con # van a su sección.
 - Botón flotante de WhatsApp con animación de pulso.
 
 ## Estructura
