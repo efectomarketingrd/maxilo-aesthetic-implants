@@ -81,7 +81,7 @@ Horario especial sujeto a disponibilidad, sin costo adicional (no se cobra recar
 ## Pendientes (los aporta la doctora / el cliente)
 
 - Sobre nosotros: la doctora pidió NO destacar la odontología (UCE) ni el exequátur ni años de experiencia/residencia; se resalta la especialidad maxilofacial. Foto de la historia: public/brand/dra-historia.jpg (recorte vertical de dra-letrero.jpg). Pendiente: cursos de estética que confirmará la doctora (se añaden a la línea de Formación). Datos: especialidad UASD 2013–2017 con residencia en Hospital Dr. Darío Contreras, tesis PRF 2017, cursos prácticos avanzados (no mencionar "cadáver") con Faces Team y Maxilofacial Dexeus) y membresías CDO, SDIO, SODOCIBUMAX (activa) y SECOM CyC. Pendiente confirmar: AO Foundation (miembro o curso, año). Omar no quiere aparecer en la web como persona (ni como equipo); SÍ va el crédito de la agencia: logo de Efecto Marketing al final del pie ("Diseño y desarrollo web", `public/brand/efecto-marketing.png`, `agency` en `lib/site.ts`; cuando la agencia tenga web, poner su dirección en `agency.url` y el logo pasa a ser enlace).
-- Reseñas reales de pacientes.
+- Reseñas: 4 reseñas reales de Google con texto en la home (2 dic 2026; perfil 5,0 · 5 opiniones, una sin texto). Nombre + inicial, EN/FR traducidas con aviso, enlace "Ver las 5 opiniones en Google" (site.maps). No inventar ni editar reseñas; no usar aggregateRating propio. Al llegar nuevas, añadirlas en `reviews.items` (es/en/fr).
 - Marcas (solo está Germaine de Capuccini) e instituciones.
 - Precios, hoteles y duración del paquete de implantes + estadía.
 - Aprobar la frase "Cada rostro merece un plan pensado solo para él." y la descripción de Platismoplastia.

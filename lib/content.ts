@@ -255,8 +255,16 @@ const es = {
   reviews: {
     eyebrow: "Valoraciones",
     title: "Lo que dicen nuestros pacientes",
-    items: [] as { name: string; text: string; service: string }[],
+    // Reseñas reales de Google (5,0 · 5 opiniones; una sin texto). No editar el contenido.
+    items: [
+      { name: "Christine S.", text: "La primera dentista que pudo atenderme, Celia es súper seria, minuciosa y muy delicada, cuida mucho a sus pacientes, gracias Celia ❤️", note: "" },
+      { name: "Yakeysi D.", text: "Sin duda alguna la mejor doctora que pudo atender a mi niño, muy amable, un servicio increíble.", note: "" },
+      { name: "Francheisli V.", text: "Definitivamente la mejor clínica y la mejor Dra., sin duda alguna. Desde el primer instante el mejor trato y atención siempre.", note: "" },
+      { name: "Marileifi B.", text: "Great service.", note: "" },
+    ] as { name: string; text: string; note: string }[],
     emptyText: "Aquí se mostrarán las reseñas reales de los pacientes.",
+    source: "Reseña de Google",
+    all: "5,0 ★ · Ver las 5 opiniones en Google",
   },
   brands: {
     eyebrow: "Nuestras marcas",
@@ -1206,8 +1214,15 @@ const en: Dict = {
   reviews: {
     eyebrow: "Reviews",
     title: "What our patients say",
-    items: [],
+    items: [
+      { name: "Christine S.", text: "The first dentist who was able to see me. Celia is very serious, thorough and very gentle; she takes great care of her patients. Thank you, Celia ❤️", note: "translated from Spanish" },
+      { name: "Yakeysi D.", text: "Without a doubt the best doctor who could have treated my little boy, very kind, an incredible service.", note: "translated from Spanish" },
+      { name: "Francheisli V.", text: "Definitely the best clinic and the best doctor, no doubt about it. From the very first moment, the best care and attention, always.", note: "translated from Spanish" },
+      { name: "Marileifi B.", text: "Great service.", note: "" },
+    ],
     emptyText: "Real patient reviews will be shown here.",
+    source: "Google review",
+    all: "5.0 ★ · See all 5 reviews on Google",
   },
   brands: {
     eyebrow: "Our brands",
@@ -2156,8 +2171,15 @@ const fr: Dict = {
   reviews: {
     eyebrow: "Avis",
     title: "Ce que disent nos patients",
-    items: [],
+    items: [
+      { name: "Christine S.", text: "La première dentiste qui a pu me recevoir. Celia est très sérieuse, minutieuse et très délicate ; elle prend grand soin de ses patients. Merci Celia ❤️", note: "traduit de l’espagnol" },
+      { name: "Yakeysi D.", text: "Sans aucun doute la meilleure doctoresse qui pouvait soigner mon petit garçon, très aimable, un service incroyable.", note: "traduit de l’espagnol" },
+      { name: "Francheisli V.", text: "Sans aucun doute la meilleure clinique et la meilleure docteure. Dès le premier instant, le meilleur accueil et la meilleure attention, toujours.", note: "traduit de l’espagnol" },
+      { name: "Marileifi B.", text: "Excellent service.", note: "traduit de l’anglais" },
+    ],
     emptyText: "Les avis réels de nos patients apparaîtront ici.",
+    source: "Avis Google",
+    all: "5,0 ★ · Voir les 5 avis sur Google",
   },
   brands: {
     eyebrow: "Nos marques",

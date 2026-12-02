@@ -11,7 +11,7 @@ import FaqList from "@/components/FaqList";
 import ServiceIcon from "@/components/ServiceIcon";
 import { Arrow, Check, Star, WaIcon } from "@/components/Icons";
 import { dictionaries } from "@/lib/content";
-import { waLink, type Locale } from "@/lib/site";
+import { site, waLink, type Locale } from "@/lib/site";
 
 function Head({ eyebrow, title, light = false }: { eyebrow: string; title: string; light?: boolean }) {
   return (
@@ -223,10 +223,15 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                   ))}
                 </div>
                 <blockquote>{r ? r.text : t.reviews.emptyText}</blockquote>
-                <figcaption>{r ? `${r.name} · ${r.service}` : t.pending}</figcaption>
+                <figcaption>{r ? `${r.name} · ${t.reviews.source}${r.note ? ` (${r.note})` : ""}` : t.pending}</figcaption>
               </figure>
             ))}
           </div>
+          <p className="h5-reviews__all">
+            <a href={site.maps} target="_blank" rel="noopener noreferrer" data-track="reviews_google">
+              {t.reviews.all}
+            </a>
+          </p>
         </section>
 
         {/* ───────── CIERRE ───────── */}

@@ -4864,6 +4864,20 @@ p {
   opacity: 0.4;
 }
 
+.h5-reviews__all {
+  margin: 14px 0 0;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 0.86rem;
+}
+
+.h5-reviews__all a {
+  color: var(--gold-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Preguntas */
 .h5-faq__list {
   display: grid;
@@ -5111,7 +5125,7 @@ p {
 
   .h5-reviews {
     grid-auto-flow: row;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     max-width: 1200px;
     margin: 0 auto;
     padding: 4px 32px;
