@@ -8,7 +8,7 @@ import CtaCard from "@/components/CtaCard";
 import InView from "@/components/InView";
 import { Arrow, Check } from "@/components/Icons";
 import { dictionaries } from "@/lib/content";
-import { site, type Locale } from "@/lib/site";
+import { institutionLogos, site, type Locale } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -156,12 +156,23 @@ export default async function About({ params }: { params: Promise<{ lang: string
           <div className="container ab-wrap">
             <p className="sv-others__t">{p.membersTitle}</p>
             <ul className="ab-members">
-              {p.members.map((m) => (
-                <li key={m.s}>
-                  <span className="ab-members__s">{m.s}</span>
-                  <span>{m.n}</span>
-                </li>
-              ))}
+              {p.members.map((m) => {
+                const logo = institutionLogos[m.s];
+                return (
+                  <li key={m.s}>
+                    <Link href={`/${lang}/instituciones`}>
+                      {logo ? (
+                        <span className="ab-members__logo">
+                          <Image src={logo.src} alt="" width={logo.w} height={logo.h} sizes="120px" />
+                        </span>
+                      ) : (
+                        <span className="ab-members__s">{m.s}</span>
+                      )}
+                      <span>{m.n}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>

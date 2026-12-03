@@ -2157,7 +2157,7 @@ const fr: Dict = {
       researchMeta: "Hôpital universitaire Dr Darío Contreras · 2017",
       membersTitle: "Membre de",
       members: [
-        { n: "Collège dentaire dominicain", s: "CDO" },
+        { n: "Ordre dominicain des dentistes", s: "CDO" },
         { n: "Société dominicaine d'implantologie orale", s: "SDIO" },
         { n: "Société dominicaine de chirurgie buccale et maxillo-faciale", s: "SODOCIBUMAX" },
         { n: "Société espagnole de chirurgie orale et maxillo-faciale et de la tête et du cou", s: "SECOM CyC" },
