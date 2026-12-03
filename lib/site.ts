@@ -91,4 +91,9 @@ export const tracking = {
 
 // Logos de las sociedades de la doctora (Omar asume el uso, 2 dic 2026). Archivo en public/instituciones/.
 // Si una sigla no tiene logo, la tarjeta muestra la sigla en letra de la marca.
-export const institutionLogos: Record<string, string> = {};
+// Versiones monocromas (pizarra) hechas a partir de los logos que envió Omar, que eran de baja calidad.
+export const institutionLogos: Record<string, { src: string; w: number; h: number }> = {
+  SODOCIBUMAX: { src: "/instituciones/sodocibumax.png", w: 546, h: 500 },
+  SDIO: { src: "/instituciones/sdio.png", w: 838, h: 420 },
+  CDO: { src: "/instituciones/cdo.png", w: 544, h: 125 },
+};

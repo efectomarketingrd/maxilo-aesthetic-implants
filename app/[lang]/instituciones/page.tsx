@@ -35,7 +35,7 @@ export default async function Institutions({ params }: { params: Promise<{ lang:
                 return (
                   <li className="inst-card" key={x.s} style={{ "--i": i } as React.CSSProperties}>
                     <div className={`inst-card__logo ${logo ? "" : "inst-card__logo--text"}`}>
-                      {logo ? <Image src={logo} alt={`${x.n} (${x.s})`} width={240} height={120} sizes="160px" /> : <span aria-hidden="true" className={x.s.length > 8 ? "is-long" : ""}>{x.s}</span>}
+                      {logo ? <Image src={logo.src} alt={`${x.n} (${x.s})`} width={logo.w} height={logo.h} sizes="240px" /> : <span aria-hidden="true">{x.s}</span>}
                     </div>
                     <div className="inst-card__body">
                       <p className="inst-card__tag">
