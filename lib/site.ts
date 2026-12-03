@@ -51,7 +51,13 @@ export const spa = {
   wa: "18293710276",
   instagram: "https://www.instagram.com/terrenasmassage/",
   email: "terrenasmassagerd@gmail.com",
+  url: "https://terrenasmassage.com",
 };
+
+// Reservas del spa en SU web (los clientes reservan allí, no por WhatsApp). Rutas de su web: /es/reservar, /en/book, /fr/reserver.
+const spaBookPath: Record<string, string> = { es: "/es/reservar", en: "/en/book", fr: "/fr/reserver" };
+export const spaBook = (lang: string, where = "card") =>
+  `${spa.url}${spaBookPath[lang] ?? "/es/reservar"}?utm_source=maxiloaestheticimplants&utm_medium=referral&utm_campaign=${where}`;
 
 export const spaWa = (msg: string) => `https://wa.me/${spa.wa}?text=${encodeURIComponent(msg)}`;
 

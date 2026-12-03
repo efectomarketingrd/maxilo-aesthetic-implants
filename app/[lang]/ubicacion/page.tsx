@@ -297,7 +297,7 @@ export default async function LocationPage({ params }: { params: Params }) {
           </div>
         </section>
 
-        <SpaCard t={t} compact />
+        <SpaCard t={t} lang={lang} compact />
 
         <CtaCard t={t} lang={lang} />
       </main>

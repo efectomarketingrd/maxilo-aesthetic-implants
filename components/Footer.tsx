@@ -11,13 +11,13 @@ export default function Footer({ t, lang, offer = false, spaCard = false }: { t:
   return (
     <>
       {offer && <OfferCard t={t} lang={lang} />}
-      {spaCard && <SpaCard t={t} />}
+      {spaCard && <SpaCard t={t} lang={lang} />}
 
       <footer className="footer">
         <div className="container footer__grid">
           <div className="footer__brand">
             <Image src="/brand/logo-light.png" alt="Maxilo Aesthetic Implants — Dra. Celia Hernández Mauricio" width={220} height={130} />
-            <a className="footer__spa" href={spa.instagram} target="_blank" rel="noopener noreferrer">
+            <a className="footer__spa" href={`${spa.url}/${lang}?utm_source=maxiloaestheticimplants&utm_medium=referral&utm_campaign=pie`} target="_blank" rel="noopener noreferrer">
               <span>{t.spa.footer}</span>
               <Image src="/brand/spa/terrenas-massage-blanco.png" alt={spa.name} width={824} height={180} sizes="150px" />
             </a>

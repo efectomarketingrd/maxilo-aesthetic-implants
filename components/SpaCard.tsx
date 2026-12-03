@@ -1,12 +1,12 @@
 import Image from "next/image";
 import type { Dict } from "@/lib/content";
-import { spa, spaWa } from "@/lib/site";
+import { spa, spaBook, type Locale } from "@/lib/site";
 import InView from "./InView";
-import { WaIcon } from "./Icons";
+import { Arrow } from "./Icons";
 
 // Tarjeta del spa Terrenas Massage (marca hermana del segundo nivel).
 // Usa la identidad del spa (turquesa #219ebc, marfil frío #f4f6fc, azul noche #050a30, Open Sans), no la de la clínica.
-export default function SpaCard({ t, compact = false }: { t: Dict; compact?: boolean }) {
+export default function SpaCard({ t, lang, compact = false }: { t: Dict; lang: Locale; compact?: boolean }) {
   const c = t.spa;
   return (
     <section className={compact ? "spa spa--compact" : "spa"} aria-label={spa.name}>
@@ -21,27 +21,12 @@ export default function SpaCard({ t, compact = false }: { t: Dict; compact?: boo
           <p className="spa__eyebrow">{c.eyebrow}</p>
           <Image className="spa__logo" src="/brand/spa/terrenas-massage-blanco.png" alt={`${spa.name} · Relax your body`} width={824} height={180} sizes="280px" />
           <p className="spa__text">{compact ? c.locText : c.text}</p>
-          {!compact && (
-            <ul className="spa__chips">
-              {c.chips.map((x) => (
-                <li key={x}>{x}</li>
-              ))}
-            </ul>
-          )}
+          {!compact && <p className="spa__facts">{c.facts}</p>}
           <div className="spa__btns">
-            <a className="spa__btn" href={spaWa(c.waMsg)} target="_blank" rel="noopener noreferrer">
-              <WaIcon size={18} /> {c.wa}
-            </a>
-            <a className="spa__btn spa__btn--ghost" href={spa.instagram} target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
-                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle cx="17.2" cy="6.8" r="1" />
-              </svg>
-              {c.ig}
+            <a className="spa__btn" href={spaBook(lang, compact ? "ubicacion" : "tarjeta")} target="_blank" rel="noopener noreferrer" data-track="spa_book">
+              {c.book} <Arrow size={16} />
             </a>
           </div>
-          <p className="spa__note">{c.note}</p>
         </InView>
       </div>
     </section>
