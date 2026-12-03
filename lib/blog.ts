@@ -20,6 +20,7 @@ import { img } from "./images";
 //   { faq: [{ q, a }] }            → preguntas frecuentes (también van al schema FAQPage)
 //   { refs: [{ t, url }] }         → fuentes
 //   { doc: { eyebrow, name, role, text, chips, book, more, service, slug } } → tarjeta de la doctora con botones
+//   { ci: "arch" | "compare", labels, caption } → implante personalizado animado (arcada desde arriba / corte del hueso)
 //   { checklist: { items: [{ ic, t, d }], done } } → lista de verificación animada (ic: person | box | clipboard | clinic | tag | calendar)
 
 type Pair = { t: string; d: string };
@@ -35,6 +36,7 @@ export type Block =
   | { faq: { q: string; a: string }[] }
   | { refs: { t: string; url: string }[] }
   | { checklist: { items: (Pair & { ic: CheckIcon })[]; done: string } }
+  | { ci: "arch" | "compare"; labels: { t: string; s?: string }[]; caption: string }
   | { doc: { eyebrow: string; name: string; role: string; text: string; chips: string[]; book: string; more: string; service: ServiceSlug; slug: string } };
 
 export type CheckIcon = "person" | "box" | "clipboard" | "clinic" | "tag" | "calendar";
@@ -61,7 +63,7 @@ export const posts: Post[] = [
   {
     slug: "implantes-personalizados-cuando-no-hay-hueso-suficiente",
     date: "2026-12-03",
-    cover: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZ8my4o5R9prXx0ZTCU28u6qVU/hf_20261203_154229_8d359a0d-c7f6-4233-b3ba-ebb5470bf3e7.png", // Higgsfield, 3 dic 2026
+    cover: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZ8my4o5R9prXx0ZTCU28u6qVU/hf_20261203_155351_bbd7ba4e-ebdb-484e-809b-05c0ce1f8cd7.png", // Higgsfield, 3 dic 2026 (maxilar con estructura de titanio y prótesis encima; guiada por una referencia de Omar, sin consultorio)
     service: "implantes-cirugia-oral",
     readMinutes: 7,
     es: {
@@ -70,9 +72,11 @@ export const posts: Post[] = [
       category: "Implantes y cirugía oral",
       body: [
         { p: "Cuando se pierden los dientes durante muchos años, el hueso del maxilar se va reduciendo. Llega un punto en que no queda espacio suficiente para colocar implantes convencionales, y a muchas personas les dicen que necesitan varios injertos de hueso o que no tienen solución fija. Hoy existe otra alternativa: un implante diseñado a la medida exacta de su hueso." },
+        { ci: "arch", labels: [{ t: "Prótesis fija", s: "sus dientes nuevos" }, { t: "Pilares", s: "anclajes de la prótesis" }, { t: "A su medida", s: "estructura de titanio 3D" }, { t: "Su hueso", s: "medido con tomografía" }], caption: "Diseñado con su tomografía, el implante se adapta a su hueso como una pieza única." },
         { h: "¿Qué es un implante personalizado?" },
         { p: "Es una estructura de titanio, fabricada con impresión 3D, que se diseña a partir de la tomografía de cada paciente. A diferencia del implante convencional, que se introduce dentro del hueso como un tornillo, el implante personalizado se apoya sobre el hueso, por debajo de la encía (por eso se llama subperióstico), y se fija con pequeños tornillos. De esa estructura salen los puntos de anclaje donde luego se sujeta la prótesis fija." },
         { p: "Al estar hecho a la medida de su anatomía, se adapta como una pieza única. Se puede usar en el maxilar superior o en el inferior." },
+        { ci: "compare", labels: [{ t: "Hueso suficiente", s: "el implante convencional se coloca dentro del hueso." }, { t: "Poco hueso", s: "la estructura a medida se apoya sobre el hueso que queda y sostiene la prótesis." }, { t: "hueso perdido" }], caption: "Cuando el hueso se ha reducido, el implante personalizado aprovecha el que queda." },
         {
           compare: {
             yes: { t: "Implante personalizado", items: ["Diseñado a la medida con su tomografía", "Se apoya sobre el hueso que usted ya tiene", "Suele evitar los injertos de hueso grandes", "Una sola pieza para toda la arcada o una zona", "Pensado para casos con poco hueso"] },
@@ -157,9 +161,11 @@ export const posts: Post[] = [
       category: "Implants and oral surgery",
       body: [
         { p: "When teeth have been missing for many years, the jawbone gradually shrinks. At some point there is not enough room left for conventional implants, and many people are told they need several bone grafts or that a fixed solution is not possible. Today there is another option: an implant designed to the exact shape of your bone." },
+        { ci: "arch", labels: [{ t: "Fixed prosthesis", s: "your new teeth" }, { t: "Abutments", s: "prosthesis anchors" }, { t: "Custom framework", s: "3D-printed titanium" }, { t: "Your bone", s: "measured by CT scan" }], caption: "Designed from your CT scan, the implant fits your bone like a one-of-a-kind piece." },
         { h: "What is a custom implant?" },
         { p: "It is a titanium framework, made with 3D printing, designed from each patient's CT scan. Unlike a conventional implant, which goes into the bone like a screw, a custom implant rests on top of the bone, under the gum (which is why it is called subperiosteal), and is secured with small screws. The framework has anchor points where the fixed prosthesis is later attached." },
         { p: "Because it is made to fit your anatomy, it fits like a one-of-a-kind piece. It can be used in the upper or the lower jaw." },
+        { ci: "compare", labels: [{ t: "Enough bone", s: "a conventional implant is placed inside the bone." }, { t: "Little bone", s: "the custom framework rests on the remaining bone and holds the prosthesis." }, { t: "lost bone" }], caption: "When the bone has shrunk, a custom implant makes use of what remains." },
         {
           compare: {
             yes: { t: "Custom implant", items: ["Designed to measure from your CT scan", "Rests on the bone you already have", "Often avoids large bone grafts", "One piece for the whole arch or an area", "Intended for cases with little bone"] },
@@ -244,9 +250,11 @@ export const posts: Post[] = [
       category: "Implants et chirurgie buccale",
       body: [
         { p: "Quand des dents manquent depuis de nombreuses années, l'os de la mâchoire diminue peu à peu. Il arrive un moment où il ne reste plus assez de place pour des implants classiques, et l'on dit à beaucoup de personnes qu'il leur faut plusieurs greffes osseuses ou qu'une solution fixe n'est pas possible. Aujourd'hui, il existe une autre option : un implant conçu à la mesure exacte de votre os." },
+        { ci: "arch", labels: [{ t: "Prothèse fixe", s: "vos nouvelles dents" }, { t: "Piliers", s: "ancrages de la prothèse" }, { t: "Sur mesure", s: "structure en titane 3D" }, { t: "Votre os", s: "mesuré au scanner" }], caption: "Conçu à partir de votre scanner, l'implant s'adapte à votre os comme une pièce unique." },
         { h: "Qu'est-ce qu'un implant sur mesure ?" },
         { p: "C'est une structure en titane, fabriquée par impression 3D, conçue à partir du scanner de chaque patient. Contrairement à l'implant classique, qui se place dans l'os comme une vis, l'implant sur mesure repose sur l'os, sous la gencive (d'où son nom de sous-périosté), et se fixe avec de petites vis. Cette structure porte les points d'ancrage où la prothèse fixe est ensuite attachée." },
         { p: "Fabriqué selon votre anatomie, il s'adapte comme une pièce unique. Il peut être utilisé au maxillaire supérieur ou inférieur." },
+        { ci: "compare", labels: [{ t: "Os suffisant", s: "l'implant classique se place dans l'os." }, { t: "Peu d'os", s: "la structure sur mesure repose sur l'os restant et soutient la prothèse." }, { t: "os perdu" }], caption: "Quand l'os a diminué, l'implant sur mesure tire parti de ce qui reste." },
         {
           compare: {
             yes: { t: "Implant sur mesure", items: ["Conçu sur mesure à partir de votre scanner", "Repose sur l'os que vous avez déjà", "Évite souvent les grandes greffes osseuses", "Une seule pièce pour toute l'arcade ou une zone", "Pensé pour les cas avec peu d'os"] },

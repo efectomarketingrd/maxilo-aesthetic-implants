@@ -250,3 +250,152 @@ export function BlogDoc({ eyebrow, name, role, text, chips, book, more, service,
     </InView>
   );
 }
+
+// Implante personalizado (subperióstico a medida). Dos ilustraciones animadas:
+// "arch"    → arcada vista desde arriba: tomografía (barrido) → estructura de titanio que se dibuja → pilares → prótesis fija.
+// "compare" → corte del hueso: con hueso suficiente (implante convencional) frente a poco hueso (implante personalizado).
+type CiLabel = { t: string; s?: string };
+const ARCH = "M40 224 C40 96 70 44 116 44 C162 44 192 96 192 224";
+const POSTS: [number, number][] = [
+  [57, 95],
+  [102, 46],
+  [130, 46],
+  [175, 95],
+];
+
+export function BlogCustomImplant({ kind, labels, caption }: { kind: "arch" | "compare"; labels: CiLabel[]; caption: string }) {
+  if (kind === "compare") return <BlogCiCompare labels={labels} caption={caption} />;
+  const items = [
+    { x: 108, y: 34, ly: 40, d: 3.4 },
+    { x: 175, y: 95, ly: 100, d: 2.6 },
+    { x: 190, y: 150, ly: 154, d: 1.8 },
+    { x: 209, y: 200, ly: 206, d: 0.6 },
+  ];
+  return (
+    <InView className="bb-ci">
+      <svg viewBox="0 0 360 250" role="img" aria-label={`${caption} ${labels.map((l) => l.t).join(", ")}`}>
+        <defs>
+          <clipPath id="bbCiScan">
+            <rect x="10" y="20" width="210" height="220" />
+          </clipPath>
+          {/* la prótesis cubre solo la mitad izquierda, para que se vean la estructura y los pilares */}
+          <clipPath id="bbCiHalf">
+            <rect x="0" y="0" width="118" height="250" />
+          </clipPath>
+        </defs>
+        {/* hueso visto desde arriba */}
+        <g className="bb-ci__in" style={{ "--d": 0 } as React.CSSProperties}>
+          <path d={ARCH} fill="none" stroke="#d9cbb2" strokeWidth="40" strokeLinecap="round" />
+          <path d={ARCH} fill="none" stroke="#f1e9db" strokeWidth="34" strokeLinecap="round" />
+          <path d={ARCH} fill="none" stroke="#e3d6bf" strokeWidth="2" strokeDasharray="1 9" strokeLinecap="round" />
+        </g>
+        {/* barrido de la tomografía */}
+        <g clipPath="url(#bbCiScan)">
+          <rect className="bb-ci__scan" x="10" y="18" width="210" height="3" fill="#be9d61" opacity="0.8" />
+        </g>
+        {/* estructura de titanio a medida: rieles que se dibujan y travesaños */}
+        <path className="bb-ci__rail" d={ARCH} pathLength={1} fill="none" stroke="#7f8a90" strokeWidth="22" strokeLinecap="round" />
+        <path className="bb-ci__rail" d={ARCH} pathLength={1} fill="none" stroke="#f1e9db" strokeWidth="17" strokeLinecap="round" />
+        <path className="bb-ci__rungs" d={ARCH} fill="none" stroke="#97a2a8" strokeWidth="17" strokeDasharray="2.4 7" />
+        {/* pilares */}
+        {POSTS.map(([x, y], k) => (
+          <g key={k} className="bb-ci__post" style={{ "--k": k } as React.CSSProperties}>
+            <circle cx={x} cy={y} r="7.5" fill="#d5dbde" stroke="#5f6a70" strokeWidth="1.6" />
+            <circle cx={x} cy={y} r="2.6" fill="#5f6a70" />
+          </g>
+        ))}
+        {/* prótesis fija */}
+        <g className="bb-ci__pros" clipPath="url(#bbCiHalf)">
+          <path d={ARCH} fill="none" stroke="#e7a69d" strokeWidth="42" strokeLinecap="round" opacity="0.55" />
+          <path d={ARCH} fill="none" stroke="#ffffff" strokeWidth="30" strokeLinecap="round" />
+          <path d={ARCH} fill="none" stroke="#d9d4cc" strokeWidth="30" strokeDasharray="1.2 15" />
+        </g>
+        {/* etiquetas */}
+        {items.map((it, i) =>
+          labels[i] ? (
+            <g key={i} style={{ "--d": it.d } as React.CSSProperties}>
+              <path className="bb-ci__lead" d={`M${it.x} ${it.y} L 214 ${it.ly} H230`} pathLength={1} fill="none" stroke="#be9d61" strokeWidth="1.2" />
+              <circle className="bb-ci__lab" cx={it.x} cy={it.y} r="2.6" fill="#be9d61" />
+              <text className="bb-ci__lab" x="236" y={it.ly - 2} fontSize="12.5" fontWeight="600" fill="#253035">
+                {labels[i].t}
+              </text>
+              {labels[i].s && (
+                <text className="bb-ci__lab" x="236" y={it.ly + 12} fontSize="10" fill="#6b6457">
+                  {labels[i].s}
+                </text>
+              )}
+            </g>
+          ) : null,
+        )}
+      </svg>
+      <figcaption className="bb-ci__cap">{caption}</figcaption>
+    </InView>
+  );
+}
+
+function BlogCiCompare({ labels, caption }: { labels: CiLabel[]; caption: string }) {
+  const bone = (x: number, top: number) => (
+    <>
+      <rect x={x} y={top} width="150" height={196 - top} rx="10" fill="#f1e9db" stroke="#d9cbb2" strokeWidth="2" />
+      {Array.from({ length: Math.floor((196 - top - 12) / 16) }).map((_, r) =>
+        [18, 52, 86, 120].map((dx, c) => <circle key={`${r}-${c}`} cx={x + dx + (r % 2) * 14} cy={top + 14 + r * 16} r="2.4" fill="#e3d6bf" />),
+      )}
+    </>
+  );
+  const tooth = (x: number, y: number) => (
+    <path d={`M${x - 22} ${y + 34} C${x - 26} ${y + 10}, ${x - 18} ${y}, ${x} ${y} C${x + 18} ${y}, ${x + 26} ${y + 10}, ${x + 22} ${y + 34} Z`} fill="#fff" stroke="#d9d4cc" strokeWidth="2" />
+  );
+  return (
+    <InView className="bb-ci bb-ci--cmp">
+      <svg viewBox="0 0 360 236" role="img" aria-label={`${labels.map((l) => `${l.t}: ${l.s ?? ""}`).join(". ")}`}>
+        {/* izquierda: hueso suficiente + implante convencional */}
+        <g className="bb-ci__in" style={{ "--d": 0 } as React.CSSProperties}>
+          {bone(10, 74)}
+          <rect x="10" y="62" width="150" height="16" rx="8" fill="#e7a69d" />
+        </g>
+        <g className="bb-ci__screw">
+          <rect x="76" y="84" width="18" height="78" rx="6" fill="#a7b1b6" stroke="#5f6a70" strokeWidth="1.6" />
+          {[0, 1, 2, 3, 4, 5].map((k) => (
+            <path key={k} d={`M74 ${96 + k * 11} H96`} stroke="#5f6a70" strokeWidth="1.6" />
+          ))}
+          <rect x="79" y="56" width="12" height="28" rx="3" fill="#d5dbde" stroke="#5f6a70" strokeWidth="1.4" />
+        </g>
+        <g className="bb-ci__crown">{tooth(85, 22)}</g>
+        {/* derecha: poco hueso + estructura a medida */}
+        <g className="bb-ci__in" style={{ "--d": 0.3 } as React.CSSProperties}>
+          <rect x="200" y="74" width="150" height="78" rx="10" fill="none" stroke="#c9b99c" strokeWidth="1.5" strokeDasharray="4 5" />
+          {bone(200, 152)}
+        </g>
+        <path className="bb-ci__plate" d="M206 160 Q206 151 216 151 H334 Q344 151 344 160" pathLength={1} fill="none" stroke="#7f8a90" strokeWidth="5" strokeLinecap="round" />
+        <g className="bb-ci__in" style={{ "--d": 0.3 } as React.CSSProperties}>
+          <rect x="200" y="138" width="150" height="16" rx="8" fill="#e7a69d" opacity="0.78" />
+        </g>
+        <g className="bb-ci__post2">
+          <circle cx="222" cy="166" r="3" fill="#5f6a70" />
+          <circle cx="328" cy="166" r="3" fill="#5f6a70" />
+          <rect x="269" y="70" width="12" height="82" rx="3" fill="#d5dbde" stroke="#5f6a70" strokeWidth="1.4" />
+        </g>
+        <g className="bb-ci__crown2">{tooth(275, 36)}</g>
+        {/* rótulos */}
+        <text className="bb-ci__lab" x="85" y="222" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#253035" style={{ "--d": 1.6 } as React.CSSProperties}>
+          {labels[0]?.t}
+        </text>
+        <text className="bb-ci__lab" x="275" y="222" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#253035" style={{ "--d": 3.2 } as React.CSSProperties}>
+          {labels[1]?.t}
+        </text>
+        <text className="bb-ci__lab" x="318" y="112" textAnchor="middle" fontSize="10" fill="#8a7d63" style={{ "--d": 1.0 } as React.CSSProperties}>
+          {labels[2]?.t}
+        </text>
+      </svg>
+      <div className="bb-ci__legend">
+        <p>
+          <strong>{labels[0]?.t}:</strong> {labels[0]?.s}
+        </p>
+        <p>
+          <strong>{labels[1]?.t}:</strong> {labels[1]?.s}
+        </p>
+      </div>
+      <figcaption className="bb-ci__cap">{caption}</figcaption>
+    </InView>
+  );
+}

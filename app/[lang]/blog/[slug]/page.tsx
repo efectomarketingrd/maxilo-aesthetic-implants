@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Arrow, WaIcon } from "@/components/Icons";
-import { BlogChecklist, BlogDoc, BlogCompare, BlogFaq, BlogMap, BlogPoints, BlogRefs, BlogTimeline } from "@/components/BlogBlocks";
+import { BlogChecklist, BlogCustomImplant, BlogDoc, BlogCompare, BlogFaq, BlogMap, BlogPoints, BlogRefs, BlogTimeline } from "@/components/BlogBlocks";
 import { dictionaries } from "@/lib/content";
 import { findPost, formatDate, posts, postsFor, type Block } from "@/lib/blog";
 import { bookingHref, findTreatment } from "@/lib/treatments";
@@ -36,6 +36,7 @@ function Render({ b, t, lang }: { b: Block; t: (typeof dictionaries)["es"]; lang
   if ("h" in b) return <h2>{b.h}</h2>;
   if ("map" in b) return <BlogMap zones={t.plan.b.items.find((i) => i.id === b.map)!.zones} caption={b.caption} phases={b.phases} />;
   if ("timeline" in b) return <BlogTimeline steps={b.timeline} />;
+  if ("ci" in b) return <BlogCustomImplant kind={b.ci} labels={b.labels} caption={b.caption} />;
   if ("compare" in b) return <BlogCompare yes={b.compare.yes} no={b.compare.no} />;
   if ("points" in b) return <BlogPoints points={b.points} />;
   if ("faq" in b) return <BlogFaq items={b.faq} />;
