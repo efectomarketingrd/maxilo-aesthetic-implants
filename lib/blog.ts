@@ -36,8 +36,8 @@ export type Block =
   | { points: (Pair & { ic?: "anatomy" | "needle" | "face" | "shield" })[] }
   | { faq: { q: string; a: string }[] }
   | { refs: { t: string; url: string }[] }
-  | { checklist: { items: (Pair & { ic: CheckIcon })[]; done: string } }
-  | { recovery: { steps: Pair[]; care: string[]; careTitle: string; stat?: { n: string; t: string } } }
+  | { checklist: { items: (Pair & { ic: CheckIcon })[]; done: string; send?: { mail: string; wa: string; subject: string; msg: string } } }
+  | { recovery: { steps: Pair[]; care: string[]; careTitle: string; stat?: { n: string; t: string; note?: string } } }
   | { ci: "arch" | "compare"; labels: { t: string; s?: string }[]; caption: string }
   | { doc: { eyebrow: string; name: string; role: string; text: string; chips: string[]; book: string; more: string; service: ServiceSlug; slug: string } };
 
@@ -118,7 +118,7 @@ export const posts: Post[] = [
             ],
             careTitle: "Sus cuidados",
             care: ["Medicamentos indicados", "Dieta blanda", "Higiene cuidadosa", "Reposo relativo"],
-            stat: { n: "+95 %", t: "de supervivencia a corto y mediano plazo en estudios recientes. Por ser una técnica moderna, aún hay menos datos a largo plazo: la selección del caso y los controles son clave." },
+            stat: { n: "+95 %", t: "de supervivencia a corto y mediano plazo", note: "Según estudios recientes. Por ser una técnica moderna, aún hay menos datos a largo plazo: la selección del caso y los controles son clave." },
           },
         },
         { h: "¿Vive fuera del país? Envíe sus estudios para una valoración a distancia" },
@@ -130,7 +130,8 @@ export const posts: Post[] = [
               { ic: "person", t: "Fotografías de la boca", d: "Fotos claras de sus dientes o encías, de frente y de los lados." },
               { ic: "calendar", t: "Sus datos y fechas", d: "Su nombre, un teléfono y cuándo podría viajar." },
             ],
-            done: "Envíelo a dracelia.maxiloestetica@gmail.com o por WhatsApp",
+            done: "4 de 4: listo para enviar",
+            send: { wa: "Enviar por WhatsApp", mail: "Enviar por correo", subject: "Valoración a distancia: implante personalizado", msg: "Hola, quiero una valoración a distancia para un implante personalizado. Les envío mis estudios (tomografía DICOM, escáner STL y fotos)." },
           },
         },
         { tip: "Con sus estudios, la doctora puede decirle si un implante personalizado es una opción para usted antes de que viaje. El costo se confirma en la valoración, porque cada implante se diseña para un solo paciente." },
@@ -218,7 +219,7 @@ export const posts: Post[] = [
             ],
             careTitle: "Your care",
             care: ["Prescribed medication", "Soft diet", "Careful hygiene", "Relative rest"],
-            stat: { n: "95%+", t: "survival in the short and medium term in recent studies. As a modern technique, there is less long-term data: case selection and follow-up are key." },
+            stat: { n: "95%+", t: "survival in the short and medium term", note: "According to recent studies. As a modern technique, there is less long-term data: case selection and follow-up are key." },
           },
         },
         { h: "Live abroad? Send your scans for a remote assessment" },
@@ -230,7 +231,8 @@ export const posts: Post[] = [
               { ic: "person", t: "Photos of your mouth", d: "Clear photos of your teeth or gums, from the front and the sides." },
               { ic: "calendar", t: "Your details and dates", d: "Your name, a phone number and when you could travel." },
             ],
-            done: "Send it to dracelia.maxiloestetica@gmail.com or via WhatsApp",
+            done: "4 of 4: ready to send",
+            send: { wa: "Send via WhatsApp", mail: "Send by email", subject: "Remote assessment: custom implant", msg: "Hello, I would like a remote assessment for a custom implant. I am sending my scans (DICOM CT, STL scan and photos)." },
           },
         },
         { tip: "With your scans, the doctor can tell you whether a custom implant is an option for you before you travel. The cost is confirmed at the assessment, because each implant is designed for one patient only." },
@@ -318,7 +320,7 @@ export const posts: Post[] = [
             ],
             careTitle: "Vos soins",
             care: ["Médicaments prescrits", "Alimentation douce", "Hygiène soignée", "Repos relatif"],
-            stat: { n: "+95 %", t: "de survie à court et moyen terme dans les études récentes. Technique moderne : moins de données à long terme, d'où l'importance de la sélection du cas et du suivi." },
+            stat: { n: "+95 %", t: "de survie à court et moyen terme", note: "Selon des études récentes. Technique moderne : moins de données à long terme, d'où l'importance de la sélection du cas et du suivi." },
           },
         },
         { h: "Vous vivez à l'étranger ? Envoyez vos examens pour une évaluation à distance" },
@@ -330,7 +332,8 @@ export const posts: Post[] = [
               { ic: "person", t: "Photos de la bouche", d: "Des photos nettes de vos dents ou gencives, de face et de profil." },
               { ic: "calendar", t: "Vos coordonnées et dates", d: "Votre nom, un téléphone et vos dates de voyage possibles." },
             ],
-            done: "Envoyez-le à dracelia.maxiloestetica@gmail.com ou par WhatsApp",
+            done: "4 sur 4 : prêt à envoyer",
+            send: { wa: "Envoyer par WhatsApp", mail: "Envoyer par e-mail", subject: "Valoración a distancia: implante personalizado (paciente de habla francesa)", msg: "Hola, quiero una valoración a distancia para un implante personalizado. Les envío mis estudios (tomografía DICOM, escáner STL y fotos). 🇫🇷 Paciente de habla francesa" },
           },
         },
         { tip: "Avec vos examens, la docteure peut vous dire si un implant sur mesure est une option pour vous avant votre voyage. Le coût est confirmé lors de l'évaluation, car chaque implant est conçu pour un seul patient." },

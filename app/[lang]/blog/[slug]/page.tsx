@@ -47,7 +47,7 @@ function Render({ b, t, lang }: { b: Block; t: (typeof dictionaries)["es"]; lang
     const bookHref = tr && proc ? bookingHref(lang, b.doc.service, tr.index, proc.name) : `/${lang}/agendar`;
     return <BlogDoc {...b.doc} lang={lang} bookHref={bookHref} />;
   }
-  if ("checklist" in b) return <BlogChecklist items={b.checklist.items} done={b.checklist.done} />;
+  if ("checklist" in b) return <BlogChecklist items={b.checklist.items} done={b.checklist.done} send={b.checklist.send} />;
   if ("refs" in b) return <BlogRefs title={t.news.sources} refs={b.refs} />;
   if ("ul" in b) return <ul>{b.ul.map((x) => <li key={x}>{x}</li>)}</ul>;
   if ("tip" in b)

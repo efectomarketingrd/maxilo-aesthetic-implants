@@ -3,6 +3,7 @@ import Link from "next/link";
 import InView from "./InView";
 import type { CheckIcon } from "@/lib/blog";
 import PlanFace from "./PlanFace";
+import { site, waLink } from "@/lib/site";
 
 // Bloques animados del blog (ver tipos en lib/blog.ts). Las animaciones arrancan al entrar en pantalla.
 
@@ -187,7 +188,8 @@ const CHECK_ICONS: Record<CheckIcon, string> = {
 };
 
 // Lista de verificación: las tarjetas aparecen una a una, se marca un ✓ en cada una y se llena la barra.
-export function BlogChecklist({ items, done }: { items: (Pair & { ic: CheckIcon })[]; done: string }) {
+export type ChecklistSend = { mail: string; wa: string; subject: string; msg: string };
+export function BlogChecklist({ items, done, send }: { items: (Pair & { ic: CheckIcon })[]; done: string; send?: ChecklistSend }) {
   return (
     <InView className="bb-chk">
       <div className="bb-chk__grid">
@@ -214,6 +216,22 @@ export function BlogChecklist({ items, done }: { items: (Pair & { ic: CheckIcon 
         <span className="bb-chk__fill" />
         <p>{done}</p>
       </div>
+      {send && (
+        <div className="bb-chk__send">
+          <a className="bb-chk__btn bb-chk__btn--wa" href={waLink(send.msg)} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z" />
+            </svg>
+            {send.wa}
+          </a>
+          <a className="bb-chk__btn" href={`mailto:${site.email}?subject=${encodeURIComponent(send.subject)}`} data-track="email_click">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 6h18v12H3z M3 7l9 6 9-6" />
+            </svg>
+            {send.mail}
+          </a>
+        </div>
+      )}
     </InView>
   );
 }
@@ -408,7 +426,7 @@ const REC_ICONS = [
   "M4 6h16v14H4z M4 10h16 M8 4v4 M16 4v4 M9 15l2 2 4-4", // control
   "M8 4.5c-2.3 0-3.8 1.7-3.8 4.2 0 2.1.9 3.6 1.3 6.2.3 2.1.6 5.1 2.1 5.1 1.3 0 1.5-3 2.1-4.6.3-.8.7-1.3 1.3-1.3h1.6c.6 0 1 .5 1.3 1.3.6 1.6.8 4.6 2.1 4.6 1.5 0 1.8-3 2.1-5.1.4-2.6 1.3-4.1 1.3-6.2 0-2.5-1.5-4.2-3.8-4.2-1.7 0-2.4 1-4 1s-2.3-1-4-1z", // diente
 ];
-export function BlogRecovery({ steps, care, careTitle, stat }: { steps: Pair[]; care: string[]; careTitle: string; stat?: { n: string; t: string } }) {
+export function BlogRecovery({ steps, care, careTitle, stat }: { steps: Pair[]; care: string[]; careTitle: string; stat?: { n: string; t: string; note?: string } }) {
   return (
     <InView className="bb-rec">
       <ol className="bb-rec__path">
@@ -439,8 +457,11 @@ export function BlogRecovery({ steps, care, careTitle, stat }: { steps: Pair[]; 
       </ul>
       {stat && (
         <div className="bb-rec__stat">
-          <span>{stat.n}</span>
-          <p>{stat.t}</p>
+          <div className="bb-rec__num">
+            <span>{stat.n}</span>
+            <strong>{stat.t}</strong>
+          </div>
+          {stat.note && <p>{stat.note}</p>}
         </div>
       )}
     </InView>
