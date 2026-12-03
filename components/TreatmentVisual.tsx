@@ -1487,12 +1487,81 @@ function TongueFrenumDiagram({ labels }: { labels: ArtLabel[] }) {
   );
 }
 
+// Lesiones en la boca: boca abierta de frente (paladar, lengua, encía y labios); en cada zona aparece
+// una pequeña lesión y se marca con un círculo dorado.
+function MouthLesionDiagram({ labels }: { labels: ArtLabel[] }) {
+  const spots = [
+    { x: 128, y: 136, d: 1.0, c: "#f6efe6", rx: 7, ry: 5 }, // paladar: bulto claro
+    { x: 92, y: 200, d: 1.5, c: "#f8f3ee", rx: 9, ry: 5 }, // lengua: mancha blanca
+    { x: 191, y: 222, d: 1.9, c: "#b9524b", rx: 5, ry: 4 }, // labio / mejilla: llaga
+    { x: 150, y: 231, d: 2.3, c: "#c95f57", rx: 6, ry: 4 }, // encía: bulto rojizo
+  ];
+  return (
+    <svg className="tx-svg" viewBox="0 74 374 200" role="img" aria-label={aria(labels)}>
+      <defs>
+        <clipPath id="txMouth3">
+          <ellipse cx="115" cy="176" rx="86" ry="78" />
+        </clipPath>
+        <linearGradient id="txTongue3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f0a49a" />
+          <stop offset="1" stopColor="#e48d83" />
+        </linearGradient>
+      </defs>
+      {/* labios y boca */}
+      <g className="tx-in" style={css({ "--d": 0 })}>
+        <ellipse cx="115" cy="176" rx="100" ry="92" fill="#e7a69d" />
+        <ellipse cx="115" cy="176" rx="86" ry="78" fill="#8f413c" />
+      </g>
+      <g clipPath="url(#txMouth3)">
+        <g className="tx-in" style={css({ "--d": 0.2 })}>
+          {/* paladar con sus pliegues (detrás de los dientes de arriba) */}
+          <path d="M28 98 H202 V120 Q178 166 115 168 Q52 166 28 120 Z" fill="#d98a80" />
+          <path d="M100 130 Q106 134 112 130 M118 130 Q124 134 130 130 M96 142 Q104 146 112 142 M118 142 Q126 146 134 142" stroke="#c87a70" strokeWidth="1.4" fill="none" />
+          <path d="M115 124 V162" stroke="#c87a70" strokeWidth="1.2" />
+          {/* encía y dientes de arriba */}
+          <path d="M26 92 H204 V106 Q115 100 26 106 Z" fill="#e58f86" />
+          {[-3, -2, -1, 0, 1, 2].map((k) => (
+            <rect key={`u${k}`} x={115 + k * 20 + 1} y="100" width="18" height="20" rx="5" fill="#fff" />
+          ))}
+          {/* lengua */}
+          <path d="M44 240 C 42 196, 76 172, 115 172 C 154 172, 188 196, 186 240 Z" fill="url(#txTongue3)" />
+          <path d="M115 180 V226" stroke="#c96b62" strokeWidth="1.3" opacity="0.6" />
+          {/* encía y dientes de abajo */}
+          <path d="M26 226 Q115 218 204 226 V262 H26 Z" fill="#e58f86" />
+          {[-3, -2, -1, 0, 1, 2].map((k) => (
+            <rect key={`l${k}`} x={115 + k * 18 + 1} y="236" width="16" height="18" rx="5" fill="#fff" />
+          ))}
+        </g>
+      </g>
+      {/* lesiones y sus marcas */}
+      {spots.map((p) => (
+        <g key={p.x}>
+          <ellipse className="tx-in" style={css({ "--d": p.d })} cx={p.x} cy={p.y} rx={p.rx} ry={p.ry} fill={p.c} />
+          <g className="tx-zone" style={css({ "--d": p.d + 0.25 })}>
+            <circle cx={p.x} cy={p.y} r="12" fill="none" stroke="#be9d61" strokeWidth="1.4" />
+          </g>
+        </g>
+      ))}
+      <Labels
+        labels={labels}
+        items={[
+          { d: "M140 136 L 206 100 H226", x: 140, y: 136, ly: 100, t: 1.0 },
+          { d: "M104 200 L 206 148 H226", x: 104, y: 200, ly: 148, t: 1.5 },
+          { d: "M203 222 L 206 196 H226", x: 203, y: 222, ly: 196, t: 1.9 },
+          { d: "M162 231 L 206 244 H226", x: 162, y: 231, ly: 244, t: 2.3 },
+        ]}
+      />
+    </svg>
+  );
+}
+
 const arts: Record<string, (p: { labels: ArtLabel[] }) => React.ReactElement> = {
   "implantes-dentales": ImplantDiagram,
   "extraccion-cordales": WisdomDiagram,
   "cirugia-oral-maxilofacial": FaceZonesDiagram,
   "frenilectomia-labial": LipFrenumDiagram,
   "frenilectomia-lingual": TongueFrenumDiagram,
+  "lesiones-en-la-boca": MouthLesionDiagram,
   "lipopapada-perfilamiento-mandibular": DoubleChinDiagram,
   platismoplastia: NeckBandsDiagram,
   blefaroplastia: EyelidDiagram,

@@ -6,7 +6,7 @@ import type { Locale } from "./site";
 
 export type ServiceSlug = "implantes-cirugia-oral" | "cirugia-estetica-facial" | "medicina-estetica" | "cirugia-reconstructiva";
 
-type Procedure = { name: string; desc: string };
+type Procedure = { name: string; desc: string; kw?: string }; // kw: palabras clave extra para el buscador de la portada
 type Service = {
   slug: ServiceSlug;
   icon: "tooth" | "profile" | "syringe" | "shield";
@@ -114,7 +114,7 @@ const es = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Implantes y cirugía oral",
-        short: "Implantes dentales, extracción de cordales, frenilectomías y cirugía oral y maxilofacial.",
+        short: "Implantes dentales, extracción de cordales, frenilectomías, lesiones en la boca y cirugía oral y maxilofacial.",
         intro:
           "Reponemos dientes perdidos y resolvemos problemas de la boca y los maxilares con técnicas quirúrgicas precisas, siempre después de una valoración completa de su caso.",
         procedures: [
@@ -123,6 +123,7 @@ const es = {
           { name: "Cirugía oral y maxilofacial", desc: "Procedimientos quirúrgicos en la boca, los maxilares y la cara, desde lesiones hasta correcciones de la mordida." },
           { name: "Frenilectomía labial", desc: "Corrección del frenillo del labio superior o inferior cuando es grueso o está muy pegado a la encía." },
           { name: "Frenilectomía lingual", desc: "Liberación del frenillo de la lengua cuando es corto y limita sus movimientos." },
+          { name: "Lesiones en la boca", desc: "Bultos, manchas o llagas en la encía, el paladar, la lengua o los labios: valoración y biopsia.", kw: "bulto llaga mancha encia paladar lengua labio mejilla herida biopsia quiste" },
         ],
       },
       {
@@ -489,6 +490,7 @@ const es = {
     fillerAreas: ["Ojeras", "Pómulos", "Surcos nasogenianos", "Labios", "Líneas de marioneta", "Mentón", "Perfilamiento mandibular"],
     fillerInfo: "1 área: RD$30,000. Desde 2 áreas: RD$25,000 cada una. Puede marcar varias.",
     frenChip: "Frenilectomía (frenillo del labio o de la lengua)",
+    lesionChip: "Lesión en la boca (bulto, mancha o llaga)",
     frenQ: "¿Qué frenillo? Puede marcar más de uno",
     frenOpts: ["Labial superior", "Labial inferior", "Lingual (lengua)"],
     frenUnsure: "No lo sé todavía",
@@ -1074,7 +1076,7 @@ const en: Dict = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Implants & oral surgery",
-        short: "Dental implants, wisdom tooth extraction, frenectomies and oral & maxillofacial surgery.",
+        short: "Dental implants, wisdom tooth extraction, frenectomies, mouth lesions and oral & maxillofacial surgery.",
         intro: "We replace missing teeth and treat problems of the mouth and jaws with precise surgical techniques, always after a complete assessment of your case.",
         procedures: [
           { name: "Dental implants", desc: "Artificial roots placed in the bone to support crowns or fixed prostheses, for a stable, natural result." },
@@ -1082,6 +1084,7 @@ const en: Dict = {
           { name: "Oral & maxillofacial surgery", desc: "Surgical procedures of the mouth, jaws and face, from lesions to bite corrections." },
           { name: "Lip frenectomy", desc: "Correction of the upper or lower lip frenulum when it is thick or attached too close to the gum." },
           { name: "Tongue frenectomy", desc: "Release of the tongue frenulum when it is short and limits movement." },
+          { name: "Mouth lesions", desc: "Lumps, patches or sores on the gums, palate, tongue or lips: assessment and biopsy.", kw: "lump bump sore ulcer patch spot gum palate tongue lip cheek wound biopsy cyst" },
         ],
       },
       {
@@ -1444,6 +1447,7 @@ const en: Dict = {
     fillerAreas: ["Under-eye", "Cheekbones", "Nasolabial folds", "Lips", "Marionette lines", "Chin", "Jawline contouring"],
     fillerInfo: "1 area: RD$30,000. From 2 areas: RD$25,000 each. You can choose several.",
     frenChip: "Frenectomy (lip or tongue frenulum)",
+    lesionChip: "Mouth lesion (lump, patch or sore)",
     frenQ: "Which frenulum? You can choose more than one",
     frenOpts: ["Upper lip", "Lower lip", "Tongue"],
     frenUnsure: "I don't know yet",
@@ -2027,7 +2031,7 @@ const fr: Dict = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Implants et chirurgie buccale",
-        short: "Implants dentaires, extraction des dents de sagesse, frénectomies et chirurgie buccale et maxillo-faciale.",
+        short: "Implants dentaires, extraction des dents de sagesse, frénectomies, lésions de la bouche et chirurgie buccale et maxillo-faciale.",
         intro: "Nous remplaçons les dents manquantes et traitons les problèmes de la bouche et des mâchoires avec des techniques chirurgicales précises, toujours après une évaluation complète de votre cas.",
         procedures: [
           { name: "Implants dentaires", desc: "Racines artificielles placées dans l'os pour soutenir des couronnes ou des prothèses fixes, pour un résultat stable et naturel." },
@@ -2035,6 +2039,7 @@ const fr: Dict = {
           { name: "Chirurgie buccale et maxillo-faciale", desc: "Interventions chirurgicales de la bouche, des mâchoires et du visage, des lésions aux corrections de l'occlusion." },
           { name: "Frénectomie labiale", desc: "Correction du frein de la lèvre supérieure ou inférieure lorsqu'il est épais ou attaché trop près de la gencive." },
           { name: "Frénectomie linguale", desc: "Libération du frein de la langue lorsqu'il est court et limite ses mouvements." },
+          { name: "Lésions de la bouche", desc: "Boules, taches ou plaies sur la gencive, le palais, la langue ou les lèvres : évaluation et biopsie.", kw: "boule bosse plaie aphte ulcere tache gencive palais langue levre joue blessure biopsie kyste" },
         ],
       },
       {
@@ -2398,6 +2403,7 @@ const fr: Dict = {
     fillerAreas: ["Cernes", "Pommettes", "Sillons nasogéniens", "Lèvres", "Plis d'amertume", "Menton", "Définition de la mâchoire"],
     fillerInfo: "1 zone : RD$30,000. À partir de 2 zones : RD$25,000 chacune. Vous pouvez en choisir plusieurs.",
     frenChip: "Frénectomie (frein de la lèvre ou de la langue)",
+    lesionChip: "Lésion de la bouche (boule, tache ou plaie)",
     frenQ: "Quel frein ? Vous pouvez en choisir plusieurs",
     frenOpts: ["Lèvre supérieure", "Lèvre inférieure", "Langue"],
     frenUnsure: "Je ne sais pas encore",

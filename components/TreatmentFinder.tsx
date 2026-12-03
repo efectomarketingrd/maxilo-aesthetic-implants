@@ -6,21 +6,27 @@ import type { Dict } from "@/lib/content";
 import { waLink, type Locale } from "@/lib/site";
 
 // Buscador de tratamientos: filtra los procedimientos y lleva a la página del servicio.
-export default function TreatmentFinder({ t, lang }: { t: Dict; lang: Locale }) {
+// links: "servicio:índice" → página del tratamiento (si existe); si no, va a la página del servicio.
+export default function TreatmentFinder({ t, lang, links = {} }: { t: Dict; lang: Locale; links?: Record<string, string> }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
 
   const items = useMemo(
     () =>
       t.services.items.flatMap((s) => [
-        { label: s.title, sub: t.services.eyebrow, href: `/${lang}/servicios/${s.slug}` },
-        ...s.procedures.map((p) => ({ label: p.name, sub: s.title, href: `/${lang}/servicios/${s.slug}` })),
+        { label: s.title, kw: "", sub: t.services.eyebrow, href: `/${lang}/servicios/${s.slug}` },
+        ...s.procedures.map((p, i) => ({
+          label: p.name,
+          kw: p.kw ?? "",
+          sub: s.title,
+          href: links[`${s.slug}:${i}`] ? `/${lang}/servicios/${s.slug}/${links[`${s.slug}:${i}`]}` : `/${lang}/servicios/${s.slug}`,
+        })),
       ]),
     [t, lang],
   );
 
   const norm = (x: string) => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const results = q.trim() ? items.filter((i) => norm(i.label).includes(norm(q.trim()))).slice(0, 6) : [];
+  const results = q.trim() ? items.filter((i) => norm(`${i.label} ${i.kw}`).includes(norm(q.trim()))).slice(0, 6) : [];
 
   return (
     <div className="finder">

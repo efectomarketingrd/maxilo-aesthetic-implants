@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Schema from "@/components/Schema";
 import TreatmentFinder from "@/components/TreatmentFinder";
+import { treatments } from "@/lib/treatments";
 import Greeting from "@/components/Greeting";
 import InView from "@/components/InView";
 import CtaCard from "@/components/CtaCard";
@@ -86,7 +87,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </div>
 
             <div className="h5-hero__search">
-              <TreatmentFinder t={t} lang={lang} />
+              <TreatmentFinder t={t} lang={lang} links={Object.fromEntries(treatments.map((tr) => [`${tr.service}:${tr.index}`, tr.slug]))} />
             </div>
 
             <div className="h5-bookwrap">

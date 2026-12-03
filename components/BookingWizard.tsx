@@ -211,7 +211,8 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
     implantes: b.implantNeeds,
     paquete: b.implantNeeds,
     // las dos frenilectomías se agendan como una sola opción y luego se elige el frenillo
-    "cirugia-oral": [...procs("implantes-cirugia-oral").slice(1, 3), b.frenChip, ...procs("implantes-cirugia-oral").slice(5)],
+    // "Lesiones en la boca" (índice 5) se muestra con un texto que el paciente reconoce: bulto, mancha o llaga
+    "cirugia-oral": [...procs("implantes-cirugia-oral").slice(1, 3), b.frenChip, b.lesionChip, ...procs("implantes-cirugia-oral").slice(6)],
     "estetica-facial": procs("cirugia-estetica-facial"),
     "medicina-estetica": procs("medicina-estetica"),
     reconstructiva: procs("cirugia-reconstructiva"),
@@ -300,6 +301,7 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
     setService(sId);
     const o = q.get("o");
     if (o && (subOptions[sId] ?? []).includes(o)) setSubs([o]);
+    else if (sId === "cirugia-oral" && o === procs("implantes-cirugia-oral")[5]) setSubs([b.lesionChip]);
     else if (sId === "cirugia-oral" && (o === frenLabOpt || o === frenLingOpt)) {
       setSubs([b.frenChip]);
       if (o === frenLingOpt) setFren([b.frenOpts[2]]);

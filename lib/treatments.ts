@@ -856,6 +856,183 @@ export const treatments: Treatment[] = [
     },
   },
   {
+    service: "implantes-cirugia-oral",
+    index: 5,
+    slug: "lesiones-en-la-boca",
+    booking: { s: "cirugia-oral", withOption: true },
+    es: {
+      summary: "Valoración de bultos, manchas o llagas en la boca y biopsia cuando hace falta, para saber con certeza qué son.",
+      what: "Una lesión en la boca es cualquier cambio que aparece en la encía, el paladar, la lengua, los labios o el interior de las mejillas: un bulto, una mancha, una llaga o una herida que no sana. Muchas son benignas, pero a simple vista no siempre se puede saber qué son. La doctora, como cirujana maxilofacial, las examina y, cuando hace falta, toma una biopsia: una pequeña muestra que se envía a un laboratorio de patología para tener un diagnóstico exacto y decidir el tratamiento.",
+      art: {
+        labels: [
+          { t: "Paladar", s: "bultos o manchas" },
+          { t: "Lengua", s: "manchas o llagas" },
+          { t: "Labios", s: "y mejillas por dentro" },
+          { t: "Encía", s: "bultos o heridas" },
+        ],
+        caption: "Pueden aparecer en cualquier zona de la boca. Si una lesión no sana en 2 semanas, conviene que la valore un especialista.",
+      },
+      facts: [
+        { i: "xray", t: "Panorámica", s: "Tráigala a su consulta" },
+        { i: "plan", t: "Valoración", s: "La doctora examina la lesión" },
+        { i: "anest", t: "Biopsia", s: "Con anestesia local, si hace falta" },
+        { i: "follow", t: "Laboratorio", s: "Diagnóstico de patología" },
+      ],
+      forWho: [
+        "Un bulto o abultamiento en la encía, el paladar, la lengua o el interior de las mejillas.",
+        "Manchas blancas, rojas u oscuras que no desaparecen.",
+        "Llagas o heridas que no sanan en 2 semanas.",
+        "Zonas endurecidas, que sangran o que cambian de tamaño o de color.",
+        "Indicación de su odontólogo para valorar una lesión o hacer una biopsia.",
+      ],
+      steps: [
+        { t: "Valoración", d: "La doctora examina la boca, le pregunta desde cuándo tiene la lesión y cómo ha cambiado, y revisa su radiografía panorámica." },
+        { t: "Biopsia, si hace falta", d: "Con anestesia local se toma una pequeña muestra de la lesión, o se retira completa, según lo que la doctora considere mejor para su caso." },
+        { t: "Laboratorio", d: "La muestra se envía a un laboratorio de patología, donde se analiza para saber exactamente qué es." },
+        { t: "Resultado y plan", d: "La doctora le explica el resultado y le indica el tratamiento o el seguimiento que necesita." },
+      ],
+      recovery: "Si se toma una biopsia, las molestias suelen ser leves los primeros días y se controlan con los medicamentos que indique la doctora. Cuando llega el resultado del laboratorio, la doctora se lo explica y le indica los siguientes pasos.",
+      care: {
+        expect: [
+          { ic: "shield", t: "Durante la biopsia", s: "Con anestesia local, no debe sentir dolor." },
+          { ic: "leaf", t: "Primeros días", s: "Molestias leves en la zona, que se controlan con los medicamentos indicados." },
+          { ic: "crown", t: "El resultado", s: "La doctora se lo explica y le indica los siguientes pasos." },
+        ],
+        items: [
+          { ic: "pill", t: "Medicamentos", s: "Los que indique la doctora" },
+          { ic: "bowl", t: "Dieta blanda", s: "Alimentos suaves" },
+          { ic: "brush", t: "Buena higiene", s: "Para cuidar la zona" },
+          { ic: "calendar", t: "Resultado", s: "Asista a su cita de control" },
+        ],
+      },
+      price: {
+        lines: [{ label: "Biopsia y análisis", value: "A confirmar en la valoración" }],
+        note: "El costo depende de cada caso y la doctora se lo confirma en la consulta.",
+      },
+      faqs: [
+        { q: "¿Cuándo debo consultar?", a: "Cuando un bulto, una mancha o una llaga no sana en 2 semanas, o si crece, sangra, duele o cambia de color. No espere a que moleste: cuanto antes se valore, mejor.", viz: { kind: "chips", items: [{ t: "No sana en 2 semanas" }, { t: "Crece o cambia" }, { t: "Sangra o duele" }, { t: "Zona endurecida" }] } },
+        { q: "¿Qué es una biopsia?", a: "Es tomar una pequeña muestra de la lesión, con anestesia local, para analizarla en un laboratorio de patología. Es la forma de saber con certeza qué es y cuál es el mejor tratamiento.", viz: { kind: "flow", items: [{ t: "Muestra", s: "Con anestesia local" }, { t: "Laboratorio", s: "Análisis de patología" }, { t: "Resultado", s: "La doctora se lo explica" }] } },
+        { q: "¿Qué se necesita en la primera consulta?", a: "Una radiografía panorámica. Hágasela antes y tráigala el día de su consulta, para que la doctora evalúe su caso con detalle. Traiga también otros estudios que tenga y la lista de los medicamentos que toma." },
+        { q: "¿Toda lesión en la boca es grave?", a: "No. La mayoría son benignas, como las aftas, las mordeduras o algunos bultos de tejido blando. Pero a simple vista no siempre se pueden diferenciar, por eso es importante que las valore un especialista." },
+        { q: "¿Duele la biopsia?", a: "No durante el procedimiento, porque se realiza con anestesia local. Después puede haber molestias leves, que se controlan con medicamentos." },
+      ],
+    },
+    en: {
+      summary: "Assessment of lumps, patches or sores in the mouth, with a biopsy when needed, to know for certain what they are.",
+      what: "A mouth lesion is any change that appears on the gums, palate, tongue, lips or inside the cheeks: a lump, a patch, a sore or a wound that does not heal. Many are benign, but you cannot always tell what they are just by looking. As a maxillofacial surgeon, the doctor examines them and, when needed, takes a biopsy: a small sample sent to a pathology laboratory to get an exact diagnosis and decide on the treatment.",
+      art: {
+        labels: [
+          { t: "Palate", s: "lumps or patches" },
+          { t: "Tongue", s: "patches or sores" },
+          { t: "Lips", s: "and inner cheeks" },
+          { t: "Gums", s: "lumps or wounds" },
+        ],
+        caption: "They can appear anywhere in the mouth. If a lesion does not heal within 2 weeks, it should be assessed by a specialist.",
+      },
+      facts: [
+        { i: "xray", t: "Panoramic X-ray", s: "Bring it to your visit" },
+        { i: "plan", t: "Assessment", s: "The doctor examines the lesion" },
+        { i: "anest", t: "Biopsy", s: "Under local anesthesia, if needed" },
+        { i: "follow", t: "Laboratory", s: "Pathology diagnosis" },
+      ],
+      forWho: [
+        "A lump or swelling on the gums, palate, tongue or inside the cheeks.",
+        "White, red or dark patches that do not go away.",
+        "Sores or wounds that do not heal within 2 weeks.",
+        "Hardened areas, or areas that bleed or change in size or color.",
+        "A recommendation from your dentist to assess a lesion or take a biopsy.",
+      ],
+      steps: [
+        { t: "Assessment", d: "The doctor examines your mouth, asks how long you have had the lesion and how it has changed, and reviews your panoramic X-ray." },
+        { t: "Biopsy, if needed", d: "Under local anesthesia, a small sample of the lesion is taken, or the whole lesion is removed, depending on what the doctor considers best for your case." },
+        { t: "Laboratory", d: "The sample is sent to a pathology laboratory, where it is analyzed to find out exactly what it is." },
+        { t: "Result and plan", d: "The doctor explains the result and the treatment or follow-up you need." },
+      ],
+      recovery: "If a biopsy is taken, discomfort is usually mild during the first days and is controlled with the medication the doctor prescribes. When the laboratory result arrives, the doctor explains it and tells you the next steps.",
+      care: {
+        expect: [
+          { ic: "shield", t: "During the biopsy", s: "With local anesthesia, you should feel no pain." },
+          { ic: "leaf", t: "First days", s: "Mild discomfort in the area, controlled with the prescribed medication." },
+          { ic: "crown", t: "The result", s: "The doctor explains it and tells you the next steps." },
+        ],
+        items: [
+          { ic: "pill", t: "Medication", s: "As prescribed by the doctor" },
+          { ic: "bowl", t: "Soft diet", s: "Gentle foods" },
+          { ic: "brush", t: "Good hygiene", s: "To care for the area" },
+          { ic: "calendar", t: "Result", s: "Attend your follow-up visit" },
+        ],
+      },
+      price: {
+        lines: [{ label: "Biopsy and analysis", value: "To be confirmed at the assessment" }],
+        note: "The cost depends on each case and the doctor confirms it at the consultation.",
+      },
+      faqs: [
+        { q: "When should I see a specialist?", a: "When a lump, patch or sore does not heal within 2 weeks, or if it grows, bleeds, hurts or changes color. Don't wait until it bothers you: the sooner it is assessed, the better.", viz: { kind: "chips", items: [{ t: "Not healed in 2 weeks" }, { t: "Grows or changes" }, { t: "Bleeds or hurts" }, { t: "Hardened area" }] } },
+        { q: "What is a biopsy?", a: "It means taking a small sample of the lesion, under local anesthesia, to analyze it in a pathology laboratory. It is the way to know for certain what it is and what the best treatment is.", viz: { kind: "flow", items: [{ t: "Sample", s: "Under local anesthesia" }, { t: "Laboratory", s: "Pathology analysis" }, { t: "Result", s: "The doctor explains it" }] } },
+        { q: "What do I need for the first consultation?", a: "A panoramic X-ray. Have it taken beforehand and bring it on the day of your consultation, so the doctor can assess your case in detail. Also bring any other studies you have and a list of the medications you take." },
+        { q: "Is every mouth lesion serious?", a: "No. Most are benign, such as canker sores, bite injuries or some soft-tissue lumps. But they cannot always be told apart just by looking, which is why a specialist should assess them." },
+        { q: "Does the biopsy hurt?", a: "Not during the procedure, because it is done under local anesthesia. Afterwards there may be mild discomfort, which is controlled with medication." },
+      ],
+    },
+    fr: {
+      summary: "Évaluation des boules, taches ou plaies dans la bouche, avec biopsie si nécessaire, pour savoir avec certitude de quoi il s'agit.",
+      what: "Une lésion de la bouche est tout changement qui apparaît sur la gencive, le palais, la langue, les lèvres ou l'intérieur des joues : une boule, une tache, une plaie ou une blessure qui ne guérit pas. Beaucoup sont bénignes, mais on ne peut pas toujours savoir à l'œil nu de quoi il s'agit. La docteure, chirurgienne maxillo-faciale, les examine et, si nécessaire, réalise une biopsie : un petit prélèvement envoyé à un laboratoire d'anatomopathologie pour obtenir un diagnostic précis et décider du traitement.",
+      art: {
+        labels: [
+          { t: "Palais", s: "boules ou taches" },
+          { t: "Langue", s: "taches ou plaies" },
+          { t: "Lèvres", s: "et intérieur des joues" },
+          { t: "Gencive", s: "boules ou blessures" },
+        ],
+        caption: "Elles peuvent apparaître n'importe où dans la bouche. Si une lésion ne guérit pas en 2 semaines, il vaut mieux la faire évaluer par un spécialiste.",
+      },
+      facts: [
+        { i: "xray", t: "Panoramique", s: "Apportez-la à la consultation" },
+        { i: "plan", t: "Évaluation", s: "La docteure examine la lésion" },
+        { i: "anest", t: "Biopsie", s: "Sous anesthésie locale, si besoin" },
+        { i: "follow", t: "Laboratoire", s: "Diagnostic d'anatomopathologie" },
+      ],
+      forWho: [
+        "Une boule ou un gonflement sur la gencive, le palais, la langue ou l'intérieur des joues.",
+        "Des taches blanches, rouges ou foncées qui ne disparaissent pas.",
+        "Des plaies ou blessures qui ne guérissent pas en 2 semaines.",
+        "Des zones durcies, qui saignent ou qui changent de taille ou de couleur.",
+        "Une recommandation de votre dentiste pour évaluer une lésion ou faire une biopsie.",
+      ],
+      steps: [
+        { t: "Évaluation", d: "La docteure examine votre bouche, vous demande depuis quand vous avez la lésion et comment elle a évolué, et consulte votre radiographie panoramique." },
+        { t: "Biopsie, si besoin", d: "Sous anesthésie locale, un petit prélèvement de la lésion est réalisé, ou la lésion est retirée entièrement, selon ce que la docteure juge le mieux pour votre cas." },
+        { t: "Laboratoire", d: "Le prélèvement est envoyé à un laboratoire d'anatomopathologie, où il est analysé pour savoir exactement de quoi il s'agit." },
+        { t: "Résultat et plan", d: "La docteure vous explique le résultat et le traitement ou le suivi nécessaire." },
+      ],
+      recovery: "En cas de biopsie, la gêne est généralement légère les premiers jours et se contrôle avec les médicaments prescrits par la docteure. Quand le résultat du laboratoire arrive, la docteure vous l'explique et vous indique les étapes suivantes.",
+      care: {
+        expect: [
+          { ic: "shield", t: "Pendant la biopsie", s: "Sous anesthésie locale, vous ne devriez rien sentir." },
+          { ic: "leaf", t: "Premiers jours", s: "Légère gêne dans la zone, contrôlée avec les médicaments prescrits." },
+          { ic: "crown", t: "Le résultat", s: "La docteure vous l'explique et vous indique la suite." },
+        ],
+        items: [
+          { ic: "pill", t: "Médicaments", s: "Ceux prescrits par la docteure" },
+          { ic: "bowl", t: "Alimentation douce", s: "Aliments mous" },
+          { ic: "brush", t: "Bonne hygiène", s: "Pour protéger la zone" },
+          { ic: "calendar", t: "Résultat", s: "Venez à votre rendez-vous de suivi" },
+        ],
+      },
+      price: {
+        lines: [{ label: "Biopsie et analyse", value: "À confirmer lors de l'évaluation" }],
+        note: "Le coût dépend de chaque cas et la docteure vous le confirme à la consultation.",
+      },
+      faqs: [
+        { q: "Quand faut-il consulter ?", a: "Quand une boule, une tache ou une plaie ne guérit pas en 2 semaines, ou si elle grossit, saigne, fait mal ou change de couleur. N'attendez pas qu'elle vous gêne : plus tôt elle est évaluée, mieux c'est.", viz: { kind: "chips", items: [{ t: "Pas guérie en 2 semaines" }, { t: "Grossit ou change" }, { t: "Saigne ou fait mal" }, { t: "Zone durcie" }] } },
+        { q: "Qu'est-ce qu'une biopsie ?", a: "C'est prélever un petit échantillon de la lésion, sous anesthésie locale, pour l'analyser dans un laboratoire d'anatomopathologie. C'est la façon de savoir avec certitude de quoi il s'agit et quel est le meilleur traitement.", viz: { kind: "flow", items: [{ t: "Prélèvement", s: "Sous anesthésie locale" }, { t: "Laboratoire", s: "Analyse" }, { t: "Résultat", s: "La docteure l'explique" }] } },
+        { q: "Que faut-il pour la première consultation ?", a: "Une radiographie panoramique. Faites-la avant et apportez-la le jour de la consultation, pour que la docteure puisse évaluer votre cas en détail. Apportez aussi vos autres examens et la liste des médicaments que vous prenez." },
+        { q: "Toute lésion de la bouche est-elle grave ?", a: "Non. La plupart sont bénignes, comme les aphtes, les morsures ou certaines boules de tissu mou. Mais on ne peut pas toujours les distinguer à l'œil nu, c'est pourquoi un spécialiste doit les évaluer." },
+        { q: "La biopsie fait-elle mal ?", a: "Pas pendant l'intervention, car elle se fait sous anesthésie locale. Ensuite, il peut y avoir une légère gêne, contrôlée avec des médicaments." },
+      ],
+    },
+  },
+  {
     service: "cirugia-estetica-facial",
     index: 0,
     slug: "lipopapada-perfilamiento-mandibular",
