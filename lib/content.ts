@@ -2667,7 +2667,7 @@ const fr: Dict = {
   urgent: {
     nav: "Urgences",
     pill: "Urgence",
-    homeLink: "C'est urgent ? Prise en charge le jour même",
+    homeLink: "Urgence ? Prise en charge le jour même",
     metaTitle: "Urgences maxillo-faciales le jour même à Las Terrenas",
     metaDesc: "Accidents, coups au visage ou à la bouche, fractures et fortes douleurs : la Dre Celia Hernández, chirurgienne buccale et maxillo-faciale, essaie de vous recevoir le jour même à Las Terrenas, Samaná et Sánchez.",
     eyebrow: "Prise en charge le jour même",
