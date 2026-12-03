@@ -88,3 +88,7 @@ export const tracking = {
   adsLabels: { booking: "", contact: "" },
   metaPixel: "",
 };
+
+// Logos de las sociedades de la doctora (Omar asume el uso, 2 dic 2026). Archivo en public/instituciones/.
+// Si una sigla no tiene logo, la tarjeta muestra la sigla en letra de la marca.
+export const institutionLogos: Record<string, string> = {};

@@ -446,7 +446,16 @@ const es = {
   institutions: {
     eyebrow: "Instituciones",
     title: "Sociedades e instituciones a las que pertenecemos",
-    items: [] as string[],
+    intro: "La Dra. Celia Hernández Mauricio forma parte de estas sociedades profesionales, que promueven la formación continua, la ética y la calidad en la atención de los pacientes.",
+    member: "Miembro",
+    activeMember: "Miembro activo",
+    // s = sigla (también busca el logo en `institutionLogos` de lib/site.ts) · n = nombre · d = descripción · c = país
+    items: [
+      { s: "SODOCIBUMAX", n: "Sociedad Dominicana de Cirugía Bucal y Maxilofacial", d: "Agrupa a los cirujanos bucomaxilofaciales de la República Dominicana.", c: "República Dominicana", active: true },
+      { s: "SDIO", n: "Sociedad Dominicana de Implantología Oral", d: "Reúne a los profesionales dedicados a los implantes dentales en el país.", c: "República Dominicana", active: false },
+      { s: "CDO", n: "Colegio Dominicano de Odontólogos", d: "Colegio profesional que vela por el ejercicio ético de la odontología en el país.", c: "República Dominicana", active: false },
+      { s: "SECOM CyC", n: "Sociedad Española de Cirugía Oral y Maxilofacial y de Cabeza y Cuello", d: "Sociedad científica de la especialidad en España, fundada en 1965.", c: "España", active: false },
+    ] as { s: string; n: string; d: string; c: string; active: boolean }[],
   },
   contact: {
     eyebrow: "Agenda tu consulta",
@@ -1403,7 +1412,15 @@ const en: Dict = {
   institutions: {
     eyebrow: "Institutions",
     title: "Societies and institutions we belong to",
-    items: [],
+    intro: "Dr. Celia Hernández Mauricio is a member of these professional societies, which promote continuing education, ethics and quality in patient care.",
+    member: "Member",
+    activeMember: "Active member",
+    items: [
+      { s: "SODOCIBUMAX", n: "Dominican Society of Oral and Maxillofacial Surgery", d: "Brings together the oral and maxillofacial surgeons of the Dominican Republic.", c: "Dominican Republic", active: true },
+      { s: "SDIO", n: "Dominican Society of Oral Implantology", d: "Brings together the professionals dedicated to dental implants in the country.", c: "Dominican Republic", active: false },
+      { s: "CDO", n: "Dominican College of Dentists", d: "The professional body that oversees the ethical practice of dentistry in the country.", c: "Dominican Republic", active: false },
+      { s: "SECOM CyC", n: "Spanish Society of Oral and Maxillofacial and Head and Neck Surgery", d: "The scientific society of the specialty in Spain, founded in 1965.", c: "Spain", active: false },
+    ],
   },
   contact: {
     eyebrow: "Book Appointment",
@@ -2359,7 +2376,15 @@ const fr: Dict = {
   institutions: {
     eyebrow: "Institutions",
     title: "Sociétés et institutions dont nous sommes membres",
-    items: [],
+    intro: "La Dre Celia Hernández Mauricio est membre de ces sociétés professionnelles, qui promeuvent la formation continue, l'éthique et la qualité des soins aux patients.",
+    member: "Membre",
+    activeMember: "Membre actif",
+    items: [
+      { s: "SODOCIBUMAX", n: "Société dominicaine de chirurgie buccale et maxillo-faciale", d: "Réunit les chirurgiens buccaux et maxillo-faciaux de la République dominicaine.", c: "République dominicaine", active: true },
+      { s: "SDIO", n: "Société dominicaine d'implantologie orale", d: "Réunit les professionnels qui se consacrent aux implants dentaires dans le pays.", c: "République dominicaine", active: false },
+      { s: "CDO", n: "Ordre dominicain des dentistes", d: "L'ordre professionnel qui veille à l'exercice éthique de la dentisterie dans le pays.", c: "République dominicaine", active: false },
+      { s: "SECOM CyC", n: "Société espagnole de chirurgie orale et maxillo-faciale et de la tête et du cou", d: "La société scientifique de la spécialité en Espagne, fondée en 1965.", c: "Espagne", active: false },
+    ],
   },
   contact: {
     eyebrow: "Prendre rendez-vous",

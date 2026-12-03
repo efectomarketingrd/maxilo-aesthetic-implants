@@ -55,6 +55,7 @@ export default function Schema({ t, lang, faq = true }: { t: Dict; lang: Locale;
       jobTitle: t.about.doctorRole,
       image: `${site.url}/brand/doctora-retrato.jpg`,
       worksFor: { "@id": clinicId },
+      memberOf: t.institutions.items.map((x) => ({ "@type": "Organization", name: x.n, alternateName: x.s })),
       address: { "@type": "PostalAddress", addressLocality: site.address.locality, addressCountry: site.address.country },
     },
     { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name, inLanguage: lang },
