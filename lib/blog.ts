@@ -21,6 +21,7 @@ import { img } from "./images";
 //   { refs: [{ t, url }] }         → fuentes
 //   { doc: { eyebrow, name, role, text, chips, book, more, service, slug } } → tarjeta de la doctora con botones
 //   { ci: "arch" | "compare", labels, caption } → implante personalizado animado (arcada desde arriba / corte del hueso)
+//   { recovery: { steps, care, careTitle, stat? } } → recuperación animada (camino + cuidados ✓ + dato destacado)
 //   { checklist: { items: [{ ic, t, d }], done } } → lista de verificación animada (ic: person | box | clipboard | clinic | tag | calendar)
 
 type Pair = { t: string; d: string };
@@ -36,6 +37,7 @@ export type Block =
   | { faq: { q: string; a: string }[] }
   | { refs: { t: string; url: string }[] }
   | { checklist: { items: (Pair & { ic: CheckIcon })[]; done: string } }
+  | { recovery: { steps: Pair[]; care: string[]; careTitle: string; stat?: { n: string; t: string } } }
   | { ci: "arch" | "compare"; labels: { t: string; s?: string }[]; caption: string }
   | { doc: { eyebrow: string; name: string; role: string; text: string; chips: string[]; book: string; more: string; service: ServiceSlug; slug: string } };
 
@@ -106,8 +108,19 @@ export const posts: Post[] = [
         { h: "¿Por qué se piden tantas evaluaciones antes de operar?" },
         { p: "Al ser una cirugía más amplia que la de un implante convencional, y habitualmente con anestesia general, hay que confirmar que el corazón, los pulmones y los análisis de sangre están en orden. Los análisis suelen incluir hemograma, pruebas de coagulación, glicemia, función de los riñones y del hígado, tipo de sangre y pruebas de infecciones. No es un trámite: es parte de que la cirugía sea segura." },
         { h: "Recuperación" },
-        { p: "Después de la cirugía es normal tener inflamación y molestias, que suelen ser mayores los primeros 2 o 3 días y van bajando durante la primera semana. Se indican medicamentos, una dieta blanda, mucha higiene y reposo relativo. Si viene del extranjero, conviene planificar una estancia de al menos 7 a 10 días en Las Terrenas para los primeros controles." },
-        { p: "Los estudios recientes con implantes subperiósticos hechos con tecnología digital reportan buenos resultados, con una supervivencia superior al 95 % a corto y mediano plazo. Como es una técnica moderna, todavía hay menos estudios a largo plazo que con los implantes convencionales, por eso la buena selección del caso y los controles son clave." },
+        {
+          recovery: {
+            steps: [
+              { t: "Días 1 a 3", d: "Inflamación y molestias, controladas con medicamentos." },
+              { t: "Primera semana", d: "La inflamación baja día a día." },
+              { t: "Días 7 a 10", d: "Primeros controles. Si viene de fuera, la doctora le confirma cuándo puede viajar." },
+              { t: "Prótesis definitiva", d: "Cuando la doctora lo indique, y siguen los controles." },
+            ],
+            careTitle: "Sus cuidados",
+            care: ["Medicamentos indicados", "Dieta blanda", "Higiene cuidadosa", "Reposo relativo"],
+            stat: { n: "+95 %", t: "de supervivencia a corto y mediano plazo en estudios recientes. Por ser una técnica moderna, aún hay menos datos a largo plazo: la selección del caso y los controles son clave." },
+          },
+        },
         { h: "¿Vive fuera del país? Envíe sus estudios para una valoración a distancia" },
         {
           checklist: {
@@ -195,8 +208,19 @@ export const posts: Post[] = [
         { h: "Why are so many evaluations needed before surgery?" },
         { p: "Because it is a larger surgery than a conventional implant, and usually under general anesthesia, it is important to confirm that the heart, lungs and blood tests are in order. Tests usually include a complete blood count, clotting tests, blood sugar, kidney and liver function, blood type and infection screening. It is not a formality: it is part of making the surgery safe." },
         { h: "Recovery" },
-        { p: "After surgery it is normal to have swelling and discomfort, which are usually greatest during the first 2 or 3 days and ease over the first week. Medication, a soft diet, careful hygiene and relative rest are prescribed. If you are coming from abroad, plan to stay at least 7 to 10 days in Las Terrenas for the first check-ups." },
-        { p: "Recent studies of subperiosteal implants made with digital technology report good results, with survival above 95% in the short and medium term. Because it is a modern technique, there are still fewer long-term studies than for conventional implants, which is why careful case selection and follow-up are key." },
+        {
+          recovery: {
+            steps: [
+              { t: "Days 1 to 3", d: "Swelling and discomfort, controlled with medication." },
+              { t: "First week", d: "Swelling goes down day by day." },
+              { t: "Days 7 to 10", d: "First check-ups. If you came from abroad, the doctor confirms when you can travel." },
+              { t: "Final prosthesis", d: "When the doctor indicates, followed by check-ups." },
+            ],
+            careTitle: "Your care",
+            care: ["Prescribed medication", "Soft diet", "Careful hygiene", "Relative rest"],
+            stat: { n: "95%+", t: "survival in the short and medium term in recent studies. As a modern technique, there is less long-term data: case selection and follow-up are key." },
+          },
+        },
         { h: "Live abroad? Send your scans for a remote assessment" },
         {
           checklist: {
@@ -284,8 +308,19 @@ export const posts: Post[] = [
         { h: "Pourquoi autant d'examens avant l'opération ?" },
         { p: "Comme il s'agit d'une chirurgie plus étendue qu'un implant classique, généralement sous anesthésie générale, il faut vérifier que le cœur, les poumons et les analyses de sang sont en ordre. Les analyses comprennent en général une numération sanguine, un bilan de coagulation, la glycémie, la fonction rénale et hépatique, le groupe sanguin et un dépistage des infections. Ce n'est pas une formalité : cela fait partie de la sécurité de la chirurgie." },
         { h: "Récupération" },
-        { p: "Après la chirurgie, il est normal d'avoir un gonflement et une gêne, en général plus importants les 2 ou 3 premiers jours, qui diminuent au cours de la première semaine. Des médicaments, une alimentation douce, une bonne hygiène et un repos relatif sont prescrits. Si vous venez de l'étranger, prévoyez un séjour d'au moins 7 à 10 jours à Las Terrenas pour les premiers contrôles." },
-        { p: "Les études récentes sur les implants sous-périostés fabriqués avec la technologie numérique rapportent de bons résultats, avec une survie supérieure à 95 % à court et moyen terme. Comme il s'agit d'une technique moderne, il y a encore moins d'études à long terme que pour les implants classiques : la bonne sélection du cas et le suivi sont donc essentiels." },
+        {
+          recovery: {
+            steps: [
+              { t: "Jours 1 à 3", d: "Gonflement et gêne, contrôlés par des médicaments." },
+              { t: "Première semaine", d: "Le gonflement diminue jour après jour." },
+              { t: "Jours 7 à 10", d: "Premiers contrôles. Si vous venez de l'étranger, la docteure confirme quand voyager." },
+              { t: "Prothèse définitive", d: "Quand la docteure l'indique, puis les contrôles." },
+            ],
+            careTitle: "Vos soins",
+            care: ["Médicaments prescrits", "Alimentation douce", "Hygiène soignée", "Repos relatif"],
+            stat: { n: "+95 %", t: "de survie à court et moyen terme dans les études récentes. Technique moderne : moins de données à long terme, d'où l'importance de la sélection du cas et du suivi." },
+          },
+        },
         { h: "Vous vivez à l'étranger ? Envoyez vos examens pour une évaluation à distance" },
         {
           checklist: {

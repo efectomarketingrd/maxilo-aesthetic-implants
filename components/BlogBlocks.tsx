@@ -399,3 +399,50 @@ function BlogCiCompare({ labels, caption }: { labels: CiLabel[]; caption: string
     </InView>
   );
 }
+
+// Recuperación en un vistazo: camino de momentos con una línea dorada que avanza, cuidados que se marcan ✓
+// y, opcional, un dato destacado (p. ej. supervivencia) que aparece al final.
+const REC_ICONS = [
+  "M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z M9 12l2 2 4-4", // protección
+  "M5 19c0-8 5-13 14-14 0 9-5 14-13 14z M5 19l8-8", // mejora
+  "M4 6h16v14H4z M4 10h16 M8 4v4 M16 4v4 M9 15l2 2 4-4", // control
+  "M8 4.5c-2.3 0-3.8 1.7-3.8 4.2 0 2.1.9 3.6 1.3 6.2.3 2.1.6 5.1 2.1 5.1 1.3 0 1.5-3 2.1-4.6.3-.8.7-1.3 1.3-1.3h1.6c.6 0 1 .5 1.3 1.3.6 1.6.8 4.6 2.1 4.6 1.5 0 1.8-3 2.1-5.1.4-2.6 1.3-4.1 1.3-6.2 0-2.5-1.5-4.2-3.8-4.2-1.7 0-2.4 1-4 1s-2.3-1-4-1z", // diente
+];
+export function BlogRecovery({ steps, care, careTitle, stat }: { steps: Pair[]; care: string[]; careTitle: string; stat?: { n: string; t: string } }) {
+  return (
+    <InView className="bb-rec">
+      <ol className="bb-rec__path">
+        {steps.map((s, i) => (
+          <li key={s.t} style={{ "--i": i } as React.CSSProperties}>
+            <span className="bb-rec__ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <path d={REC_ICONS[i % REC_ICONS.length]} />
+              </svg>
+            </span>
+            <strong>{s.t}</strong>
+            <small>{s.d}</small>
+          </li>
+        ))}
+      </ol>
+      <p className="bb-rec__label">{careTitle}</p>
+      <ul className="bb-rec__care">
+        {care.map((c, i) => (
+          <li key={c} style={{ "--i": i } as React.CSSProperties}>
+            <span className="bb-rec__chk" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" pathLength={1} />
+              </svg>
+            </span>
+            {c}
+          </li>
+        ))}
+      </ul>
+      {stat && (
+        <div className="bb-rec__stat">
+          <span>{stat.n}</span>
+          <p>{stat.t}</p>
+        </div>
+      )}
+    </InView>
+  );
+}
