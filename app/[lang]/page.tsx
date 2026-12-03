@@ -214,19 +214,38 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <div className="container">
             <Head eyebrow={t.reviews.eyebrow} title={t.reviews.title} />
           </div>
-          <div className="h5-reviews">
+          <InView className="h5-reviews">
             {(t.reviews.items.length ? t.reviews.items : [null, null, null]).map((r, i) => (
-              <figure className={`h5-review ${r ? "" : "h5-review--pending"}`} key={r?.name ?? i}>
-                <div className="h5-review__stars">
-                  {[1, 2, 3, 4, 5].map((k) => (
-                    <Star key={k} />
-                  ))}
+              <figure className={`h5-review ${r ? "" : "h5-review--pending"}`} key={r?.name ?? i} style={{ "--i": i } as React.CSSProperties}>
+                <div className="h5-review__top">
+                  <span className="h5-review__q" aria-hidden="true">
+                    “
+                  </span>
+                  <div className="h5-review__stars" role="img" aria-label="5/5">
+                    {[1, 2, 3, 4, 5].map((k) => (
+                      <Star key={k} />
+                    ))}
+                  </div>
                 </div>
                 <blockquote>{r ? r.text : t.reviews.emptyText}</blockquote>
-                <figcaption>{r ? `${r.name} · ${t.reviews.source}${r.note ? ` (${r.note})` : ""}` : t.pending}</figcaption>
+                <figcaption className="h5-review__by">
+                  <span className="h5-review__av" aria-hidden="true">
+                    {r ? r.name.charAt(0) : "·"}
+                  </span>
+                  <span className="h5-review__who">
+                    <strong>{r ? r.name : t.pending}</strong>
+                    {r && (
+                      <span className="h5-review__src">
+                        <Check />
+                        {t.reviews.source}
+                      </span>
+                    )}
+                    {r?.note && <span className="h5-review__note">{r.note}</span>}
+                  </span>
+                </figcaption>
               </figure>
             ))}
-          </div>
+          </InView>
           <p className="h5-reviews__all">
             <a href={site.maps} target="_blank" rel="noopener noreferrer" data-track="reviews_google">
               {t.reviews.all}
