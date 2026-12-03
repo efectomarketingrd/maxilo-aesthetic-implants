@@ -59,6 +59,274 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "implantes-personalizados-cuando-no-hay-hueso-suficiente",
+    date: "2026-12-03",
+    cover: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZ8my4o5R9prXx0ZTCU28u6qVU/hf_20261203_154229_8d359a0d-c7f6-4233-b3ba-ebb5470bf3e7.png", // Higgsfield, 3 dic 2026
+    service: "implantes-cirugia-oral",
+    readMinutes: 7,
+    es: {
+      title: "Implantes personalizados: la solución cuando no hay hueso suficiente para implantes convencionales",
+      excerpt: "Qué es un implante subperióstico a medida impreso en 3D, para quién es, cómo se diseña con sus estudios digitales y qué esperar de la cirugía y la recuperación.",
+      category: "Implantes y cirugía oral",
+      body: [
+        { p: "Cuando se pierden los dientes durante muchos años, el hueso del maxilar se va reduciendo. Llega un punto en que no queda espacio suficiente para colocar implantes convencionales, y a muchas personas les dicen que necesitan varios injertos de hueso o que no tienen solución fija. Hoy existe otra alternativa: un implante diseñado a la medida exacta de su hueso." },
+        { h: "¿Qué es un implante personalizado?" },
+        { p: "Es una estructura de titanio, fabricada con impresión 3D, que se diseña a partir de la tomografía de cada paciente. A diferencia del implante convencional, que se introduce dentro del hueso como un tornillo, el implante personalizado se apoya sobre el hueso, por debajo de la encía (por eso se llama subperióstico), y se fija con pequeños tornillos. De esa estructura salen los puntos de anclaje donde luego se sujeta la prótesis fija." },
+        { p: "Al estar hecho a la medida de su anatomía, se adapta como una pieza única. Se puede usar en el maxilar superior o en el inferior." },
+        {
+          compare: {
+            yes: { t: "Implante personalizado", items: ["Diseñado a la medida con su tomografía", "Se apoya sobre el hueso que usted ya tiene", "Suele evitar los injertos de hueso grandes", "Una sola pieza para toda la arcada o una zona", "Pensado para casos con poco hueso"] },
+            no: { t: "Implante convencional", items: ["Piezas estándar en varios tamaños", "Se coloca dentro del hueso", "Necesita una altura y un grosor mínimos de hueso", "Si falta hueso, primero se hace un injerto", "La opción habitual cuando hay hueso suficiente"] },
+          },
+        },
+        { tip: "El implante convencional sigue siendo la primera opción cuando hay hueso suficiente. El personalizado es para los casos en que no lo hay. La doctora le indica cuál conviene en su caso." },
+        { h: "¿Para quién es?" },
+        {
+          points: [
+            { ic: "anatomy", t: "Poco hueso en el maxilar", d: "Personas que perdieron los dientes hace años y cuyo hueso ya no permite colocar implantes convencionales." },
+            { ic: "face", t: "Sin dientes en una arcada", d: "Quienes han perdido todos los dientes de arriba o de abajo y desean una prótesis fija en lugar de una dentadura removible." },
+            { ic: "needle", t: "Injertos que no funcionaron o que prefiere evitar", d: "Pacientes a los que les fallaron injertos de hueso, o que buscan una alternativa a varias cirugías de injerto." },
+            { ic: "shield", t: "Casos complejos", d: "Situaciones después de traumatismos o cirugías en las que la anatomía del hueso cambió." },
+          ],
+        },
+        { h: "Cómo es el proceso" },
+        {
+          timeline: [
+            { t: "Valoración y estudios digitales", d: "Se toman una tomografía (archivo DICOM), un escáner intraoral (archivo STL) y fotografías de la boca. Con ellos, la doctora estudia su hueso en 3D." },
+            { t: "Diseño y fabricación", d: "El implante y la prótesis se planifican en la computadora y el implante se imprime en titanio. Entre los estudios y la cirugía suelen pasar alrededor de 1 a 2 meses, según el caso." },
+            { t: "Evaluación prequirúrgica", d: "Análisis de laboratorio y evaluaciones del cardiólogo y del neumólogo, para operar con total seguridad." },
+            { t: "Cirugía", d: "Se coloca el implante, habitualmente con anestesia general. En muchos casos se instala una prótesis provisional poco después." },
+            { t: "Prótesis definitiva", d: "Se coloca la prótesis fija definitiva, por ejemplo de zirconio, y siguen los controles." },
+          ],
+        },
+        { h: "¿Por qué se piden tantas evaluaciones antes de operar?" },
+        { p: "Al ser una cirugía más amplia que la de un implante convencional, y habitualmente con anestesia general, hay que confirmar que el corazón, los pulmones y los análisis de sangre están en orden. Los análisis suelen incluir hemograma, pruebas de coagulación, glicemia, función de los riñones y del hígado, tipo de sangre y pruebas de infecciones. No es un trámite: es parte de que la cirugía sea segura." },
+        { h: "Recuperación" },
+        { p: "Después de la cirugía es normal tener inflamación y molestias, que suelen ser mayores los primeros 2 o 3 días y van bajando durante la primera semana. Se indican medicamentos, una dieta blanda, mucha higiene y reposo relativo. Si viene del extranjero, conviene planificar una estancia de al menos 7 a 10 días en Las Terrenas para los primeros controles." },
+        { p: "Los estudios recientes con implantes subperiósticos hechos con tecnología digital reportan buenos resultados, con una supervivencia superior al 95 % a corto y mediano plazo. Como es una técnica moderna, todavía hay menos estudios a largo plazo que con los implantes convencionales, por eso la buena selección del caso y los controles son clave." },
+        { h: "¿Vive fuera del país? Envíe sus estudios para una valoración a distancia" },
+        {
+          checklist: {
+            items: [
+              { ic: "clipboard", t: "Tomografía (DICOM)", d: "El archivo completo de su tomografía de los maxilares, no solo las imágenes." },
+              { ic: "box", t: "Escáner intraoral (STL)", d: "Si ya se lo hicieron. Si no, se puede hacer en la valoración." },
+              { ic: "person", t: "Fotografías de la boca", d: "Fotos claras de sus dientes o encías, de frente y de los lados." },
+              { ic: "calendar", t: "Sus datos y fechas", d: "Su nombre, un teléfono y cuándo podría viajar." },
+            ],
+            done: "Envíelo a dracelia.maxiloestetica@gmail.com o por WhatsApp",
+          },
+        },
+        { tip: "Con sus estudios, la doctora puede decirle si un implante personalizado es una opción para usted antes de que viaje. El costo se confirma en la valoración, porque cada implante se diseña para un solo paciente." },
+        {
+          doc: {
+            eyebrow: "Implantes personalizados en Las Terrenas",
+            name: "Dra. Celia Hernández Mauricio",
+            role: "Cirujana maxilofacial · Maxilo Aesthetic Implants",
+            text: "Estudia su caso con tomografía y escáner, planifica el implante a su medida, realiza la cirugía y le acompaña hasta su prótesis definitiva.",
+            chips: ["Cirujana maxilofacial", "Planificación digital 3D", "Valoración a distancia", "Paquete con hospedaje"],
+            book: "Agendar mi valoración",
+            more: "Ver implantes dentales",
+            service: "implantes-cirugia-oral",
+            slug: "implantes-dentales",
+          },
+        },
+        { h: "Preguntas frecuentes" },
+        {
+          faq: [
+            { q: "¿El implante personalizado es lo mismo que un implante convencional?", a: "No. El convencional es un tornillo estándar que se coloca dentro del hueso. El personalizado es una estructura de titanio diseñada con su tomografía, que se apoya sobre el hueso. Se usa cuando no hay hueso suficiente para los convencionales." },
+            { q: "¿Necesito injertos de hueso?", a: "Una de las ventajas del implante personalizado es que, en muchos casos, evita los injertos de hueso grandes, porque se adapta al hueso que usted ya tiene. La doctora lo confirma con sus estudios." },
+            { q: "¿Cuánto tiempo dura todo el tratamiento?", a: "Desde los estudios hasta la cirugía suelen pasar alrededor de 1 a 2 meses, por el diseño y la fabricación. Después, la prótesis definitiva se coloca cuando la doctora lo indique. En la valoración le explica los tiempos de su caso." },
+            { q: "¿Saldré con dientes después de la cirugía?", a: "En muchos casos se coloca una prótesis provisional poco después de la cirugía, para que no esté sin dientes. La doctora le indica si es posible en su caso." },
+            { q: "¿Duele la cirugía?", a: "No durante el procedimiento, que habitualmente se realiza con anestesia general. Después hay inflamación y molestias los primeros días, que se controlan con medicamentos." },
+            { q: "¿Cuánto cuesta un implante personalizado?", a: "Cada implante se diseña y se fabrica para un solo paciente, por eso el costo depende de su caso y se confirma en la valoración." },
+          ],
+        },
+        {
+          refs: [
+            { t: "Anitua E, et al. Clinical performance of additively manufactured subperiosteal implants: a systematic review. Int J Implant Dent, 2024.", url: "https://journalimplantdent.springeropen.com/articles/10.1186/s40729-024-00521-6" },
+            { t: "Al-Nawas B, Bär AK. Virtual surgical planning and customized subperiosteal implants: a systematic review. Int J Oral Maxillofac Surg, 2025.", url: "https://doi.org/10.1016/j.ijom.2025.04.001" },
+            { t: "Mangano C, et al. Custom-made 3D printed subperiosteal titanium implants for the prosthetic restoration of the atrophic posterior mandible of elderly patients. 3D Print Med, 2020.", url: "https://doi.org/10.1186/s41205-019-0055-x" },
+            { t: "Custom-fabricated subperiosteal implants in severe posterior maxillary atrophy (University of Sassari, UMONS). J Oral Maxillofac Surg, 2025.", url: "https://orbi.umons.ac.be/bitstream/20.500.12907/53365/1/1-s2.0-S0278239125001119-main.pdf" },
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "Custom implants: the solution when there isn't enough bone for conventional implants",
+      excerpt: "What a custom 3D-printed subperiosteal implant is, who it is for, how it is designed from your digital scans, and what to expect from surgery and recovery.",
+      category: "Implants and oral surgery",
+      body: [
+        { p: "When teeth have been missing for many years, the jawbone gradually shrinks. At some point there is not enough room left for conventional implants, and many people are told they need several bone grafts or that a fixed solution is not possible. Today there is another option: an implant designed to the exact shape of your bone." },
+        { h: "What is a custom implant?" },
+        { p: "It is a titanium framework, made with 3D printing, designed from each patient's CT scan. Unlike a conventional implant, which goes into the bone like a screw, a custom implant rests on top of the bone, under the gum (which is why it is called subperiosteal), and is secured with small screws. The framework has anchor points where the fixed prosthesis is later attached." },
+        { p: "Because it is made to fit your anatomy, it fits like a one-of-a-kind piece. It can be used in the upper or the lower jaw." },
+        {
+          compare: {
+            yes: { t: "Custom implant", items: ["Designed to measure from your CT scan", "Rests on the bone you already have", "Often avoids large bone grafts", "One piece for the whole arch or an area", "Intended for cases with little bone"] },
+            no: { t: "Conventional implant", items: ["Standard pieces in several sizes", "Placed inside the bone", "Needs a minimum bone height and width", "If bone is missing, a graft comes first", "The usual option when there is enough bone"] },
+          },
+        },
+        { tip: "The conventional implant is still the first choice when there is enough bone. The custom implant is for cases where there isn't. The doctor will tell you which one suits your case." },
+        { h: "Who is it for?" },
+        {
+          points: [
+            { ic: "anatomy", t: "Little bone in the jaw", d: "People who lost their teeth years ago and whose bone no longer allows conventional implants." },
+            { ic: "face", t: "No teeth in one arch", d: "Those who have lost all their upper or lower teeth and want a fixed prosthesis instead of a removable denture." },
+            { ic: "needle", t: "Grafts that failed or that you prefer to avoid", d: "Patients whose bone grafts failed, or who are looking for an alternative to several grafting surgeries." },
+            { ic: "shield", t: "Complex cases", d: "Situations after trauma or surgery in which the shape of the bone has changed." },
+          ],
+        },
+        { h: "How the process works" },
+        {
+          timeline: [
+            { t: "Assessment and digital scans", d: "A CT scan (DICOM file), an intraoral scan (STL file) and photographs of the mouth are taken. With them, the doctor studies your bone in 3D." },
+            { t: "Design and manufacturing", d: "The implant and the prosthesis are planned on the computer and the implant is printed in titanium. Usually about 1 to 2 months pass between the scans and the surgery, depending on the case." },
+            { t: "Pre-surgical evaluation", d: "Laboratory tests and evaluations by a cardiologist and a pulmonologist, so the surgery is completely safe." },
+            { t: "Surgery", d: "The implant is placed, usually under general anesthesia. In many cases a provisional prosthesis is fitted shortly afterwards." },
+            { t: "Final prosthesis", d: "The final fixed prosthesis, for example in zirconia, is placed, followed by check-ups." },
+          ],
+        },
+        { h: "Why are so many evaluations needed before surgery?" },
+        { p: "Because it is a larger surgery than a conventional implant, and usually under general anesthesia, it is important to confirm that the heart, lungs and blood tests are in order. Tests usually include a complete blood count, clotting tests, blood sugar, kidney and liver function, blood type and infection screening. It is not a formality: it is part of making the surgery safe." },
+        { h: "Recovery" },
+        { p: "After surgery it is normal to have swelling and discomfort, which are usually greatest during the first 2 or 3 days and ease over the first week. Medication, a soft diet, careful hygiene and relative rest are prescribed. If you are coming from abroad, plan to stay at least 7 to 10 days in Las Terrenas for the first check-ups." },
+        { p: "Recent studies of subperiosteal implants made with digital technology report good results, with survival above 95% in the short and medium term. Because it is a modern technique, there are still fewer long-term studies than for conventional implants, which is why careful case selection and follow-up are key." },
+        { h: "Live abroad? Send your scans for a remote assessment" },
+        {
+          checklist: {
+            items: [
+              { ic: "clipboard", t: "CT scan (DICOM)", d: "The full file of your jaw CT scan, not just the images." },
+              { ic: "box", t: "Intraoral scan (STL)", d: "If you already have one. If not, it can be done at the assessment." },
+              { ic: "person", t: "Photos of your mouth", d: "Clear photos of your teeth or gums, from the front and the sides." },
+              { ic: "calendar", t: "Your details and dates", d: "Your name, a phone number and when you could travel." },
+            ],
+            done: "Send it to dracelia.maxiloestetica@gmail.com or via WhatsApp",
+          },
+        },
+        { tip: "With your scans, the doctor can tell you whether a custom implant is an option for you before you travel. The cost is confirmed at the assessment, because each implant is designed for one patient only." },
+        {
+          doc: {
+            eyebrow: "Custom implants in Las Terrenas",
+            name: "Dr. Celia Hernández Mauricio",
+            role: "Maxillofacial surgeon · Maxilo Aesthetic Implants",
+            text: "She studies your case with a CT scan and an intraoral scan, plans the implant to your measurements, performs the surgery and stays with you until your final prosthesis.",
+            chips: ["Maxillofacial surgeon", "3D digital planning", "Remote assessment", "Package with accommodation"],
+            book: "Book my assessment",
+            more: "See dental implants",
+            service: "implantes-cirugia-oral",
+            slug: "implantes-dentales",
+          },
+        },
+        { h: "Frequently asked questions" },
+        {
+          faq: [
+            { q: "Is a custom implant the same as a conventional implant?", a: "No. A conventional implant is a standard screw placed inside the bone. A custom implant is a titanium framework designed from your CT scan that rests on the bone. It is used when there is not enough bone for conventional implants." },
+            { q: "Do I need bone grafts?", a: "One of the advantages of a custom implant is that, in many cases, it avoids large bone grafts, because it adapts to the bone you already have. The doctor confirms this with your scans." },
+            { q: "How long does the whole treatment take?", a: "Usually about 1 to 2 months pass from the scans to the surgery, for the design and manufacturing. The final prosthesis is then placed when the doctor indicates. At the assessment she explains the timeline for your case." },
+            { q: "Will I have teeth after the surgery?", a: "In many cases a provisional prosthesis is fitted shortly after surgery, so you are not left without teeth. The doctor will tell you whether this is possible in your case." },
+            { q: "Does the surgery hurt?", a: "Not during the procedure, which is usually done under general anesthesia. Afterwards there is swelling and discomfort for the first few days, controlled with medication." },
+            { q: "How much does a custom implant cost?", a: "Each implant is designed and made for one patient only, so the cost depends on your case and is confirmed at the assessment." },
+          ],
+        },
+        {
+          refs: [
+            { t: "Anitua E, et al. Clinical performance of additively manufactured subperiosteal implants: a systematic review. Int J Implant Dent, 2024.", url: "https://journalimplantdent.springeropen.com/articles/10.1186/s40729-024-00521-6" },
+            { t: "Al-Nawas B, Bär AK. Virtual surgical planning and customized subperiosteal implants: a systematic review. Int J Oral Maxillofac Surg, 2025.", url: "https://doi.org/10.1016/j.ijom.2025.04.001" },
+            { t: "Mangano C, et al. Custom-made 3D printed subperiosteal titanium implants for the prosthetic restoration of the atrophic posterior mandible of elderly patients. 3D Print Med, 2020.", url: "https://doi.org/10.1186/s41205-019-0055-x" },
+            { t: "Custom-fabricated subperiosteal implants in severe posterior maxillary atrophy (University of Sassari, UMONS). J Oral Maxillofac Surg, 2025.", url: "https://orbi.umons.ac.be/bitstream/20.500.12907/53365/1/1-s2.0-S0278239125001119-main.pdf" },
+          ],
+        },
+      ],
+    },
+    fr: {
+      title: "Implants sur mesure : la solution quand l'os manque pour des implants classiques",
+      excerpt: "Ce qu'est un implant sous-périosté sur mesure imprimé en 3D, pour qui il est indiqué, comment il est conçu à partir de vos examens numériques et à quoi s'attendre pour la chirurgie et la récupération.",
+      category: "Implants et chirurgie buccale",
+      body: [
+        { p: "Quand des dents manquent depuis de nombreuses années, l'os de la mâchoire diminue peu à peu. Il arrive un moment où il ne reste plus assez de place pour des implants classiques, et l'on dit à beaucoup de personnes qu'il leur faut plusieurs greffes osseuses ou qu'une solution fixe n'est pas possible. Aujourd'hui, il existe une autre option : un implant conçu à la mesure exacte de votre os." },
+        { h: "Qu'est-ce qu'un implant sur mesure ?" },
+        { p: "C'est une structure en titane, fabriquée par impression 3D, conçue à partir du scanner de chaque patient. Contrairement à l'implant classique, qui se place dans l'os comme une vis, l'implant sur mesure repose sur l'os, sous la gencive (d'où son nom de sous-périosté), et se fixe avec de petites vis. Cette structure porte les points d'ancrage où la prothèse fixe est ensuite attachée." },
+        { p: "Fabriqué selon votre anatomie, il s'adapte comme une pièce unique. Il peut être utilisé au maxillaire supérieur ou inférieur." },
+        {
+          compare: {
+            yes: { t: "Implant sur mesure", items: ["Conçu sur mesure à partir de votre scanner", "Repose sur l'os que vous avez déjà", "Évite souvent les grandes greffes osseuses", "Une seule pièce pour toute l'arcade ou une zone", "Pensé pour les cas avec peu d'os"] },
+            no: { t: "Implant classique", items: ["Pièces standard de plusieurs tailles", "Placé dans l'os", "Nécessite une hauteur et une épaisseur d'os minimales", "S'il manque de l'os, une greffe d'abord", "L'option habituelle quand il y a assez d'os"] },
+          },
+        },
+        { tip: "L'implant classique reste le premier choix quand il y a assez d'os. L'implant sur mesure est destiné aux cas où il n'y en a pas assez. La docteure vous indique celui qui convient à votre cas." },
+        { h: "Pour qui ?" },
+        {
+          points: [
+            { ic: "anatomy", t: "Peu d'os dans la mâchoire", d: "Les personnes qui ont perdu leurs dents il y a des années et dont l'os ne permet plus de poser des implants classiques." },
+            { ic: "face", t: "Sans dents sur une arcade", d: "Celles qui ont perdu toutes les dents du haut ou du bas et souhaitent une prothèse fixe au lieu d'un dentier amovible." },
+            { ic: "needle", t: "Greffes ayant échoué ou à éviter", d: "Les patients dont les greffes osseuses ont échoué, ou qui cherchent une alternative à plusieurs chirurgies de greffe." },
+            { ic: "shield", t: "Cas complexes", d: "Les situations après un traumatisme ou une chirurgie qui ont modifié la forme de l'os." },
+          ],
+        },
+        { h: "Comment se déroule le traitement" },
+        {
+          timeline: [
+            { t: "Évaluation et examens numériques", d: "On réalise un scanner (fichier DICOM), une empreinte numérique intra-orale (fichier STL) et des photos de la bouche. La docteure étudie ainsi votre os en 3D." },
+            { t: "Conception et fabrication", d: "L'implant et la prothèse sont planifiés sur ordinateur et l'implant est imprimé en titane. Il s'écoule en général environ 1 à 2 mois entre les examens et la chirurgie, selon le cas." },
+            { t: "Bilan préopératoire", d: "Analyses de laboratoire et évaluations par un cardiologue et un pneumologue, pour opérer en toute sécurité." },
+            { t: "Chirurgie", d: "L'implant est posé, généralement sous anesthésie générale. Dans de nombreux cas, une prothèse provisoire est mise en place peu après." },
+            { t: "Prothèse définitive", d: "La prothèse fixe définitive, par exemple en zircone, est posée, puis viennent les contrôles." },
+          ],
+        },
+        { h: "Pourquoi autant d'examens avant l'opération ?" },
+        { p: "Comme il s'agit d'une chirurgie plus étendue qu'un implant classique, généralement sous anesthésie générale, il faut vérifier que le cœur, les poumons et les analyses de sang sont en ordre. Les analyses comprennent en général une numération sanguine, un bilan de coagulation, la glycémie, la fonction rénale et hépatique, le groupe sanguin et un dépistage des infections. Ce n'est pas une formalité : cela fait partie de la sécurité de la chirurgie." },
+        { h: "Récupération" },
+        { p: "Après la chirurgie, il est normal d'avoir un gonflement et une gêne, en général plus importants les 2 ou 3 premiers jours, qui diminuent au cours de la première semaine. Des médicaments, une alimentation douce, une bonne hygiène et un repos relatif sont prescrits. Si vous venez de l'étranger, prévoyez un séjour d'au moins 7 à 10 jours à Las Terrenas pour les premiers contrôles." },
+        { p: "Les études récentes sur les implants sous-périostés fabriqués avec la technologie numérique rapportent de bons résultats, avec une survie supérieure à 95 % à court et moyen terme. Comme il s'agit d'une technique moderne, il y a encore moins d'études à long terme que pour les implants classiques : la bonne sélection du cas et le suivi sont donc essentiels." },
+        { h: "Vous vivez à l'étranger ? Envoyez vos examens pour une évaluation à distance" },
+        {
+          checklist: {
+            items: [
+              { ic: "clipboard", t: "Scanner (DICOM)", d: "Le fichier complet de votre scanner des mâchoires, pas seulement les images." },
+              { ic: "box", t: "Empreinte numérique (STL)", d: "Si vous l'avez déjà. Sinon, elle peut être faite lors de l'évaluation." },
+              { ic: "person", t: "Photos de la bouche", d: "Des photos nettes de vos dents ou gencives, de face et de profil." },
+              { ic: "calendar", t: "Vos coordonnées et dates", d: "Votre nom, un téléphone et vos dates de voyage possibles." },
+            ],
+            done: "Envoyez-le à dracelia.maxiloestetica@gmail.com ou par WhatsApp",
+          },
+        },
+        { tip: "Avec vos examens, la docteure peut vous dire si un implant sur mesure est une option pour vous avant votre voyage. Le coût est confirmé lors de l'évaluation, car chaque implant est conçu pour un seul patient." },
+        {
+          doc: {
+            eyebrow: "Implants sur mesure à Las Terrenas",
+            name: "Dre Celia Hernández Mauricio",
+            role: "Chirurgienne maxillo-faciale · Maxilo Aesthetic Implants",
+            text: "Elle étudie votre cas avec un scanner et une empreinte numérique, planifie l'implant à vos mesures, réalise la chirurgie et vous accompagne jusqu'à votre prothèse définitive.",
+            chips: ["Chirurgienne maxillo-faciale", "Planification numérique 3D", "Évaluation à distance", "Forfait avec hébergement"],
+            book: "Prendre rendez-vous",
+            more: "Voir les implants dentaires",
+            service: "implantes-cirugia-oral",
+            slug: "implantes-dentales",
+          },
+        },
+        { h: "Questions fréquentes" },
+        {
+          faq: [
+            { q: "L'implant sur mesure est-il identique à un implant classique ?", a: "Non. L'implant classique est une vis standard placée dans l'os. L'implant sur mesure est une structure en titane conçue à partir de votre scanner, qui repose sur l'os. Il est utilisé quand l'os manque pour des implants classiques." },
+            { q: "Ai-je besoin de greffes osseuses ?", a: "L'un des avantages de l'implant sur mesure est qu'il évite souvent les grandes greffes osseuses, car il s'adapte à l'os que vous avez déjà. La docteure le confirme avec vos examens." },
+            { q: "Combien de temps dure le traitement ?", a: "Il s'écoule en général environ 1 à 2 mois entre les examens et la chirurgie, pour la conception et la fabrication. La prothèse définitive est ensuite posée quand la docteure l'indique. Lors de l'évaluation, elle vous explique les délais de votre cas." },
+            { q: "Aurai-je des dents après la chirurgie ?", a: "Dans de nombreux cas, une prothèse provisoire est mise en place peu après la chirurgie, pour que vous ne restiez pas sans dents. La docteure vous dira si c'est possible dans votre cas." },
+            { q: "La chirurgie fait-elle mal ?", a: "Pas pendant l'intervention, qui se fait généralement sous anesthésie générale. Ensuite, il y a un gonflement et une gêne les premiers jours, contrôlés par des médicaments." },
+            { q: "Combien coûte un implant sur mesure ?", a: "Chaque implant est conçu et fabriqué pour un seul patient : le coût dépend de votre cas et il est confirmé lors de l'évaluation." },
+          ],
+        },
+        {
+          refs: [
+            { t: "Anitua E, et al. Clinical performance of additively manufactured subperiosteal implants: a systematic review. Int J Implant Dent, 2024.", url: "https://journalimplantdent.springeropen.com/articles/10.1186/s40729-024-00521-6" },
+            { t: "Al-Nawas B, Bär AK. Virtual surgical planning and customized subperiosteal implants: a systematic review. Int J Oral Maxillofac Surg, 2025.", url: "https://doi.org/10.1016/j.ijom.2025.04.001" },
+            { t: "Mangano C, et al. Custom-made 3D printed subperiosteal titanium implants for the prosthetic restoration of the atrophic posterior mandible of elderly patients. 3D Print Med, 2020.", url: "https://doi.org/10.1186/s41205-019-0055-x" },
+            { t: "Custom-fabricated subperiosteal implants in severe posterior maxillary atrophy (University of Sassari, UMONS). J Oral Maxillofac Surg, 2025.", url: "https://orbi.umons.ac.be/bitstream/20.500.12907/53365/1/1-s2.0-S0278239125001119-main.pdf" },
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: "implantes-dentales-republica-dominicana-que-especialista-debe-colocarlos",
     date: "2026-11-20",
     cover: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZ8my4o5R9prXx0ZTCU28u6qVU/hf_20261120_154245_108ca331-40bb-42f6-a929-d764449af1df.png", // Higgsfield, 20 nov 2026
