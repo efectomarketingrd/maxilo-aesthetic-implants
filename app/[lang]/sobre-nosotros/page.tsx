@@ -155,11 +155,11 @@ export default async function About({ params }: { params: Promise<{ lang: string
         <section className="ab-sec ab-sec--white ab-sec--tight">
           <div className="container ab-wrap">
             <p className="sv-others__t">{p.membersTitle}</p>
-            <ul className="ab-members">
-              {p.members.map((m) => {
+            <InView className="ab-members" as="ul">
+              {p.members.map((m, i) => {
                 const logo = institutionLogos[m.s];
                 return (
-                  <li key={m.s}>
+                  <li key={m.s} style={{ "--i": i } as React.CSSProperties}>
                     <Link href={`/${lang}/instituciones`}>
                       {logo ? (
                         <span className="ab-members__logo">
@@ -173,7 +173,7 @@ export default async function About({ params }: { params: Promise<{ lang: string
                   </li>
                 );
               })}
-            </ul>
+            </InView>
           </div>
         </section>
 
