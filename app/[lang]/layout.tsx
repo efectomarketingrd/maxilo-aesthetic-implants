@@ -17,6 +17,9 @@ import { dictionaries } from "@/lib/content";
 import { locales, site, type Locale } from "@/lib/site";
 import ScrollTop from "@/components/ScrollTop";
 
+// Solo existen /es, /en y /fr: cualquier otra dirección (p. ej. /noticias, /xyz) da 404 en vez de un error 500.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
