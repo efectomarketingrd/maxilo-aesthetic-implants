@@ -96,4 +96,5 @@ export const institutionLogos: Record<string, { src: string; w: number; h: numbe
   SODOCIBUMAX: { src: "/instituciones/sodocibumax.png", w: 546, h: 500 },
   SDIO: { src: "/instituciones/sdio.png", w: 838, h: 420 },
   CDO: { src: "/instituciones/cdo.png", w: 544, h: 125 },
+  "SECOM CyC": { src: "/instituciones/secom-cyc.png", w: 503, h: 500 },
 };
