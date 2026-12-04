@@ -25,11 +25,20 @@ export const site = {
   // Search Console (propiedad de prefijo https://maxiloaestheticimplants.com/): pegar aquí el código de la etiqueta HTML.
   googleVerification: "MkfAjtHxjzXAiHblUACiqrMqcuEWWopwNZGoEvqVaN4",
   address: {
-    street: "Sector La Ceiba, próximo a los supermercados Merca Jumbo y La Sirena",
+    // Igual que en el perfil de Google (4 dic 2026): Blvd. Turístico del Atlántico, Las Terrenas 32000
+    street: "Blvd. Turístico del Atlántico, Sector La Ceiba",
     locality: "Las Terrenas",
     region: "Samaná",
     postalCode: "32000",
     country: "DO",
+  },
+  // Coordenadas del perfil de Google Maps (4 dic 2026)
+  geo: { lat: 19.3068739, lng: -69.5523154 },
+  // Perfiles oficiales (datos estructurados para Google). Clínica / doctora.
+  social: {
+    instagram: "https://www.instagram.com/maxiloaesthetic.ch/",
+    facebook: "https://www.facebook.com/DraCeliaHernandezCBMF/",
+    doctorInstagram: "https://www.instagram.com/draceliamaxilofacial/",
   },
 };
 

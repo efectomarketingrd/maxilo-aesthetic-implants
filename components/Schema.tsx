@@ -26,9 +26,13 @@ export default function Schema({ t, lang, faq = true }: { t: Dict; lang: Locale;
         postalCode: site.address.postalCode,
         addressCountry: site.address.country,
       },
+      geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
       hasMap: site.maps,
+      sameAs: [site.social.instagram, site.social.facebook],
       openingHoursSpecification: [
-        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((d) => `https://schema.org/${d}`), opens: "08:00", closes: "18:00" },
+        // Igual que el perfil de Google: lunes a viernes 9:00–1:30 y 3:00–6:30; sábado 9:00–3:00
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((d) => `https://schema.org/${d}`), opens: "09:00", closes: "13:30" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((d) => `https://schema.org/${d}`), opens: "15:00", closes: "18:30" },
         { "@type": "OpeningHoursSpecification", dayOfWeek: "https://schema.org/Saturday", opens: "09:00", closes: "15:00" },
       ],
       areaServed: ["Las Terrenas", "Samaná", "República Dominicana"],
@@ -55,6 +59,7 @@ export default function Schema({ t, lang, faq = true }: { t: Dict; lang: Locale;
       jobTitle: t.about.doctorRole,
       image: `${site.url}/brand/doctora-retrato.jpg`,
       worksFor: { "@id": clinicId },
+      sameAs: [site.social.doctorInstagram, site.social.facebook],
       memberOf: t.institutions.items.map((x) => ({ "@type": "Organization", name: x.n, alternateName: x.s })),
       address: { "@type": "PostalAddress", addressLocality: site.address.locality, addressCountry: site.address.country },
     },
