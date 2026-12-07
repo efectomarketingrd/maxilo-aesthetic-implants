@@ -23,8 +23,8 @@ export type TreatmentDetail = {
   faqs: { q: string; a: string; viz?: FaqViz }[];
 };
 
-export type CareIcon = "pill" | "bowl" | "brush" | "calendar";
-export type ExpectIcon = "shield" | "leaf" | "crown";
+export type CareIcon = "pill" | "bowl" | "brush" | "calendar" | "band" | "pause";
+export type ExpectIcon = "shield" | "leaf" | "crown" | "bed" | "moon" | "run" | "sparkle";
 // gráfico bajo la respuesta: flow = pasos unidos por flecha · chips = puntos clave
 export type FaqViz = { kind: "flow" | "chips"; items: { t: string; s?: string }[] };
 
@@ -1051,7 +1051,7 @@ export const treatments: Treatment[] = [
       facts: [
         { i: "anest", t: "Anestesia local", s: "Con o sin sedación, según el caso" },
         { i: "scar", t: "Incisiones mínimas", s: "Casi imperceptibles" },
-        { i: "band", t: "Mentonera", s: "Por lo general 1 a 2 semanas" },
+        { i: "band", t: "3 días de reposo", s: "Desde el día 4, vida normal" },
         { i: "follow", t: "Resultado final", s: "Cuando baja la inflamación" },
       ],
       forWho: [
@@ -1066,8 +1066,23 @@ export const treatments: Treatment[] = [
         { t: "Vendaje o mentonera", d: "Al terminar se coloca una prenda de compresión que ayuda a que la piel se adapte al nuevo contorno." },
         { t: "Controles", d: "La doctora revisa la evolución en las citas de seguimiento hasta ver el resultado final." },
       ],
-      recovery: "Es normal tener inflamación y algunos moretones durante los primeros días. La mentonera se usa el tiempo que indique la doctora, por lo general una a dos semanas. La mayoría de las personas retoma sus actividades en pocos días, y el contorno final se aprecia a medida que baja la inflamación, en las semanas y meses siguientes.",
+      recovery: "Los primeros 3 días son de reposo, con la faja (mentonera) puesta todo el día. Desde el día 4 puede retomar sus actividades normales con cuidado, usando la faja solo de noche durante una semana. El ejercicio intenso, como el gimnasio o correr, se retoma a partir de la tercera semana. Es normal tener algo de inflamación y moretones los primeros días; el contorno final se aprecia a medida que baja la inflamación. Esta recuperación es la misma para la lipopapada y el perfilamiento mandibular.",
+      care: {
+        expect: [
+          { ic: "bed", t: "Días 1 a 3: reposo", s: "Con la faja (mentonera) puesta todo el día." },
+          { ic: "moon", t: "Del día 4 al 10", s: "Vuelve a sus actividades con cuidado; la faja, solo de noche." },
+          { ic: "run", t: "Desde la 3.ª semana", s: "Ya puede ir al gimnasio, correr y hacer ejercicio intenso." },
+          { ic: "sparkle", t: "Resultado final", s: "El contorno se define a medida que baja la inflamación." },
+        ],
+        items: [
+          { ic: "band", t: "Faja o mentonera", s: "3 días todo el día; luego 1 semana de noche" },
+          { ic: "pill", t: "Medicamentos", s: "Los que indique la doctora" },
+          { ic: "pause", t: "Sin ejercicio intenso", s: "Hasta la 3.ª semana" },
+          { ic: "calendar", t: "Controles", s: "Asista a sus citas de seguimiento" },
+        ],
+      },
       faqs: [
+        { q: "¿Cuántos días de reposo necesito?", a: "Tres días de reposo, con la faja puesta todo el día. Desde el cuarto día puede volver al trabajo y a sus actividades con cuidado, usando la faja solo de noche durante una semana. Para el gimnasio o correr, espere a la tercera semana.", viz: { kind: "flow", items: [{ t: "Días 1 a 3", s: "Reposo con faja" }, { t: "Día 4", s: "Vida normal, faja de noche" }, { t: "Semana 3", s: "Ejercicio intenso" }] } },
         { q: "¿Deja cicatrices?", a: "Las incisiones son muy pequeñas y se ubican en zonas discretas, como debajo del mentón, por lo que suelen ser poco visibles." },
         { q: "¿El resultado es permanente?", a: "Las células de grasa retiradas no vuelven a formarse. Mantener un peso estable ayuda a conservar el resultado." },
         { q: "¿Cuándo veré el resultado?", a: "Se nota un cambio desde las primeras semanas, pero el contorno final se aprecia cuando baja por completo la inflamación." },
@@ -1088,7 +1103,7 @@ export const treatments: Treatment[] = [
       facts: [
         { i: "anest", t: "Local anesthesia", s: "With or without sedation" },
         { i: "scar", t: "Tiny incisions", s: "Barely visible" },
-        { i: "band", t: "Chin strap", s: "Usually 1 to 2 weeks" },
+        { i: "band", t: "3 days of rest", s: "Back to normal from day 4" },
         { i: "follow", t: "Final result", s: "Once the swelling goes down" },
       ],
       forWho: [
@@ -1103,8 +1118,23 @@ export const treatments: Treatment[] = [
         { t: "Bandage or chin strap", d: "A compression garment is placed at the end to help the skin adapt to the new contour." },
         { t: "Follow-up", d: "The doctor checks your progress at follow-up visits until the final result." },
       ],
-      recovery: "Swelling and some bruising during the first days are normal. The chin strap is worn as long as the doctor indicates, usually one to two weeks. Most people return to their activities within a few days, and the final contour shows as swelling goes down over the following weeks and months.",
+      recovery: "The first 3 days are for rest, wearing the compression garment (chin strap) all day. From day 4 you can return to your normal activities with care, wearing the garment only at night for one week. Intense exercise, such as the gym or running, can be resumed from the third week. Some swelling and bruising during the first days are normal; the final contour shows as the swelling goes down. Recovery is the same for chin liposuction and jawline contouring.",
+      care: {
+        expect: [
+          { ic: "bed", t: "Days 1 to 3: rest", s: "Wearing the chin strap all day." },
+          { ic: "moon", t: "Days 4 to 10", s: "Back to your activities with care; the strap only at night." },
+          { ic: "run", t: "From week 3", s: "You can go back to the gym, running and intense exercise." },
+          { ic: "sparkle", t: "Final result", s: "The contour takes shape as the swelling goes down." },
+        ],
+        items: [
+          { ic: "band", t: "Chin strap", s: "All day for 3 days; then 1 week at night" },
+          { ic: "pill", t: "Medication", s: "As prescribed by the doctor" },
+          { ic: "pause", t: "No intense exercise", s: "Until week 3" },
+          { ic: "calendar", t: "Check-ups", s: "Attend your follow-up visits" },
+        ],
+      },
       faqs: [
+        { q: "How many days of rest do I need?", a: "Three days of rest, wearing the chin strap all day. From the fourth day you can go back to work and your activities with care, wearing the strap only at night for one week. For the gym or running, wait until the third week.", viz: { kind: "flow", items: [{ t: "Days 1 to 3", s: "Rest with strap" }, { t: "Day 4", s: "Normal life, strap at night" }, { t: "Week 3", s: "Intense exercise" }] } },
         { q: "Does it leave scars?", a: "The incisions are very small and placed in discreet areas, such as under the chin, so they are usually barely visible." },
         { q: "Is the result permanent?", a: "The fat cells removed do not grow back. Keeping a stable weight helps maintain the result." },
         { q: "When will I see the result?", a: "A change is noticeable within the first weeks, but the final contour shows once the swelling has fully gone down." },
@@ -1125,7 +1155,7 @@ export const treatments: Treatment[] = [
       facts: [
         { i: "anest", t: "Anesthésie locale", s: "Avec ou sans sédation" },
         { i: "scar", t: "Incisions minuscules", s: "À peine visibles" },
-        { i: "band", t: "Mentonnière", s: "En général 1 à 2 semaines" },
+        { i: "band", t: "3 jours de repos", s: "Vie normale dès le jour 4" },
         { i: "follow", t: "Résultat final", s: "Une fois le gonflement résorbé" },
       ],
       forWho: [
@@ -1140,8 +1170,23 @@ export const treatments: Treatment[] = [
         { t: "Bandage ou mentonnière", d: "Un vêtement de compression est posé à la fin pour aider la peau à s'adapter au nouveau contour." },
         { t: "Suivi", d: "La docteure vérifie votre évolution lors des visites de contrôle jusqu'au résultat final." },
       ],
-      recovery: "Un gonflement et quelques bleus les premiers jours sont normaux. La mentonnière se porte le temps indiqué par la docteure, en général une à deux semaines. La plupart des gens reprennent leurs activités en quelques jours, et le contour final apparaît à mesure que le gonflement diminue au fil des semaines et des mois.",
+      recovery: "Les 3 premiers jours sont consacrés au repos, avec la mentonnière portée toute la journée. Dès le jour 4, vous pouvez reprendre vos activités normales avec prudence, en portant la mentonnière seulement la nuit pendant une semaine. L'exercice intense, comme la salle de sport ou la course, reprend à partir de la troisième semaine. Un peu de gonflement et quelques bleus les premiers jours sont normaux ; le contour final apparaît à mesure que le gonflement diminue. La récupération est la même pour la liposuccion du double menton et le remodelage de la mâchoire.",
+      care: {
+        expect: [
+          { ic: "bed", t: "Jours 1 à 3 : repos", s: "Avec la mentonnière toute la journée." },
+          { ic: "moon", t: "Du jour 4 au jour 10", s: "Reprise des activités avec prudence ; la mentonnière seulement la nuit." },
+          { ic: "run", t: "Dès la 3e semaine", s: "Salle de sport, course et exercice intense possibles." },
+          { ic: "sparkle", t: "Résultat final", s: "Le contour se dessine à mesure que le gonflement diminue." },
+        ],
+        items: [
+          { ic: "band", t: "Mentonnière", s: "3 jours en continu ; puis 1 semaine la nuit" },
+          { ic: "pill", t: "Médicaments", s: "Ceux prescrits par la docteure" },
+          { ic: "pause", t: "Pas d'exercice intense", s: "Jusqu'à la 3e semaine" },
+          { ic: "calendar", t: "Contrôles", s: "Venez à vos rendez-vous de suivi" },
+        ],
+      },
       faqs: [
+        { q: "Combien de jours de repos faut-il ?", a: "Trois jours de repos, avec la mentonnière toute la journée. Dès le quatrième jour, vous pouvez reprendre le travail et vos activités avec prudence, en portant la mentonnière seulement la nuit pendant une semaine. Pour la salle de sport ou la course, attendez la troisième semaine.", viz: { kind: "flow", items: [{ t: "Jours 1 à 3", s: "Repos avec mentonnière" }, { t: "Jour 4", s: "Vie normale, mentonnière la nuit" }, { t: "Semaine 3", s: "Exercice intense" }] } },
         { q: "Est-ce que cela laisse des cicatrices ?", a: "Les incisions sont très petites et placées dans des zones discrètes, comme sous le menton, elles sont donc généralement à peine visibles." },
         { q: "Le résultat est-il définitif ?", a: "Les cellules graisseuses retirées ne repoussent pas. Garder un poids stable aide à conserver le résultat." },
         { q: "Quand verrai-je le résultat ?", a: "Le changement se remarque dès les premières semaines, mais le contour final apparaît une fois le gonflement complètement résorbé." },
