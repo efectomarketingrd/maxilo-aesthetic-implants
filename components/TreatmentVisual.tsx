@@ -1555,6 +1555,87 @@ function MouthLesionDiagram({ labels }: { labels: ArtLabel[] }) {
   );
 }
 
+// Procesos infecciosos: alvéolo tras una extracción con un resto de raíz; aparece la infección (halo rojo
+// que late y encía hinchada), luego se limpia: el resto sale, la infección se apaga y el alvéolo cicatriza.
+function InfectionDiagram({ labels }: { labels: ArtLabel[] }) {
+  return (
+    <svg className="tx-svg" viewBox="0 56 374 240" role="img" aria-label={aria(labels)}>
+      <defs>
+        <linearGradient id="txBone5" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f1e7d6" />
+          <stop offset="1" stopColor="#e8dbc4" />
+        </linearGradient>
+        <linearGradient id="txTooth5" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#f1e9da" />
+        </linearGradient>
+        <radialGradient id="txInf5">
+          <stop offset="0" stopColor="#c9453c" stopOpacity="0.55" />
+          <stop offset="0.6" stopColor="#d9675d" stopOpacity="0.25" />
+          <stop offset="1" stopColor="#e88a80" stopOpacity="0" />
+        </radialGradient>
+        <clipPath id="txBoneClip5">
+          <rect x="10" y="150" width="220" height="140" rx="20" />
+        </clipPath>
+      </defs>
+
+      {/* hueso */}
+      <g className="tx-in" style={css({ "--d": 0 })}>
+        <rect x="10" y="150" width="220" height="140" rx="20" fill="url(#txBone5)" />
+        <g clipPath="url(#txBoneClip5)" fill="#e0cfb2">
+          {[[28, 270], [60, 284], [120, 286], [208, 278], [212, 196], [100, 262]].map(([x, y], k) => (
+            <ellipse key={k} cx={x} cy={y} rx="7" ry="4.5" />
+          ))}
+        </g>
+      </g>
+
+      {/* molares vecinos */}
+      <g className="tx-in" style={css({ "--d": 0.2 })}>
+        <path d={MOLAR} transform="translate(18 104) scale(1.1)" fill="url(#txTooth5)" stroke="#d6cdbd" strokeWidth="1.8" opacity="0.7" />
+        <path d={MOLAR} transform="translate(72 104) scale(1.1)" fill="url(#txTooth5)" stroke="#d8c39b" strokeWidth="1.8" />
+      </g>
+
+      {/* alvéolo vacío donde estaba el diente */}
+      <path className="tx-in" style={css({ "--d": 0.4 })} d="M146 150 Q 145 232 165 246 Q 185 232 184 150 Z" fill="#c98a7f" />
+
+      {/* infección: halo que late */}
+      <g clipPath="url(#txBoneClip5)">
+        <circle className="tx-inf" cx="165" cy="232" r="40" fill="url(#txInf5)" />
+      </g>
+      <circle className="tx-inf-ring" cx="165" cy="232" r="14" fill="none" stroke="#c9453c" strokeWidth="1.6" />
+
+      {/* encía (hinchada mientras hay infección) */}
+      <path className="tx-in" style={css({ "--d": 0.3 })} d="M10 144 C 30 136, 50 136, 68 144 C 86 136, 104 136, 122 144 C 132 140, 140 140, 146 146 L 146 160 L 10 160 Z M184 146 C 196 138, 214 138, 230 146 L 230 160 L 184 160 Z" fill="#edd3c7" opacity="0.92" />
+      <ellipse className="tx-inf" cx="196" cy="146" rx="16" ry="8" fill="#e39a90" />
+
+      {/* resto de raíz */}
+      <path className="tx-rest" d="M159 214 L 172 211 L 170 232 Q 166 240 161 233 Z" fill="url(#txTooth5)" stroke="#c79a85" strokeWidth="1.6" />
+
+      {/* cicatrización: el alvéolo se llena */}
+      <g className="tx-heal">
+        <path d="M146 150 Q 145 232 165 246 Q 185 232 184 150 Z" fill="url(#txBone5)" />
+        <path d="M144 146 Q 165 140 186 146 L 186 160 L 144 160 Z" fill="#edd3c7" />
+      </g>
+
+      {/* listo */}
+      <g className="tx-ok">
+        <circle cx="165" cy="200" r="13" fill="#253035" />
+        <path d="M159 200 l4.5 4.5 8 -9" fill="none" stroke="#d8c39b" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+
+      <Labels
+        labels={labels}
+        items={[
+          { d: "M178 166 L 200 100 H226", x: 178, y: 166, ly: 100, t: 0.6 },
+          { d: "M171 222 L 206 148 H226", x: 171, y: 222, ly: 148, t: 1.0 },
+          { d: "M192 228 L 206 196 H226", x: 192, y: 228, ly: 196, t: 1.6 },
+          { d: "M165 256 L 206 244 H226", x: 165, y: 256, ly: 244, t: 3.6 },
+        ]}
+      />
+    </svg>
+  );
+}
+
 const arts: Record<string, (p: { labels: ArtLabel[] }) => React.ReactElement> = {
   "implantes-dentales": ImplantDiagram,
   "extraccion-cordales": WisdomDiagram,
@@ -1562,6 +1643,7 @@ const arts: Record<string, (p: { labels: ArtLabel[] }) => React.ReactElement> = 
   "frenilectomia-labial": LipFrenumDiagram,
   "frenilectomia-lingual": TongueFrenumDiagram,
   "lesiones-en-la-boca": MouthLesionDiagram,
+  "procesos-infecciosos": InfectionDiagram,
   "lipopapada-perfilamiento-mandibular": DoubleChinDiagram,
   platismoplastia: NeckBandsDiagram,
   blefaroplastia: EyelidDiagram,

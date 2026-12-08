@@ -115,7 +115,7 @@ const es = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Implantes y cirugía oral",
-        short: "Implantes dentales, extracción de cordales, frenilectomías, lesiones en la boca y cirugía oral y maxilofacial.",
+        short: "Implantes dentales, extracción de cordales, frenilectomías, lesiones en la boca, procesos infecciosos y cirugía oral y maxilofacial.",
         intro:
           "Reponemos dientes perdidos y resolvemos problemas de la boca y los maxilares con técnicas quirúrgicas precisas, siempre después de una valoración completa de su caso.",
         procedures: [
@@ -125,6 +125,7 @@ const es = {
           { name: "Frenilectomía labial", desc: "Corrección del frenillo del labio superior o inferior cuando es grueso o está muy pegado a la encía." },
           { name: "Frenilectomía lingual", desc: "Liberación del frenillo de la lengua cuando es corto y limita sus movimientos." },
           { name: "Lesiones en la boca", desc: "Bultos, manchas o llagas en la encía, el paladar, la lengua o los labios: valoración y biopsia.", kw: "bulto llaga mancha encia paladar lengua labio mejilla herida biopsia quiste" },
+          { name: "Procesos infecciosos", desc: "Infecciones de la boca y complicaciones después de una extracción: dolor que no cede, hinchazón, pus o mal sabor.", kw: "infección infeccion absceso pus hinchazón hinchado inflamado inflamación alveolitis dolor después de extracción me sacaron muela cordal mal sabor mal olor flemón antibiótico" },
         ],
       },
       {
@@ -501,6 +502,7 @@ const es = {
     fillerInfo: "1 área: RD$30,000. Desde 2 áreas: RD$25,000 cada una. Puede marcar varias.",
     frenChip: "Frenilectomía (frenillo del labio o de la lengua)",
     lesionChip: "Lesión en la boca (bulto, mancha o llaga)",
+    infectChip: "Infección o complicación tras una extracción (dolor, hinchazón o pus)",
     frenQ: "¿Qué frenillo? Puede marcar más de uno",
     frenOpts: ["Labial superior", "Labial inferior", "Lingual (lengua)"],
     frenUnsure: "No lo sé todavía",
@@ -1094,7 +1096,7 @@ const en: Dict = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Implants & oral surgery",
-        short: "Dental implants, wisdom tooth extraction, frenectomies, mouth lesions and oral & maxillofacial surgery.",
+        short: "Dental implants, wisdom tooth extraction, frenectomies, mouth lesions, oral infections and oral & maxillofacial surgery.",
         intro: "We replace missing teeth and treat problems of the mouth and jaws with precise surgical techniques, always after a complete assessment of your case.",
         procedures: [
           { name: "Dental implants", desc: "Artificial roots placed in the bone to support crowns or fixed prostheses, for a stable, natural result." },
@@ -1103,6 +1105,7 @@ const en: Dict = {
           { name: "Lip frenectomy", desc: "Correction of the upper or lower lip frenulum when it is thick or attached too close to the gum." },
           { name: "Tongue frenectomy", desc: "Release of the tongue frenulum when it is short and limits movement." },
           { name: "Mouth lesions", desc: "Lumps, patches or sores on the gums, palate, tongue or lips: assessment and biopsy.", kw: "lump bump sore ulcer patch spot gum palate tongue lip cheek wound biopsy cyst" },
+          { name: "Oral infections", desc: "Mouth infections and complications after an extraction: pain that won't settle, swelling, pus or a bad taste.", kw: "infection abscess pus swelling swollen inflamed dry socket pain after extraction tooth pulled wisdom tooth bad taste bad smell antibiotics" },
         ],
       },
       {
@@ -1474,6 +1477,7 @@ const en: Dict = {
     fillerInfo: "1 area: RD$30,000. From 2 areas: RD$25,000 each. You can choose several.",
     frenChip: "Frenectomy (lip or tongue frenulum)",
     lesionChip: "Mouth lesion (lump, patch or sore)",
+    infectChip: "Infection or complication after an extraction (pain, swelling or pus)",
     frenQ: "Which frenulum? You can choose more than one",
     frenOpts: ["Upper lip", "Lower lip", "Tongue"],
     frenUnsure: "I don't know yet",
@@ -2065,7 +2069,7 @@ const fr: Dict = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Implants et chirurgie buccale",
-        short: "Implants dentaires, extraction des dents de sagesse, frénectomies, lésions de la bouche et chirurgie buccale et maxillo-faciale.",
+        short: "Implants dentaires, extraction des dents de sagesse, frénectomies, lésions de la bouche, infections buccales et chirurgie buccale et maxillo-faciale.",
         intro: "Nous remplaçons les dents manquantes et traitons les problèmes de la bouche et des mâchoires avec des techniques chirurgicales précises, toujours après une évaluation complète de votre cas.",
         procedures: [
           { name: "Implants dentaires", desc: "Racines artificielles placées dans l'os pour soutenir des couronnes ou des prothèses fixes, pour un résultat stable et naturel." },
@@ -2074,6 +2078,7 @@ const fr: Dict = {
           { name: "Frénectomie labiale", desc: "Correction du frein de la lèvre supérieure ou inférieure lorsqu'il est épais ou attaché trop près de la gencive." },
           { name: "Frénectomie linguale", desc: "Libération du frein de la langue lorsqu'il est court et limite ses mouvements." },
           { name: "Lésions de la bouche", desc: "Boules, taches ou plaies sur la gencive, le palais, la langue ou les lèvres : évaluation et biopsie.", kw: "boule bosse plaie aphte ulcere tache gencive palais langue levre joue blessure biopsie kyste" },
+          { name: "Infections buccales", desc: "Infections de la bouche et complications après une extraction : douleur qui ne passe pas, gonflement, pus ou mauvais goût.", kw: "infection abcès pus gonflement gonflé inflammation alvéolite douleur après extraction dent arrachée dent de sagesse mauvais goût mauvaise odeur antibiotique" },
         ],
       },
       {
@@ -2446,6 +2451,7 @@ const fr: Dict = {
     fillerInfo: "1 zone : RD$30,000. À partir de 2 zones : RD$25,000 chacune. Vous pouvez en choisir plusieurs.",
     frenChip: "Frénectomie (frein de la lèvre ou de la langue)",
     lesionChip: "Lésion de la bouche (boule, tache ou plaie)",
+    infectChip: "Infection ou complication après une extraction (douleur, gonflement ou pus)",
     frenQ: "Quel frein ? Vous pouvez en choisir plusieurs",
     frenOpts: ["Lèvre supérieure", "Lèvre inférieure", "Langue"],
     frenUnsure: "Je ne sais pas encore",

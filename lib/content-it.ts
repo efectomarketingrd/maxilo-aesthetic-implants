@@ -100,7 +100,7 @@ export const it: Dict = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Impianti e chirurgia orale",
-        short: "Impianti dentali, estrazione dei denti del giudizio, frenulectomie, lesioni della bocca e chirurgia orale e maxillo-facciale.",
+        short: "Impianti dentali, estrazione dei denti del giudizio, frenulectomie, lesioni della bocca, infezioni orali e chirurgia orale e maxillo-facciale.",
         intro: "Sostituiamo i denti mancanti e trattiamo i problemi della bocca e delle mascelle con tecniche chirurgiche precise, sempre dopo una valutazione completa del Suo caso.",
         procedures: [
           { name: "Impianti dentali", desc: "Radici artificiali inserite nell'osso per sostenere corone o protesi fisse, con un risultato stabile e naturale." },
@@ -109,6 +109,7 @@ export const it: Dict = {
           { name: "Frenulectomia labiale", desc: "Correzione del frenulo del labbro superiore o inferiore quando è spesso o attaccato troppo vicino alla gengiva." },
           { name: "Frenulectomia linguale", desc: "Liberazione del frenulo della lingua quando è corto e ne limita i movimenti." },
           { name: "Lesioni della bocca", desc: "Noduli, macchie o piaghe su gengiva, palato, lingua o labbra: valutazione e biopsia.", kw: "nodulo bozzo gonfiore piaga afta ulcera macchia gengiva palato lingua labbro guancia ferita biopsia cisti" },
+          { name: "Infezioni orali", desc: "Infezioni della bocca e complicanze dopo un'estrazione: dolore che non passa, gonfiore, pus o cattivo sapore.", kw: "infezione ascesso pus gonfiore gonfio infiammazione alveolite dolore dopo estrazione dente tolto dente del giudizio cattivo sapore cattivo odore antibiotico" },
         ],
       },
       {
@@ -481,6 +482,7 @@ export const it: Dict = {
     fillerInfo: "1 zona: RD$30,000. Da 2 zone: RD$25,000 ciascuna. Può sceglierne più di una.",
     frenChip: "Frenulectomia (frenulo del labbro o della lingua)",
     lesionChip: "Lesione della bocca (nodulo, macchia o piaga)",
+    infectChip: "Infezione o complicanza dopo un'estrazione (dolore, gonfiore o pus)",
     frenQ: "Quale frenulo? Può sceglierne più di uno",
     frenOpts: ["Labbro superiore", "Labbro inferiore", "Lingua"],
     frenUnsure: "Non lo so ancora",

@@ -320,6 +320,64 @@ export const itTreatments: Record<string, TreatmentDetail> = {
       { q: "La biopsia fa male?", a: "Non durante l'intervento, perché si fa in anestesia locale. Dopo può esserci un lieve fastidio, controllato con i farmaci." },
     ],
   },
+  "procesos-infecciosos": {
+    summary: "Trattamento delle infezioni della bocca e delle complicanze dopo un'estrazione: dolore che non passa, gonfiore, pus o cattivo sapore.",
+    what: "Dopo l'estrazione di un dente o di un dente del giudizio, la zona di solito guarisce in pochi giorni. A volte non succede: può restare un frammento di radice o di osso, il coagulo può perdersi (alveolite) oppure la zona può infettarsi e formare un ascesso. Alcune infezioni iniziano anche in un dente o nella gengiva. Come chirurga maxillo-facciale, la dottoressa cerca la causa con la radiografia e la tratta: pulisce la zona, rimuove ciò che è rimasto, drena il pus se serve e prescrive i farmaci adatti.",
+    art: {
+      labels: [
+        { t: "Alveolo", s: "dove c'era il dente" },
+        { t: "Frammento", s: "di radice, può infettarsi" },
+        { t: "Infezione", s: "dolore, gonfiore, pus" },
+        { t: "Pulizia", s: "e guarigione" },
+      ],
+      caption: "Si trova la causa, si pulisce la zona e l'alveolo può guarire.",
+    },
+    facts: [
+      { i: "xray", t: "Panoramica", s: "Per trovare la causa" },
+      { i: "plan", t: "Si tratta la causa", s: "Non solo i sintomi" },
+      { i: "anest", t: "Anestesia locale", s: "Per pulire e drenare" },
+      { i: "follow", t: "Follow-up", s: "Fino alla guarigione" },
+    ],
+    forWho: [
+      "Dolore che non passa o che peggiora alcuni giorni dopo un'estrazione.",
+      "Gonfiore della gengiva, del viso o sotto la mandibola.",
+      "Pus, cattivo sapore o cattivo odore che non scompaiono.",
+      "Un buco che non si chiude o frammenti che si sentono nella zona dell'estrazione.",
+      "Infezioni che ritornano anche dopo aver preso antibiotici.",
+    ],
+    alert: "In caso di febbre alta, gonfiore che cresce in fretta o arriva al collo, difficoltà a deglutire o ad aprire la bocca, o difficoltà a respirare, è un'urgenza: si faccia visitare subito.",
+    steps: [
+      { t: "Valutazione", d: "La dottoressa esamina la zona, Le chiede quale trattamento ha ricevuto e quando, e guarda la radiografia panoramica per trovare la causa." },
+      { t: "Pulizia e drenaggio", d: "In anestesia locale si pulisce la zona, si rimuovono gli eventuali frammenti di radice o di osso e, se c'è pus, lo si drena." },
+      { t: "Farmaci", d: "La dottoressa prescrive i farmaci adatti per controllare l'infezione e il dolore." },
+      { t: "Follow-up", d: "La zona si controlla nelle visite di controllo fino alla guarigione completa." },
+    ],
+    recovery: "Trattata la causa, dolore e gonfiore di solito migliorano in pochi giorni. È importante prendere i farmaci come li prescrive la dottoressa, tenere pulita la zona e venire ai controlli.",
+    care: {
+      expect: [
+        { ic: "shield", t: "Durante il trattamento", s: "Con l'anestesia locale non dovrebbe sentire dolore." },
+        { ic: "leaf", t: "Primi giorni", s: "Dolore e gonfiore diminuiscono con i farmaci prescritti." },
+        { ic: "crown", t: "Con il tempo", s: "La zona guarisce e non dà più fastidio." },
+      ],
+      items: [
+        { ic: "pill", t: "Farmaci", s: "La terapia completa, come prescritta" },
+        { ic: "bowl", t: "Dieta morbida", s: "Cibi morbidi" },
+        { ic: "brush", t: "Buona igiene", s: "Sciacqui secondo le indicazioni" },
+        { ic: "calendar", t: "Controlli", s: "Venga agli appuntamenti di controllo" },
+      ],
+    },
+    price: {
+      lines: [{ label: "Valutazione e trattamento", value: "Da confermare in valutazione" }],
+      note: "Il costo dipende dalla causa e dal trattamento necessario; la dottoressa glielo conferma in visita.",
+    },
+    faqs: [
+      { q: "È normale avere dolore dopo un'estrazione?", a: "Un po' di fastidio nei primi 2 o 3 giorni è normale e diminuisce. Se il dolore aumenta dopo quei giorni, o compaiono gonfiore, pus o cattivo sapore, è meglio farlo valutare da uno specialista.", viz: { kind: "flow", items: [{ t: "Giorni 1–3", s: "Fastidio che diminuisce" }, { t: "Dopo", s: "Se aumenta, ci consulti" }] } },
+      { q: "Cos'è l'alveolite?", a: "È quando il coagulo che si forma nel buco dell'estrazione si perde o non si forma bene. L'osso resta esposto e dopo pochi giorni compare un dolore intenso. Si tratta pulendo la zona e proteggendola perché guarisca." },
+      { q: "Bastano gli antibiotici?", a: "Spesso no. Se l'infezione dipende da un frammento di radice, da un ascesso o da un buco che non guarisce, l'antibiotico può calmarla per un po', ma ritorna. Per questo la dottoressa cerca e tratta la causa.", viz: { kind: "chips", items: [{ t: "Trovare la causa" }, { t: "Pulire la zona" }, { t: "Farmaci" }] } },
+      { q: "Cosa serve per la prima visita?", a: "Una radiografia panoramica. La faccia prima e la porti il giorno della visita, così la dottoressa può trovare la causa. Se ha referti o radiografie dell'estrazione precedente, li porti anche, insieme all'elenco dei farmaci che assume.", viz: { kind: "flow", items: [{ t: "Prima della visita", s: "Faccia la panoramica" }, { t: "Il giorno della visita", s: "La consegni alla dottoressa" }] } },
+      { q: "Quando è un'urgenza?", a: "In caso di febbre alta, gonfiore che cresce in fretta o si estende al viso o al collo, difficoltà a deglutire o ad aprire la bocca, o difficoltà a respirare. In questi casi si faccia visitare subito.", viz: { kind: "chips", items: [{ t: "Febbre alta" }, { t: "Gonfiore che cresce" }, { t: "Difficoltà a deglutire" }, { t: "Difficoltà a respirare" }] } },
+    ],
+  },
   "lipopapada-perfilamiento-mandibular": {
     summary: "Riduca il grasso sotto il mento e disegni la linea della mandibola per un profilo più equilibrato.",
     what: "La liposuzione del doppio mento rimuove il grasso accumulato sotto il mento attraverso incisioni piccolissime. Si può combinare con la definizione mandibolare, che tratta il grasso lungo il bordo della mandibola per marcare meglio l'angolo tra collo e viso. L'obiettivo è un profilo più netto che resti naturale.",

@@ -152,7 +152,7 @@ export default async function TreatmentPage({ params }: { params: Params }) {
                 </svg>
                 <span>
                   {d.alert}
-                  {treatment === "fracturas-traumatismos-faciales" && (
+                  {(treatment === "fracturas-traumatismos-faciales" || treatment === "procesos-infecciosos") && (
                     <a className="tr-alert__link" href={`/${lang}/urgencias`}>
                       {t.urgent.fractureLink} →
                     </a>
