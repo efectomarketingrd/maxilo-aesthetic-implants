@@ -42,13 +42,16 @@ export const site = {
   },
 };
 
-export const locales = ["es", "en", "fr"] as const;
+export const locales = ["es", "en", "fr", "it"] as const;
 export type Locale = (typeof locales)[number];
 // Formato de fechas y números de cada idioma
-export const intlLocale = (lang: Locale) => (lang === "es" ? "es-DO" : lang === "fr" ? "fr-FR" : "en-US");
+export const intlLocale = (lang: Locale) => (lang === "es" ? "es-DO" : lang === "fr" ? "fr-FR" : lang === "it" ? "it-IT" : "en-US");
 // "en Las Terrenas" en el título de cada página
-export const inTown = (lang: Locale) => (lang === "es" ? "en Las Terrenas" : lang === "fr" ? "à Las Terrenas" : "in Las Terrenas");
-export const langNames: Record<Locale, string> = { es: "Español", en: "English", fr: "Français" };
+export const inTown = (lang: Locale) => (lang === "es" ? "en Las Terrenas" : lang === "fr" ? "à Las Terrenas" : lang === "it" ? "a Las Terrenas" : "in Las Terrenas");
+export const langNames: Record<Locale, string> = { es: "Español", en: "English", fr: "Français", it: "Italiano" };
+
+// Idiomas cuyo mensaje a la clínica llega en español (la clínica no lee francés ni italiano)
+export const msgInSpanish = (lang: Locale) => lang === "fr" || lang === "it";
 
 export function waLink(text: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

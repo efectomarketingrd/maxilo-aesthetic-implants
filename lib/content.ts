@@ -1,3 +1,4 @@
+import { it } from "./content-it";
 import type { Locale } from "./site";
 
 // TEXTOS DE LA WEB (español e inglés).
@@ -733,6 +734,7 @@ const es = {
     msgTitle: "SOLICITUD DE CITA — Maxilo Aesthetic Implants",
     origin: "Llegó desde",
     frClient: "🇫🇷 Paciente de habla francesa",
+    itClient: "🇮🇹 Paciente de habla italiana",
     msgSpecial: "Solicita horario especial (sujeto a disponibilidad)",
     mailSubject: "Solicitud de cita",
     scheduleTitle: "Horario de atención",
@@ -807,6 +809,7 @@ const es = {
     msgTitle: "URGENCIA — HOY · Maxilo Aesthetic Implants",
     msgOrigin: "Llegó desde",
     msgFr: "🇫🇷 Paciente de habla francesa",
+    msgIt: "🇮🇹 Paciente de habla italiana",
     msgWhat: "Qué pasó",
     msgReferred: "Referido por",
     msgPlace: "Puede venir a",
@@ -1704,6 +1707,7 @@ const en: Dict = {
     msgTitle: "APPOINTMENT REQUEST — Maxilo Aesthetic Implants",
     origin: "Came from",
     frClient: "🇫🇷 French-speaking patient",
+    itClient: "🇮🇹 Italian-speaking patient",
     msgSpecial: "Requests a special time (subject to availability)",
     mailSubject: "Appointment request",
     scheduleTitle: "Opening hours",
@@ -1778,6 +1782,7 @@ const en: Dict = {
     msgTitle: "URGENT — TODAY · Maxilo Aesthetic Implants",
     msgOrigin: "Came from",
     msgFr: "🇫🇷 French-speaking patient",
+    msgIt: "🇮🇹 Italian-speaking patient",
     msgWhat: "What happened",
     msgReferred: "Referred by",
     msgPlace: "Can come to",
@@ -2674,6 +2679,7 @@ const fr: Dict = {
     msgTitle: "DEMANDE DE RENDEZ-VOUS — Maxilo Aesthetic Implants",
     origin: "Arrivé depuis",
     frClient: "🇫🇷 Patient francophone",
+    itClient: "🇮🇹 Patient italophone",
     msgSpecial: "Demande un horaire spécial (selon disponibilité)",
     mailSubject: "Demande de rendez-vous",
     scheduleTitle: "Horaires",
@@ -2748,6 +2754,7 @@ const fr: Dict = {
     msgTitle: "URGENCE — AUJOURD'HUI · Maxilo Aesthetic Implants",
     msgOrigin: "Arrivé depuis",
     msgFr: "🇫🇷 Patient francophone",
+    msgIt: "🇮🇹 Patient italophone",
     msgWhat: "Ce qui s'est passé",
     msgReferred: "Adressé(e) par",
     msgPlace: "Peut venir à",
@@ -2932,5 +2939,5 @@ const fr: Dict = {
   },
 };
 
-export const dictionaries: Record<Locale, Dict> = { es, en, fr };
+export const dictionaries: Record<Locale, Dict> = { es, en, fr, it };
 export type { Dict, Service };

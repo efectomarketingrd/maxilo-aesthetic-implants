@@ -8,8 +8,8 @@ import { centers, site, waLink } from "@/lib/site";
 import { WaIcon } from "./Icons";
 
 // Formulario corto de urgencia: un solo paso, la cita es para hoy y la hora se confirma.
-// msgT: en la versión francesa la urgencia llega a la clínica en español
-export default function UrgentForm({ t, msgT }: { t: Dict; msgT?: Dict }) {
+// msgT: en las versiones francesa e italiana la urgencia llega a la clínica en español
+export default function UrgentForm({ t, lang, msgT }: { t: Dict; lang?: string; msgT?: Dict }) {
   const u = t.urgent;
   const mu = (msgT ?? t).urgent;
   const [f, setF] = useState({ name: "", phone: "", what: "", referred: "" });
@@ -26,7 +26,7 @@ export default function UrgentForm({ t, msgT }: { t: Dict; msgT?: Dict }) {
   function message() {
     return [
       mu.msgTitle,
-      msgT ? mu.msgFr : "",
+      msgT ? (lang === "it" ? mu.msgIt : mu.msgFr) : "",
       "",
       `${mu.name}: ${f.name.trim()}`,
       `${mu.phone}: ${f.phone.trim()}`,

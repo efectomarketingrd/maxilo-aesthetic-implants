@@ -1,6 +1,7 @@
 import { intlLocale, type Locale } from "./site";
 import type { ServiceSlug } from "./content";
 import { img } from "./images";
+import { itPosts } from "./blog-it";
 
 // ARTÍCULOS DEL BLOG
 // Para publicar un artículo nuevo, agrega un objeto a la lista `posts`.
@@ -43,7 +44,7 @@ export type Block =
 
 export type CheckIcon = "person" | "box" | "clipboard" | "clinic" | "tag" | "calendar";
 
-type PostVersion = {
+export type PostVersion = {
   title: string;
   excerpt: string;
   category: string;
@@ -59,9 +60,10 @@ export type Post = {
   es: PostVersion;
   en?: PostVersion;
   fr?: PostVersion;
+  it?: PostVersion;
 };
 
-export const posts: Post[] = [
+const basePosts: Post[] = [
   {
     slug: "implantes-personalizados-cuando-no-hay-hueso-suficiente",
     date: "2026-12-03",
@@ -888,6 +890,9 @@ export const posts: Post[] = [
     },
   },
 ];
+
+// Italiano en lib/blog-it.ts (por slug)
+export const posts: Post[] = basePosts.map((p) => ({ ...p, it: p.it ?? itPosts[p.slug] }));
 
 export function postsFor(lang: Locale) {
   return posts

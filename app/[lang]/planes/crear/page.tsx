@@ -1,3 +1,4 @@
+import { msgInSpanish } from "@/lib/site";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
@@ -37,7 +38,7 @@ export default async function CreatePlan({ params }: { params: Promise<{ lang: s
         </section>
         <section className="pl-build">
           <div className="container pl-wrap pl-wrap--wide">
-            <PlanBuilder t={t} lang={lang} msgT={lang === "fr" ? dictionaries.es : undefined} />
+            <PlanBuilder t={t} lang={lang} msgT={msgInSpanish(lang) ? dictionaries.es : undefined} />
           </div>
         </section>
       </main>

@@ -6,7 +6,7 @@ import BookingWizard from "@/components/BookingWizard";
 import { Calendar, Video, WaIcon } from "@/components/Icons";
 import { dictionaries } from "@/lib/content";
 import { agenda } from "@/lib/agenda";
-import { site, type Locale } from "@/lib/site";
+import { site, type Locale, msgInSpanish } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -65,7 +65,7 @@ export default async function Booking({ params }: { params: Promise<{ lang: stri
 
         <section className="bk2-main">
           <div className="container">
-            <BookingWizard t={t} lang={lang} msgT={lang === "fr" ? dictionaries.es : undefined} />
+            <BookingWizard t={t} lang={lang} msgT={msgInSpanish(lang) ? dictionaries.es : undefined} />
           </div>
         </section>
       </main>

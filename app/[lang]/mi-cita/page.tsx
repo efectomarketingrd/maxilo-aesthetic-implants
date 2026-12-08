@@ -70,7 +70,7 @@ export default async function MiCita({ params, searchParams }: { params: Promise
   const dayLong = dd.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const consultAtCenter = c && c.k === "consulta" && c.m === "presencial" && !ext;
   // el comprobante llega a la clínica: en la versión francesa, en español
-  const proofTpl = lang === "fr" ? dictionaries.es.booking.cita.proofMsg : k.proofMsg;
+  const proofTpl = lang === "fr" || lang === "it" ? dictionaries.es.booking.cita.proofMsg : k.proofMsg;
   const proof = waLink(proofTpl.replace("{svc}", c?.s ?? "").replace("{date}", dateLabel));
 
   return (

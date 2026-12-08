@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import UrgentForm from "@/components/UrgentForm";
 import { dictionaries } from "@/lib/content";
-import { type Locale } from "@/lib/site";
+import { type Locale, msgInSpanish } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -58,7 +58,7 @@ export default async function Urgent({ params }: { params: Promise<{ lang: strin
                 </li>
               ))}
             </ol>
-            <UrgentForm t={t} msgT={lang === "fr" ? dictionaries.es : undefined} />
+            <UrgentForm t={t} lang={lang} msgT={msgInSpanish(lang) ? dictionaries.es : undefined} />
           </div>
         </section>
       </main>

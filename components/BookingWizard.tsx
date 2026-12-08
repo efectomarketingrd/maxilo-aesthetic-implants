@@ -452,7 +452,7 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
   function message() {
     const lines = [
       mb.msgTitle,
-      msgT ? mb.frClient : "",
+      msgT ? (lang === "it" ? mb.itClient : mb.frClient) : "",
       "",
       `${mb.service}: ${svcFullM}`,
       `${mb.type}: ${mb.types[type]}`,
