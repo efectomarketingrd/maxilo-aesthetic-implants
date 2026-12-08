@@ -268,7 +268,7 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
   const sameDay =
     (service === "medicina-estetica" && subs.some((x) => med.includes(x))) ||
     (service === "estetica-facial" && subs.some((x) => x === lobuleOpt || x === wartOpt)) ||
-    (service === "cirugia-oral" && subs.some((x) => x === molarOpt || x === b.frenChip)); // cordales y frenillos: confirmados por la doctora
+    (service === "cirugia-oral" && subs.some((x) => x === molarOpt || x === b.frenChip || x === b.infectChip)); // cordales, frenillos y procesos infecciosos: confirmados por la doctora
   // en cirugía oral, si solo se eligen frenillos no se pide radiografía
   const onlyFren = service === "cirugia-oral" && subs.length > 0 && subs.every((x) => x === b.frenChip);
   const xray = ["implantes", "cirugia-oral", "reconstructiva", "paquete"].includes(service ?? "") && !onlyFren;
