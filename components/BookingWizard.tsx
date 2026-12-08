@@ -136,6 +136,8 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
   const [time, setTime] = useState<string | null>(null);
   const [special, setSpecial] = useState(false);
   const [specialTime, setSpecialTime] = useState("");
+  // Día gris pulsado en horario habitual: se ofrece pedirlo como «otro día u horario»
+  const [grayDay, setGrayDay] = useState<Date | null>(null);
   const [form, setForm] = useState({ name: "", phone: "", email: "", country: "", notes: "" });
 
   const top = useRef<HTMLDivElement>(null);
@@ -184,6 +186,22 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
     if (special) return d.getDay() !== 0 && (!isToday(d) || SPECIAL_HOURS.some((h) => notPast(d, h)));
     return isOpenDay(d) && (!isToday(d) || slotsFor(d).some((s) => s.type === type && notPast(d, s.time)));
   };
+
+  // ¿Se podría pedir ese día como «otro día u horario»? (para el aviso al tocar un día gris)
+  const askable = (d: Date) =>
+    !ext && !special && d >= minDate && d <= maxDate && !agenda.closedDates.includes(toKey(d)) && d.getDay() !== 0 &&
+    (!isToday(d) || SPECIAL_HOURS.some((h) => notPast(d, h)));
+  const setWhen = (v: "normal" | "special") => {
+    const on = v === "special";
+    if (on === special) return;
+    setSpecial(on);
+    setTime(null);
+    setGrayDay(null);
+    if (!on && date && (!isOpenDay(date) || date < procMinIf())) setDate(null);
+  };
+  function procMinIf() {
+    return type === "procedimiento" ? procMin : minDate;
+  }
 
   const canPrev = new Date(cursor.getFullYear(), cursor.getMonth(), 0) >= firstDate;
 
@@ -918,6 +936,20 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
           {/* PASO 2 · DÍA Y HORA */}
           {step === 1 && (
             <div className="bk2-when">
+              {!ext && (
+                <div className="bk2-whenmode">
+                  <Seg
+                    label={b.special}
+                    options={["normal", "special"] as const}
+                    value={special ? "special" : "normal"}
+                    onChange={setWhen}
+                    names={{ normal: b.whenNormal, special: b.whenSpecial }}
+                  />
+                  <p className={`bk2-whenmode__hint ${special ? "is-special" : ""}`} key={special ? "s" : type === "procedimiento" ? "p" : "n"}>
+                    {special ? b.whenSpecialHint : type === "procedimiento" ? b.whenProcHint : b.whenNormalHint}
+                  </p>
+                </div>
+              )}
               <div className="cal bk2-cal">
                 <div className="cal__head">
                   <span className="cal__month">{monthLabel}</span>
@@ -939,10 +971,17 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
                       <button
                         type="button"
                         key={i}
-                        disabled={!selectable(d)}
+                        disabled={!selectable(d) && !askable(d)}
                         style={{ "--c": i } as React.CSSProperties}
-                        className={`cal__day ${date && toKey(d) === toKey(date) ? "is-on" : ""} ${selectable(d) ? "is-open" : ""}`}
+                        className={`cal__day ${date && toKey(d) === toKey(date) ? "is-on" : ""} ${selectable(d) ? "is-open" : askable(d) ? "is-ask" : ""} ${grayDay && toKey(d) === toKey(grayDay) ? "is-nudge" : ""}`}
                         onClick={() => {
+                          if (!selectable(d)) {
+                            setGrayDay(d);
+                            setDate(null);
+                            setTime(null);
+                            return;
+                          }
+                          setGrayDay(null);
                           setDate(d);
                           setTime(null);
                         }}
@@ -962,7 +1001,25 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
               </div>
 
               <div className="bk2-times">
-                {!date ? (
+                {grayDay && !date ? (
+                  <div className="bk2-nudge" key={`nudge-${toKey(grayDay)}`} role="status">
+                    <p className="bk2-nudge__day">{grayDay.toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" })}</p>
+                    <p className="bk2-nudge__txt">{isToday(grayDay) ? b.nudgeToday : b.nudgeText}</p>
+                    <button
+                      type="button"
+                      className="bk2-nudge__btn"
+                      onClick={() => {
+                        setSpecial(true);
+                        setDate(grayDay);
+                        setTime(null);
+                        setGrayDay(null);
+                      }}
+                    >
+                      {b.nudgeBtn}
+                      <span aria-hidden="true">→</span>
+                    </button>
+                  </div>
+                ) : !date ? (
                   <p className="bk2-help bk2-times__empty">{b.pickDay}</p>
                 ) : ext ? (
                   <div className="bk2-in bk2-ext" key={`ext-${toKey(date)}`}>
@@ -1017,23 +1074,6 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
                   </div>
                 )}
 
-                {type === "procedimiento" && <p className="bk2-procweek">{b.procWeek}</p>}
-
-                {!ext && <label className={`special bk2-special ${special ? "is-on" : ""}`}>
-                  <input
-                    type="checkbox"
-                    checked={special}
-                    onChange={(e) => {
-                      setSpecial(e.target.checked);
-                      setTime(null);
-                      if (!e.target.checked && date && !isOpenDay(date)) setDate(null);
-                    }}
-                  />
-                  <span>
-                    <strong>{b.special}</strong>
-                    {b.specialWhy}
-                  </span>
-                </label>}
               </div>
             </div>
           )}
