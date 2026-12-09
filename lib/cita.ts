@@ -21,6 +21,7 @@ export type Cita = {
   pf: number; // pago completo de plan PRP
   r: 0 | 1; // traer radiografía panorámica
   ok?: 0 | 1; // enlace de la respuesta de confirmación (el del paciente al agendar va sin confirmar)
+  id?: string; // código de la solicitud (une la fila de la hoja del centro con la ficha «Antes de su consulta»); los enlaces anteriores al 9 dic 2026 no lo tienen
 };
 
 const toB64Url = (s: string) => {
@@ -53,6 +54,7 @@ export function citaUrl(lang: Locale, c: Cita) {
     n36(c.t),
     n36(c.dep),
     n36(c.pf),
+    ...(c.id ? [c.id.replace(/[^a-z0-9]/g, "").slice(0, 12)] : []),
   ];
   return `${site.url}/c/${toB64Url(parts.join("~"))}`;
 }
@@ -70,7 +72,7 @@ export function readCita(raw: string | undefined): Cita | null {
   if (!raw) return null;
   try {
     const p = fromB64Url(raw).split("~");
-    if (p.length !== 11 || !/^\d{6}$/.test(p[4])) return null;
+    if ((p.length !== 11 && p.length !== 12) || !/^\d{6}$/.test(p[4])) return null;
     const f = parseInt(p[7], 36) || 0;
     const ymd = p[4];
     return {
@@ -89,6 +91,7 @@ export function readCita(raw: string | undefined): Cita | null {
       t: p36(p[8]),
       dep: p36(p[9]),
       pf: p36(p[10]),
+      id: p[11] && /^[a-z0-9]{4,12}$/.test(p[11]) ? p[11] : undefined,
     };
   } catch {
     return null;

@@ -1,4 +1,5 @@
-// Recibe la solicitud de la agenda y la reenvía al Apps Script del centro (evento en Google Calendar + correo).
+// Recibe la solicitud de la agenda y la reenvía al Apps Script del centro (evento en Google Calendar + correo
+// + fila en la hoja «Pacientes de la web»).
 // Variables en Vercel: BOOKING_HOOK_URL (URL de la aplicación web de Apps Script) y BOOKING_HOOK_TOKEN (clave privada).
 import { NextResponse } from "next/server";
 
@@ -45,6 +46,13 @@ export async function POST(req: Request) {
     message: str(d.message, 4000),
     urgent: d.urgent === true,
     referred: str(d.referred, 160),
+    // Registro en la hoja del centro (9 dic 2026)
+    id: str(d.id, 12).replace(/[^a-z0-9]/g, ""),
+    birth: /^\d{4}-\d{2}-\d{2}$/.test(str(d.birth, 10)) ? str(d.birth, 10) : "",
+    country: str(d.country, 80),
+    notes: str(d.notes, 1000),
+    lang: ["es", "en", "fr", "it"].includes(str(d.lang, 2)) ? str(d.lang, 2) : "es",
+    marketing: d.marketing === true,
   };
   if (!payload.name || !payload.phone || !/^\d{4}-\d{2}-\d{2}$/.test(payload.date)) {
     return NextResponse.json({ ok: false }, { status: 400 });

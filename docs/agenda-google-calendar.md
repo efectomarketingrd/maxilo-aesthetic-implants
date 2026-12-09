@@ -33,3 +33,25 @@ Mientras esas variables no existan, la web funciona igual que antes (no se crea 
 Si se cambia el código del script: Implementar → Gestionar implementaciones → editar (lápiz) → Versión: Nueva versión → Implementar (la URL no cambia).
 
 Urgencias (/urgencias): el script crea un evento ROJO "URGENCIA · nombre" para hoy, que empieza unos minutos después, con aviso inmediato, y envía un correo "URGENCIA HOY".
+
+## Hoja de pacientes (9 dic 2026)
+
+Desde esta versión del script, cada solicitud (citas y urgencias) se guarda además en la hoja de Google
+**«Maxilo · Pacientes de la web»**, en la cuenta del centro:
+
+- **Solicitudes**: una fila por solicitud (código, nombre, teléfono, correo, fecha de nacimiento y edad, país,
+  idioma, servicio, lugar, fecha y hora, motivo, si acepta promociones). La ficha «Antes de su consulta» de
+  «Mi cita» completa la misma fila (ciudad/sector, condición de salud y detalle, fecha de la ficha).
+- **Marketing**: solo quienes marcaron la casilla de promociones y no son menores de edad, sin repetir
+  (por correo o teléfono). Columna «Baja» para marcar a quien pida no recibir más.
+
+Los datos de salud quedan solo en Solicitudes (nunca en el calendario, el correo ni Marketing). La hoja es
+privada: no compartirla fuera del personal del centro.
+
+Para actualizar un script ya instalado:
+
+1. En script.google.com, abrir el proyecto, borrar todo el código y pegar el nuevo `docs/apps-script/Code.gs`. Guardar.
+2. Elegir la función **crearHoja** y pulsar **Ejecutar**. Autorizar el permiso nuevo (Hojas de cálculo de Google).
+   En el registro aparece el enlace de la hoja; también estará en Google Drive.
+3. **Implementar → Gestionar implementaciones → editar (lápiz) → Versión: Nueva versión → Implementar** (la URL no cambia).
+4. Avisar para activar la ficha en la web (`patientSheet.ficha = true` en `lib/site.ts`).

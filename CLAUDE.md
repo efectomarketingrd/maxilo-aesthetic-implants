@@ -90,6 +90,14 @@ Paso 2 de la agenda (8 dic 2026, Omar: la casilla «Necesito otro día u horario
 - Pregunta frecuente IT «Posso essere ricevuto/a in italiano?» (la doctora consulta en español e inglés). Sin guía PDF en italiano (solo se muestra en es/en). La web del spa no tiene italiano: desde /it la tarjeta del spa lleva a su versión en español.
 - Comprobado: las 46 direcciones /it del sitemap en iPhone SE, iPhone 13, Pixel 7 y escritorio (200, sin scroll horizontal, sin etiquetas fuera de las infografías).
 
+## Datos de pacientes (9 dic 2026, plan aprobado por Omar)
+
+- Agenda (paso «Sus datos»): **fecha de nacimiento opcional** (sale en el mensaje como «Fecha de nacimiento: dd/mm/aaaa (N años)») y casilla **sin marcar** «Deseo recibir novedades y promociones de la clínica por correo o WhatsApp» (`.bk2-mkt`; se oculta si la fecha indica menor de 18). Línea de confidencialidad con enlace a Privacidad. NO se pide cédula ni pasaporte (se piden en recepción).
+- Cada solicitud lleva un código (`reqId`, 8 caracteres) que viaja a la hoja y en el enlace «Mi cita» (campo 12 opcional de `lib/cita.ts`; los enlaces viejos de 11 campos siguen funcionando).
+- `/api/solicitud` pasa al Apps Script: id, birth, country, notes, lang, marketing. El script (`docs/apps-script/Code.gs`, guía en `docs/agenda-google-calendar.md`) guarda una fila en la hoja **«Maxilo · Pacientes de la web»** (pestañas Solicitudes y Marketing; la crea sola, `SHEET_ID` en propiedades). Marketing: solo con permiso y mayores de edad, sin duplicados. Los datos de salud SOLO en Solicitudes.
+- «Mi cita»: ficha **«Antes de su consulta»** (`components/PreVisitForm.tsx` → `/api/ficha` → script `action: "ficha"` completa la fila por código): fecha de nacimiento, ciudad y sector, «¿Tiene alguna condición de salud, alergia o toma medicamentos?» Sí/No (obligatoria) + detalle, casilla de promociones. Al enviarla queda «¡Gracias! Recibimos su ficha» (recordado en el teléfono). El centro recibe un correo SIN datos de salud con el enlace a la hoja. Se muestra solo si `patientSheet.ficha` (`lib/site.ts`) es true: activarlo cuando Omar haya actualizado el script (con el script viejo la ficha no se guarda).
+- Privacidad actualizada en los 4 idiomas (9 dic 2026): registro privado en Hojas de Google, fecha de nacimiento y ficha, promociones solo con permiso y baja cuando quiera, nada de promociones a menores, salud nunca para publicidad.
+
 ## Pendientes (los aporta la doctora / el cliente)
 
 - **Bing (a partir del 7 dic 2026):** cuando aparezcan los primeros datos en Bing Webmaster Tools, Omar lanza **Site Scan** y envía el resultado para revisarlo; revisar también páginas indexadas y búsquedas. Tras cada publicación importante, reenviar las páginas con `POST /api/indexnow`.

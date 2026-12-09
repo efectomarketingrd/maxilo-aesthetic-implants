@@ -42,6 +42,10 @@ export const site = {
   },
 };
 
+// Ficha «Antes de su consulta» en «Mi cita» (9 dic 2026). Se activa cuando el Apps Script del centro tenga la versión
+// nueva (docs/apps-script/Code.gs con la hoja de pacientes); con la versión anterior, la ficha no se podría guardar.
+export const patientSheet = { ficha: false };
+
 export const locales = ["es", "en", "fr", "it"] as const;
 export type Locale = (typeof locales)[number];
 // Formato de fechas y números de cada idioma

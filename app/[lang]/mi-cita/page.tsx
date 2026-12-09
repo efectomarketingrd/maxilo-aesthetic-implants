@@ -4,12 +4,13 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CopyBtn from "@/components/CopyBtn";
 import AddCal from "@/components/AddCal";
+import PreVisitForm from "@/components/PreVisitForm";
 import { citaEvent, googleCalHref } from "@/lib/cita-cal";
 import { WaIcon } from "@/components/Icons";
 import { dictionaries } from "@/lib/content";
 import { rd, usd, formatTime } from "@/lib/agenda";
 import { readCita } from "@/lib/cita";
-import { centers, intlLocale, site, waLink, xrayCenters, type Locale } from "@/lib/site";
+import { centers, intlLocale, site, waLink, xrayCenters, type Locale, patientSheet } from "@/lib/site";
 
 // "Mi cita": página personal (enlace con los datos de la solicitud) con el resumen y cómo pagar.
 // No se indexa: es de cada paciente.
@@ -277,6 +278,8 @@ export default async function MiCita({ params, searchParams }: { params: Promise
                 <p className="mc-note">{b.cost.payFirst}</p>
                 {ext && <p className="mc-note">{b.cost.cancel}</p>}
               </div>
+
+              {c.id && patientSheet.ficha && <PreVisitForm id={c.id} name={c.n} lang={lang} k={k.pre} mkt={b.mkt} mktNote={b.mktNote} />}
 
               {ev && (
                 <AddCal

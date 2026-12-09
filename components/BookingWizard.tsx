@@ -139,6 +139,11 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
   // Día gris pulsado en horario habitual: se ofrece pedirlo como «otro día u horario»
   const [grayDay, setGrayDay] = useState<Date | null>(null);
   const [form, setForm] = useState({ name: "", phone: "", email: "", country: "", notes: "" });
+  // Fecha de nacimiento (opcional) y permiso para promociones (casilla sin marcar; nunca para menores)
+  const [birth, setBirth] = useState("");
+  const [mkt, setMkt] = useState(false);
+  // Código de la solicitud: une la fila de la hoja del centro con la ficha «Antes de su consulta» de «Mi cita»
+  const [reqId] = useState(() => Math.random().toString(36).slice(2, 10));
 
   const top = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -346,6 +351,18 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
   const slotInfo = !special && time ? agenda.slots.find((s) => s.time === time && s.type === type) : undefined;
 
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim());
+  // Edad a partir de la fecha de nacimiento (si se indicó y es razonable)
+  const birthOk = /^\d{4}-\d{2}-\d{2}$/.test(birth) && birth >= "1900-01-01" && birth <= toKey(today);
+  const age = birthOk
+    ? (() => {
+        const [by, bm, bd] = birth.split("-").map(Number);
+        let a = today.getFullYear() - by;
+        if (today.getMonth() + 1 < bm || (today.getMonth() + 1 === bm && today.getDate() < bd)) a--;
+        return a;
+      })()
+    : 0;
+  const minor = birthOk && age < 18;
+  const birthLabel = birthOk ? birth.split("-").reverse().join("/") : "";
   const filled = (Object.keys(form) as (keyof typeof form)[]).every((k) => form[k].trim());
   const okStep = [Boolean(service && subs.length && (!needMolars || molars) && (!needPrp || prp) && (!needAreas || areas.length) && (!needEars || ears) && (!needFren || fren.length) && (!needWarts || warts)), Boolean(date && timeLabel), filled && emailOk, true];
 
@@ -434,6 +451,7 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
         dt: showDeposit && !deposit ? 1 : 0,
         pf: planFull,
         r: pano ? (1 as const) : (0 as const),
+        id: reqId,
       }
     : null;
   const myCita = citaData ? citaUrl(lang, citaData) : "";
@@ -473,6 +491,7 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
       `${mb.name}: ${form.name.trim()}`,
       `${mb.phone}: ${form.phone.trim()}`,
       form.email.trim() ? `${mb.email}: ${form.email.trim()}` : "",
+      birthOk ? `${mb.birth}: ${birthLabel} (${age} ${mb.years})` : "",
       form.country.trim() ? `${mb.country}: ${form.country.trim()}` : "",
       form.notes.trim() ? `${mb.notes}: ${form.notes.trim()}` : "",
       getOrigin() ? `${mb.origin}: ${getOrigin()}` : "",
@@ -500,6 +519,12 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
       minutes,
       dateLabel: dateLabelM,
       message: `${message()}\n\n${mb.cita.replyT}\n${staffReply()}`,
+      id: reqId,
+      birth: birthOk ? birth : "",
+      country: form.country,
+      notes: form.notes,
+      lang,
+      marketing: mkt && !minor,
       website: honey.current?.value ?? "",
     };
     const json = JSON.stringify(data);
@@ -1090,7 +1115,7 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
                   { k: "country", label: b.country, auto: "country-name" },
                   { k: "notes", label: b.notes, area: true },
                 ] as { k: keyof typeof form; label: string; auto?: string; type?: string; area?: boolean }[]
-              ).map((f, i) => {
+              ).slice(0, 3).map((f, i) => {
                 const bad = nudge > 0 && (!form[f.k].trim() || (f.k === "email" && !emailOk));
                 return (
                   <label key={f.k} className={`field ${f.area ? "field--full" : ""} ${bad ? "is-err" : ""}`} style={{ "--i": i } as React.CSSProperties}>
@@ -1104,8 +1129,51 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
                   </label>
                 );
               })}
-              <p className="bk2-secure" style={{ "--i": 5 } as React.CSSProperties}>
-                <Lock /> {b.secure}
+              <label className="field" style={{ "--i": 3 } as React.CSSProperties}>
+                <span>
+                  {b.birth} <em className="field__opt">({b.optional})</em>
+                </span>
+                <input type="date" value={birth} onChange={(e) => setBirth(e.target.value)} min="1900-01-01" max={toKey(today)} autoComplete="bday" />
+              </label>
+              {(
+                [
+                  { k: "name", label: b.name, auto: "name" },
+                  { k: "phone", label: b.phone, auto: "tel", type: "tel" },
+                  { k: "email", label: b.email, auto: "email", type: "email" },
+                  { k: "country", label: b.country, auto: "country-name" },
+                  { k: "notes", label: b.notes, area: true },
+                ] as { k: keyof typeof form; label: string; auto?: string; type?: string; area?: boolean }[]
+              ).slice(3).map((f, i) => {
+                const bad = nudge > 0 && (!form[f.k].trim() || (f.k === "email" && !emailOk));
+                return (
+                  <label key={f.k} className={`field ${f.area ? "field--full" : ""} ${bad ? "is-err" : ""}`} style={{ "--i": i } as React.CSSProperties}>
+                    <span>{f.label} *</span>
+                    {f.area ? (
+                      <textarea value={form[f.k]} onChange={upd(f.k)} rows={3} required />
+                    ) : (
+                      <input value={form[f.k]} onChange={upd(f.k)} type={f.type ?? "text"} inputMode={f.type === "tel" ? "tel" : undefined} autoComplete={f.auto} required />
+                    )}
+                    {bad && f.k === "email" && form.email.trim() && <small className="field__err">{b.badEmail}</small>}
+                  </label>
+                );
+              })}
+              {!minor && (
+                <label className={`bk2-mkt ${mkt ? "is-on" : ""}`} style={{ "--i": 6 } as React.CSSProperties}>
+                  <input type="checkbox" checked={mkt} onChange={(e) => setMkt(e.target.checked)} />
+                  <span>
+                    {b.mkt}
+                    <small>{b.mktNote}</small>
+                  </span>
+                </label>
+              )}
+              <p className="bk2-secure" style={{ "--i": 7 } as React.CSSProperties}>
+                <Lock />
+                <span>
+                  {b.secure}{" "}
+                  <a href={`/${lang}/privacidad`} target="_blank" rel="noopener">
+                    {t.privacy.link}
+                  </a>
+                </span>
               </p>
             </div>
           )}
