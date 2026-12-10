@@ -18265,7 +18265,7 @@ body:has(.mc) .wa-float {
   text-decoration: underline;
 }
 
-/* Selector de idioma (ES · EN · FR): en el móvil un botón que despliega los otros dos; desde 420 px, los dos a la vista */
+/* Selector de idioma: en el móvil un botón que despliega los otros; desde 480 px, todos a la vista */
 .header__langs {
   position: relative;
   display: inline-flex;
@@ -18305,7 +18305,8 @@ body:has(.mc) .wa-float {
   text-align: center;
 }
 
-@media (min-width: 420px) {
+/* Los tres idiomas a la vista solo desde 480 px: entre 420 y 475 px el nombre del centro se montaba encima (10 dic 2026). */
+@media (min-width: 480px) {
   .header__lang-btn {
     display: none;
   }
@@ -19460,4 +19461,10 @@ body:has(.mc) .wa-float {
   .season-bar p { font-size: 0.7rem; }
   .season-bar strong { font-size: 0.95rem; }
   .season-bar__dot { margin: 0 4px; }
+}
+
+/* Margen de seguridad del nombre en teléfonos de 360–379 px (Galaxy, Pixel pequeños) */
+@media (min-width: 360px) and (max-width: 379px) {
+  .header__name { letter-spacing: 0.01em; }
+  .header__name small { letter-spacing: 0.02em; }
 }
