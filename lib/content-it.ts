@@ -3,6 +3,11 @@
 import type { Dict } from "./content";
 
 export const it: Dict = {
+  season: {
+    label: "Buone feste",
+    short: "Buon Natale e felice 2027",
+    text: "Maxilo Aesthetic Implants Le augura un buon Natale e un prospero 2027",
+  },
   meta: {
     title: "Maxilo Aesthetic Implants · Impianti dentali a Las Terrenas",
     description:

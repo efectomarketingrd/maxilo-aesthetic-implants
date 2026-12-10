@@ -37,6 +37,7 @@ Cada push publica la web en Vercel en ~1 minuto.
 - Cambio de idioma con enlace `<a>` (recarga completa) para que abra arriba de la página.
 - Scroll (2 dic 2026, Omar): TODAS las páginas se presentan ARRIBA: al cargar, recargar, pulsar un enlace (también a la misma página, p. ej. Inicio) y al volver con atrás/adelante (Omar no quiere que «atrás» devuelva a mitad de página). `history.scrollRestoration = "manual"` (script al inicio del body en el layout) + `components/ScrollTop.tsx`. Solo los enlaces con # van a su sección. Probado en 18 páginas × iPhone 13 y escritorio (cargar, recargar, enlace, atrás).
 - Botón flotante de WhatsApp con animación de pulso.
+- **Franja de Navidad** (10 dic 2026, Omar): `components/SeasonBar.tsx`, solo en la portada, encima de la cabecera (pizarra con texto marfil, «Felices fiestas» en Cormorant dorado y dos estrellitas que titilan; en móvil, texto corto `season.short`). Textos en `season` (4 idiomas). Se muestra del 1 dic 2026 al 15 ene 2027 (comprobación en el navegador, hora de Santo Domingo) y se oculta sola el 16 de enero sin volver a publicar. Después se puede borrar el componente; para otra temporada, cambiar fechas y textos.
 
 ## Estructura
 

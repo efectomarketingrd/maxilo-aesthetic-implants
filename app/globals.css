@@ -19397,3 +19397,67 @@ body:has(.mc) .wa-float {
     animation: none;
   }
 }
+
+/* ───────── Franja de temporada (Navidad 2026 · se oculta sola el 16 ene 2027, ver SeasonBar) ───────── */
+.season-bar {
+  background: linear-gradient(90deg, #1c2529, #253035 50%, #1c2529);
+  color: #f8f6f2;
+  border-bottom: 1px solid rgba(190, 157, 97, 0.55);
+  overflow: hidden;
+  animation: season-in 0.6s ease-out both;
+}
+.season-bar__in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+  padding-block: 7px;
+}
+.season-bar p {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+.season-bar strong {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: #d8c39b;
+}
+.season-bar__dot { color: #be9d61; margin: 0 8px; }
+.season-bar__spark {
+  width: 11px;
+  height: 11px;
+  flex: none;
+  color: #d8c39b;
+  animation: season-twinkle 2.6s ease-in-out infinite;
+}
+.season-bar__spark.s2 { animation-delay: 1.3s; }
+@keyframes season-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.75) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(45deg); }
+}
+@keyframes season-in {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: none; }
+}
+.season-bar__short { display: none; }
+@media (max-width: 720px) {
+  .season-bar__text { display: none; }
+  .season-bar__short { display: inline; }
+  .season-bar__dot { margin: 0 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .season-bar, .season-bar__spark { animation: none; }
+  .season-bar__spark { opacity: 0.8; }
+}
+@media (max-width: 380px) {
+  .season-bar__in { gap: 7px; }
+  .season-bar p { font-size: 0.7rem; }
+  .season-bar strong { font-size: 0.95rem; }
+  .season-bar__dot { margin: 0 4px; }
+}

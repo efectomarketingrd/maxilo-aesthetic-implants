@@ -18,6 +18,11 @@ type Service = {
 };
 
 const es = {
+  season: {
+    label: "Felices fiestas",
+    short: "Feliz Navidad y próspero 2027",
+    text: "Maxilo Aesthetic Implants le desea una feliz Navidad y un próspero 2027",
+  },
   meta: {
     title: "Maxilo Aesthetic Implants · Implantes dentales en Las Terrenas",
     description:
@@ -1022,6 +1027,11 @@ const es = {
 type Dict = typeof es;
 
 const en: Dict = {
+  season: {
+    label: "Happy holidays",
+    short: "Merry Christmas and a happy 2027",
+    text: "Maxilo Aesthetic Implants wishes you a Merry Christmas and a prosperous 2027",
+  },
   meta: {
     title: "Maxilo Aesthetic Implants · Dental implants in Las Terrenas",
     description:
@@ -2018,6 +2028,11 @@ const en: Dict = {
 };
 
 const fr: Dict = {
+  season: {
+    label: "Joyeuses fêtes",
+    short: "Joyeux Noël et belle année 2027",
+    text: "Maxilo Aesthetic Implants vous souhaite un joyeux Noël et une excellente année 2027",
+  },
   meta: {
     title: "Maxilo Aesthetic Implants · Implants dentaires à Las Terrenas",
     description:

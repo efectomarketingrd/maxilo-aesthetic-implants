@@ -6,6 +6,7 @@ import Schema from "@/components/Schema";
 import TreatmentFinder from "@/components/TreatmentFinder";
 import { treatments } from "@/lib/treatments";
 import Greeting from "@/components/Greeting";
+import SeasonBar from "@/components/SeasonBar";
 import InView from "@/components/InView";
 import CtaCard from "@/components/CtaCard";
 import FaqList from "@/components/FaqList";
@@ -60,6 +61,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <Schema t={t} lang={lang} faq={false} />
+      <SeasonBar label={t.season.label} short={t.season.short} text={t.season.text} />
       <Header t={t} lang={lang} />
 
       <main className="home5">
