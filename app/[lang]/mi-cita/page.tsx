@@ -10,7 +10,7 @@ import { WaIcon } from "@/components/Icons";
 import { dictionaries } from "@/lib/content";
 import { rd, usd, formatTime } from "@/lib/agenda";
 import { readCita } from "@/lib/cita";
-import { centers, intlLocale, site, waLink, xrayCenters, type Locale, patientSheet } from "@/lib/site";
+import { centers, intlLocale, site, waLink, xrayCenters, type Locale, patientSheet, msgInSpanish } from "@/lib/site";
 
 // "Mi cita": página personal (enlace con los datos de la solicitud) con el resumen y cómo pagar.
 // No se indexa: es de cada paciente.
@@ -71,7 +71,7 @@ export default async function MiCita({ params, searchParams }: { params: Promise
   const dayLong = dd.toLocaleDateString(loc, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const consultAtCenter = c && c.k === "consulta" && c.m === "presencial" && !ext;
   // el comprobante llega a la clínica: en la versión francesa, en español
-  const proofTpl = lang === "fr" || lang === "it" ? dictionaries.es.booking.cita.proofMsg : k.proofMsg;
+  const proofTpl = msgInSpanish(lang) ? dictionaries.es.booking.cita.proofMsg : k.proofMsg;
   const proof = waLink(proofTpl.replace("{svc}", c?.s ?? "").replace("{date}", dateLabel));
 
   return (

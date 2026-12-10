@@ -86,7 +86,7 @@ export default function PlanBuilder({ t, lang, msgT }: { t: Dict; lang: Locale; 
   function message() {
     return [
       mb.msgTitle,
-      msgT ? ((lang === "it" ? msgT.booking.itClient : msgT.booking.frClient) as string) : "",
+      msgT ? ((lang === "it" ? msgT.booking.itClient : lang === "de" ? msgT.booking.deClient : msgT.booking.frClient) as string) : "",
       "",
       mb.msgIntro,
       ...lines.map((l) => {

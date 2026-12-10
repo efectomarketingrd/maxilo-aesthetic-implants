@@ -18265,7 +18265,7 @@ body:has(.mc) .wa-float {
   text-decoration: underline;
 }
 
-/* Selector de idioma: en el móvil un botón que despliega los otros; desde 480 px, todos a la vista */
+/* Selector de idioma: botón que despliega los otros idiomas; entre 540 y 1039 px (cabecera sin menú de escritorio) se ven todos */
 .header__langs {
   position: relative;
   display: inline-flex;
@@ -18305,8 +18305,9 @@ body:has(.mc) .wa-float {
   text-align: center;
 }
 
-/* Los tres idiomas a la vista solo desde 480 px: entre 420 y 475 px el nombre del centro se montaba encima (10 dic 2026). */
-@media (min-width: 480px) {
+/* Con 5 idiomas (10 dic 2026): los otros cuatro a la vista solo de 540 a 1039 px. Por debajo, el nombre del centro se montaba encima;
+   desde 1040 px el menú de escritorio necesita el espacio, así que vuelve el botón desplegable. */
+@media (min-width: 540px) and (max-width: 1039px) {
   .header__lang-btn {
     display: none;
   }

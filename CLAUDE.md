@@ -78,7 +78,7 @@ Paso 2 de la agenda (8 dic 2026, Omar: la casilla «Necesito otro día u horario
 
 - Tercer idioma `fr` en TODA la web (`locales` en `lib/site.ts`): diccionario `fr` en `lib/content.ts`, bloque `fr` en cada uno de los 24 tratamientos (`lib/treatments.ts`) y en los 2 artículos del blog (`lib/blog.ts`). Traducción hecha por Claude, trato de «vous», «la Dre» para la doctora; conviene que la revise un francófono. Las direcciones siguen con slugs en español (`/fr/servicios/...`), igual que en inglés (plan C: traducir slugs).
 - Lo que LLEGA A LA CLÍNICA desde /fr va en ESPAÑOL (la clínica no lee francés; como en el spa): mensaje de la cita (WhatsApp/correo), aviso al calendario, urgencias, plan por WhatsApp y comprobante de pago de «Mi cita», con la línea «🇫🇷 Paciente de habla francesa». Se hace con la prop `msgT` (diccionario es) en `BookingWizard`, `UrgentForm` y `PlanBuilder`; las opciones elegidas se pasan al español recorriendo los dos diccionarios en paralelo (`toMsg`). La RESPUESTA SUGERIDA para el paciente sí va en francés, y su enlace «Mi cita» abre en francés (código de idioma "f" en `lib/cita.ts`).
-- Cabecera: en el móvil, botón con el idioma actual que despliega los otros dos; desde 480 px, todos a la vista. Pie: enlaces a los otros dos idiomas. "/" lleva al idioma del teléfono (español, francés; otro → inglés) en `proxy.ts`.
+- Cabecera: botón con el idioma actual que despliega los otros; solo de 540 a 1039 px se ven todos a la vista (ver «Alemán»). Pie: enlaces a los otros dos idiomas. "/" lleva al idioma del teléfono (español, francés; otro → inglés) en `proxy.ts`.
 - Horas en francés «11 h 30» (`formatTime`), fechas `fr-FR` (`intlLocale`), títulos «… à Las Terrenas» (`inTown`).
 - La guía PDF de implantes NO tiene versión francesa: en /fr no se muestra (pendiente si Omar la pide). Pregunta frecuente FR «Peut-on être reçu(e) en français ?» (la doctora consulta en español e inglés; se puede escribir en francés y venir con alguien que traduzca).
 - Infografías: etiquetas francesas acortadas para que no se salgan (comprobado en iPhone SE).
@@ -87,9 +87,17 @@ Paso 2 de la agenda (8 dic 2026, Omar: la casilla «Necesito otro día u horario
 
 - Cuarto idioma `it` en TODA la web (`locales` en `lib/site.ts`). Textos en archivos aparte: `lib/content-it.ts` (diccionario), `lib/treatments-it.ts` (25 tratamientos, por slug; se unen en `treatments`) y `lib/blog-it.ts` (3 artículos, por slug; se unen en `posts`). Traducción de Claude (forma de cortesía «Lei», «la Dott.ssa»); conviene que la revise un italohablante. Slugs en español (`/it/servicios/...`).
 - Lo que llega a la clínica desde /it va en ESPAÑOL, igual que desde /fr (`msgInSpanish()` en `lib/site.ts`), con la línea «🇮🇹 Paciente de habla italiana» (`itClient` / `msgIt`). La respuesta sugerida y «Mi cita» van en italiano (código "i" en `lib/cita.ts`).
-- Horas «11:30» (24 h), fechas `it-IT`, títulos «… a Las Terrenas». "/" lleva a /it si el teléfono está en italiano. Cabecera: desde 480 px se ven los otros TRES idiomas; por debajo, botón desplegable (10 dic 2026: entre 420 y 475 px el nombre del centro se montaba sobre los botones; comprobado de 320 a 1300 px en los 4 idiomas).
+- Horas «11:30» (24 h), fechas `it-IT`, títulos «… a Las Terrenas». "/" lleva a /it si el teléfono está en italiano. Cabecera: ver «Alemán» (con 5 idiomas cambió el selector).
 - Pregunta frecuente IT «Posso essere ricevuto/a in italiano?» (la doctora consulta en español e inglés). Sin guía PDF en italiano (solo se muestra en es/en). La web del spa no tiene italiano: desde /it la tarjeta del spa lleva a su versión en español.
 - Comprobado: las 46 direcciones /it del sitemap en iPhone SE, iPhone 13, Pixel 7 y escritorio (200, sin scroll horizontal, sin etiquetas fuera de las infografías).
+
+## Alemán (10 dic 2026, pedido de Omar)
+
+- Quinto idioma `de` en TODA la web (`locales` en `lib/site.ts`). Textos en `lib/content-de.ts` (diccionario), `lib/treatments-de.ts` (25 tratamientos, por slug; `deTreatments`) y `lib/blog-de.ts` (3 artículos; `dePosts`). Traducción de Claude con «Sie», «Dr. Celia Hernández» y «die Ärztin»; conviene que la revise un germanohablante. Slugs en español (`/de/servicios/...`).
+- Lo que llega a la clínica desde /de va en ESPAÑOL (`msgInSpanish()`), con «🇩🇪 Paciente de habla alemana» (`deClient` / `msgDe`). Respuesta sugerida y «Mi cita» en alemán (código "d" en `lib/cita.ts`). La hoja de pacientes muestra «Alemán» en la columna Idioma solo cuando Omar pegue la versión nueva de `docs/apps-script/Code.gs` (`IDIOMAS`).
+- Horas «11:30 Uhr» (`formatTime`), fechas `de-DE`, títulos «… in Las Terrenas», og `de_DE`. "/" lleva a /de si el teléfono está en alemán. Pregunta frecuente DE «Kann ich auf Deutsch behandelt werden?». Sin guía PDF en alemán. El spa no tiene alemán: desde /de la tarjeta lleva a su reserva en INGLÉS (`/en/book`).
+- Selector de idioma con 5 idiomas: botón desplegable (idioma actual ▾) por debajo de 540 px y desde 1040 px (en escritorio los 4 botones apretaban el menú y el nombre del centro se montaba sobre «Inicio»); de 540 a 1039 px, los otros cuatro a la vista.
+- Infografías: subtítulos alemanes acortados (Abutment «Krone + Implantat», Heilung «Knochen heilt»…). Comprobado: las 47 direcciones /de en iPhone SE, iPhone 13, Pixel 7 y escritorio (200, sin scroll horizontal, sin etiquetas fuera de las infografías) y las 235 del sitemap en iPhone SE.
 
 ## Datos de pacientes (9 dic 2026, plan aprobado por Omar)
 

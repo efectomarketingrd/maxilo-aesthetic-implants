@@ -55,7 +55,7 @@ export function pageMeta(o: Opts): Metadata {
     openGraph: {
       type: o.type ?? "website",
       siteName: site.name,
-      locale: o.lang === "es" ? "es_DO" : o.lang === "fr" ? "fr_FR" : o.lang === "it" ? "it_IT" : "en_US",
+      locale: o.lang === "es" ? "es_DO" : o.lang === "fr" ? "fr_FR" : o.lang === "it" ? "it_IT" : o.lang === "de" ? "de_DE" : "en_US",
       title: o.ogTitle ?? title.replace(BRAND, "").replace(SHORT, ""),
       description,
       url: `/${o.lang}${o.path}`,

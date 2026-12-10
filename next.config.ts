@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     return [
       // www → dominio sin www (hay que añadir www.maxiloaestheticimplants.com como dominio en Vercel)
       { source: "/:path*", has: [{ type: "host", value: "www.maxiloaestheticimplants.com" }], destination: "https://maxiloaestheticimplants.com/:path*", permanent: true },
-      { source: "/:lang(es|en|fr|it)/noticias", destination: "/:lang/blog", permanent: true },
+      { source: "/:lang(es|en|fr|it|de)/noticias", destination: "/:lang/blog", permanent: true },
       { source: "/noticias", destination: "/es/blog", permanent: true },
     ];
   },

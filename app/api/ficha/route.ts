@@ -41,7 +41,7 @@ export async function POST(req: Request) {
     health: health === "si" || health === "no" ? health : "",
     healthDetail: str(d.healthDetail, 1000),
     marketing: d.marketing === true,
-    lang: ["es", "en", "fr", "it"].includes(str(d.lang, 2)) ? str(d.lang, 2) : "es",
+    lang: ["es", "en", "fr", "it", "de"].includes(str(d.lang, 2)) ? str(d.lang, 2) : "es",
   };
   if (!payload.id || !payload.health) return NextResponse.json({ ok: false }, { status: 400 });
 

@@ -26,7 +26,7 @@ export default function UrgentForm({ t, lang, msgT }: { t: Dict; lang?: string; 
   function message() {
     return [
       mu.msgTitle,
-      msgT ? (lang === "it" ? mu.msgIt : mu.msgFr) : "",
+      msgT ? (lang === "it" ? mu.msgIt : lang === "de" ? mu.msgDe : mu.msgFr) : "",
       "",
       `${mu.name}: ${f.name.trim()}`,
       `${mu.phone}: ${f.phone.trim()}`,

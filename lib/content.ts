@@ -1,4 +1,5 @@
 import { it } from "./content-it";
+import { de } from "./content-de";
 import type { Locale } from "./site";
 
 // TEXTOS DE LA WEB (español e inglés).
@@ -765,6 +766,7 @@ const es = {
     origin: "Llegó desde",
     frClient: "🇫🇷 Paciente de habla francesa",
     itClient: "🇮🇹 Paciente de habla italiana",
+    deClient: "🇩🇪 Paciente de habla alemana",
     msgSpecial: "Solicita horario especial (sujeto a disponibilidad)",
     mailSubject: "Solicitud de cita",
     scheduleTitle: "Horario de atención",
@@ -840,6 +842,7 @@ const es = {
     msgOrigin: "Llegó desde",
     msgFr: "🇫🇷 Paciente de habla francesa",
     msgIt: "🇮🇹 Paciente de habla italiana",
+    msgDe: "🇩🇪 Paciente de habla alemana",
     msgWhat: "Qué pasó",
     msgReferred: "Referido por",
     msgPlace: "Puede venir a",
@@ -1768,6 +1771,7 @@ const en: Dict = {
     origin: "Came from",
     frClient: "🇫🇷 French-speaking patient",
     itClient: "🇮🇹 Italian-speaking patient",
+    deClient: "🇩🇪 German-speaking patient",
     msgSpecial: "Requests a special time (subject to availability)",
     mailSubject: "Appointment request",
     scheduleTitle: "Opening hours",
@@ -1843,6 +1847,7 @@ const en: Dict = {
     msgOrigin: "Came from",
     msgFr: "🇫🇷 French-speaking patient",
     msgIt: "🇮🇹 Italian-speaking patient",
+    msgDe: "🇩🇪 German-speaking patient",
     msgWhat: "What happened",
     msgReferred: "Referred by",
     msgPlace: "Can come to",
@@ -2770,6 +2775,7 @@ const fr: Dict = {
     origin: "Arrivé depuis",
     frClient: "🇫🇷 Patient francophone",
     itClient: "🇮🇹 Patient italophone",
+    deClient: "🇩🇪 Patient germanophone",
     msgSpecial: "Demande un horaire spécial (selon disponibilité)",
     mailSubject: "Demande de rendez-vous",
     scheduleTitle: "Horaires",
@@ -2845,6 +2851,7 @@ const fr: Dict = {
     msgOrigin: "Arrivé depuis",
     msgFr: "🇫🇷 Patient francophone",
     msgIt: "🇮🇹 Patient italophone",
+    msgDe: "🇩🇪 Patient germanophone",
     msgWhat: "Ce qui s'est passé",
     msgReferred: "Adressé(e) par",
     msgPlace: "Peut venir à",
@@ -3029,5 +3036,5 @@ const fr: Dict = {
   },
 };
 
-export const dictionaries: Record<Locale, Dict> = { es, en, fr, it };
+export const dictionaries: Record<Locale, Dict> = { es, en, fr, it, de };
 export type { Dict, Service };

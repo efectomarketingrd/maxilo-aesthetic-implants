@@ -5,6 +5,7 @@
 import type { ServiceSlug } from "./content";
 import type { Locale } from "./site";
 import { itTreatments } from "./treatments-it";
+import { deTreatments } from "./treatments-de";
 import type { ArtLabel, Fact } from "@/components/TreatmentVisual";
 
 export type CostIcon = "teeth" | "implant" | "crown" | "time";
@@ -40,9 +41,10 @@ export type Treatment = {
   en: TreatmentDetail;
   fr: TreatmentDetail;
   it: TreatmentDetail;
+  de: TreatmentDetail;
 };
 
-const base: Omit<Treatment, "it">[] = [
+const base: Omit<Treatment, "it" | "de">[] = [
   // ───────── IMPLANTES Y CIRUGÍA ORAL ─────────
   {
     service: "implantes-cirugia-oral",
@@ -3616,7 +3618,7 @@ const base: Omit<Treatment, "it">[] = [
 ];
 
 // Italiano en lib/treatments-it.ts (por slug)
-export const treatments: Treatment[] = base.map((t) => ({ ...t, it: itTreatments[t.slug] ?? t.en }));
+export const treatments: Treatment[] = base.map((t) => ({ ...t, it: itTreatments[t.slug] ?? t.en, de: deTreatments[t.slug] ?? t.en }));
 
 export function treatmentsFor(service: string) {
   return treatments.filter((t) => t.service === service);

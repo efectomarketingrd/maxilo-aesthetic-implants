@@ -51,7 +51,7 @@ export async function POST(req: Request) {
     birth: /^\d{4}-\d{2}-\d{2}$/.test(str(d.birth, 10)) ? str(d.birth, 10) : "",
     country: str(d.country, 80),
     notes: str(d.notes, 1000),
-    lang: ["es", "en", "fr", "it"].includes(str(d.lang, 2)) ? str(d.lang, 2) : "es",
+    lang: ["es", "en", "fr", "it", "de"].includes(str(d.lang, 2)) ? str(d.lang, 2) : "es",
     marketing: d.marketing === true,
   };
   if (!payload.name || !payload.phone || !/^\d{4}-\d{2}-\d{2}$/.test(payload.date)) {

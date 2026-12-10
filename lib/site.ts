@@ -46,16 +46,16 @@ export const site = {
 // nueva (docs/apps-script/Code.gs con la hoja de pacientes); con la versión anterior, la ficha no se podría guardar.
 export const patientSheet = { ficha: false };
 
-export const locales = ["es", "en", "fr", "it"] as const;
+export const locales = ["es", "en", "fr", "it", "de"] as const;
 export type Locale = (typeof locales)[number];
 // Formato de fechas y números de cada idioma
-export const intlLocale = (lang: Locale) => (lang === "es" ? "es-DO" : lang === "fr" ? "fr-FR" : lang === "it" ? "it-IT" : "en-US");
+export const intlLocale = (lang: Locale) => (lang === "es" ? "es-DO" : lang === "fr" ? "fr-FR" : lang === "it" ? "it-IT" : lang === "de" ? "de-DE" : "en-US");
 // "en Las Terrenas" en el título de cada página
 export const inTown = (lang: Locale) => (lang === "es" ? "en Las Terrenas" : lang === "fr" ? "à Las Terrenas" : lang === "it" ? "a Las Terrenas" : "in Las Terrenas");
-export const langNames: Record<Locale, string> = { es: "Español", en: "English", fr: "Français", it: "Italiano" };
+export const langNames: Record<Locale, string> = { es: "Español", en: "English", fr: "Français", it: "Italiano", de: "Deutsch" };
 
-// Idiomas cuyo mensaje a la clínica llega en español (la clínica no lee francés ni italiano)
-export const msgInSpanish = (lang: Locale) => lang === "fr" || lang === "it";
+// Idiomas cuyo mensaje a la clínica llega en español (la clínica no lee francés, italiano ni alemán)
+export const msgInSpanish = (lang: Locale) => lang === "fr" || lang === "it" || lang === "de";
 
 export function waLink(text: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
@@ -71,7 +71,7 @@ export const spa = {
 };
 
 // Reservas del spa en SU web (los clientes reservan allí, no por WhatsApp). Rutas de su web: /es/reservar, /en/book, /fr/reserver.
-const spaBookPath: Record<string, string> = { es: "/es/reservar", en: "/en/book", fr: "/fr/reserver" };
+const spaBookPath: Record<string, string> = { es: "/es/reservar", en: "/en/book", fr: "/fr/reserver", de: "/en/book" };
 export const spaBook = (lang: string, where = "card") =>
   `${spa.url}${spaBookPath[lang] ?? "/es/reservar"}?utm_source=maxiloaestheticimplants&utm_medium=referral&utm_campaign=${where}`;
 

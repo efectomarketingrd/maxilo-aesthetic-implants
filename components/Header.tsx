@@ -41,7 +41,7 @@ export default function Header({ t, lang }: { t: Dict; lang: Locale }) {
   const home = `/${lang}`;
   // los otros dos idiomas (ES · EN · FR)
   const others = locales.filter((l) => l !== lang);
-  const pathFor = (l: Locale) => (pathname ? pathname.replace(/^\/(es|en|fr|it)/, `/${l}`) : `/${l}`);
+  const pathFor = (l: Locale) => (pathname ? pathname.replace(/^\/(es|en|fr|it|de)/, `/${l}`) : `/${l}`);
   const svc = t.services.items.map((s) => ({ href: `${home}/servicios/${s.slug}`, label: s.title }));
   const links = [
     { href: `${home}/sobre-nosotros`, label: t.nav.about },

@@ -2,6 +2,7 @@ import { intlLocale, type Locale } from "./site";
 import type { ServiceSlug } from "./content";
 import { img } from "./images";
 import { itPosts } from "./blog-it";
+import { dePosts } from "./blog-de";
 
 // ARTÍCULOS DEL BLOG
 // Para publicar un artículo nuevo, agrega un objeto a la lista `posts`.
@@ -61,6 +62,7 @@ export type Post = {
   en?: PostVersion;
   fr?: PostVersion;
   it?: PostVersion;
+  de?: PostVersion;
 };
 
 const basePosts: Post[] = [
@@ -892,7 +894,7 @@ const basePosts: Post[] = [
 ];
 
 // Italiano en lib/blog-it.ts (por slug)
-export const posts: Post[] = basePosts.map((p) => ({ ...p, it: p.it ?? itPosts[p.slug] }));
+export const posts: Post[] = basePosts.map((p) => ({ ...p, it: p.it ?? itPosts[p.slug], de: p.de ?? dePosts[p.slug] }));
 
 export function postsFor(lang: Locale) {
   return posts

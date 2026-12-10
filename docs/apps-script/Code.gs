@@ -24,7 +24,7 @@ var COLS = ['Registrada', 'Código', 'Tipo', 'Nombre', 'Teléfono', 'Correo', 'F
   'Servicio', 'Lugar', 'Fecha de la cita', 'Hora', 'Motivo', 'Acepta promociones', 'Ciudad / sector', 'Condición de salud',
   'Detalle de salud', 'Ficha recibida'];
 var COLS_MKT = ['Alta', 'Nombre', 'Correo', 'Teléfono', 'Fecha de nacimiento', 'Idioma', 'Origen', 'Baja (marcar si pide no recibir más)'];
-var IDIOMAS = { es: 'Español', en: 'Inglés', fr: 'Francés', it: 'Italiano' };
+var IDIOMAS = { es: 'Español', en: 'Inglés', fr: 'Francés', it: 'Italiano', de: 'Alemán' };
 
 function doPost(e) {
   var out = function (o) {
