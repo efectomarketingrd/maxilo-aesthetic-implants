@@ -906,8 +906,8 @@ export const deTreatments: Record<string, TreatmentDetail> = {
     ],
   },
   "prp-facial": {
-    summary: "Regen Sie die Erneuerung der Gesichtshaut mit Bestandteilen Ihres eigenen Blutes an.",
-    what: "PRP fürs Gesicht nutzt das plättchenreiche Plasma aus einer kleinen Blutentnahme. Auf der Gesichtshaut angewendet, regen seine Wachstumsfaktoren die Kollagenbildung und die Erneuerung der Haut an. Es hilft, Struktur, Ausstrahlung und Festigkeit schrittweise und natürlich zu verbessern. Die Ärztin hat Erfahrung mit Plättchenkonzentraten, dem Thema ihrer Facharztarbeit.",
+    summary: "Regen Sie die Erneuerung der Gesichtshaut an und helfen Sie, Flecken wie Melasma aufzuhellen – mit Bestandteilen Ihres eigenen Blutes.",
+    what: "PRP fürs Gesicht nutzt das plättchenreiche Plasma aus einer kleinen Blutentnahme. Auf der Gesichtshaut angewendet, regen seine Wachstumsfaktoren die Kollagenbildung und die Erneuerung der Haut an. Es hilft, Struktur, Ausstrahlung und Festigkeit schrittweise und natürlich zu verbessern. Es kann auch helfen, Flecken wie Melasma aufzuhellen, vor allem in Kombination mit der Behandlung, die die Ärztin empfiehlt, und täglichem Sonnenschutz. Die Ärztin hat Erfahrung mit Plättchenkonzentraten, dem Thema ihrer Facharztarbeit.",
     art: {
       labels: [
         { t: "Ihr Plasma", s: "Wachstumsfaktoren" },
@@ -924,6 +924,7 @@ export const deTreatments: Record<string, TreatmentDetail> = {
     ],
     forWho: [
       "Fahle, müde oder unebene Haut.",
+      "Flecken im Gesicht, wie Melasma.",
       "Feine Fältchen und Verlust an Festigkeit.",
       "Wer eine Behandlung auf Basis des eigenen Blutes bevorzugt.",
       "Als Ergänzung zu anderen Verjüngungsbehandlungen.",
@@ -941,6 +942,7 @@ export const deTreatments: Record<string, TreatmentDetail> = {
     },
     faqs: [
       { q: "Ist es sicher?", a: "Ja. Da das Plasma aus Ihrem eigenen Blut stammt, ist das Reaktionsrisiko sehr gering." },
+      { q: "Hilft PRP gegen Pigmentflecken?", a: "Es kann helfen, vor allem bei Melasma: In Studien hellen die Flecken nach mehreren Sitzungen auf, besonders in Kombination mit anderen Behandlungen gegen Pigmentflecken. Das Ergebnis kommt schrittweise und hängt von der Art des Flecks ab; täglicher Sonnenschutz ist unverzichtbar, um es zu erhalten. Die Ärztin beurteilt Ihre Flecken und empfiehlt Ihnen die beste Kombination.", viz: { kind: "chips", items: [{ t: "Melasma" }, { t: "Mehrere Sitzungen" }, { t: "Täglicher Sonnenschutz" }] } },
       { q: "Wie viele Sitzungen brauche ich?", a: "Das hängt von Ihrer Haut und Ihrem Ziel ab. Meist wird eine Serie von Sitzungen empfohlen; die Ärztin sagt Ihnen, wie viele." },
       { q: "Lässt es sich mit anderen Behandlungen kombinieren?", a: "Ja. Es lässt sich gut mit Botox, Fillern und Verjüngungsprotokollen kombinieren." },
     ],

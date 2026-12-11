@@ -146,7 +146,7 @@ export const de: Dict = {
           { name: "Hyaluronsäure und Filler", desc: "Gibt Lippen, Wangenknochen, Kinn und Falten Volumen und Feuchtigkeit zurück." },
           { name: "Gesichtsverjüngung", desc: "Protokolle zur Verbesserung von Struktur, Festigkeit und Ausstrahlung der Haut." },
           { name: "PRP für die Haare", desc: "Plättchenreiches Plasma auf der Kopfhaut, um Haarausfall zu bremsen und das Wachstum anzuregen. Erste Veränderungen zeigen sich meist ab dem dritten Monat." },
-          { name: "PRP fürs Gesicht", desc: "Nutzt Bestandteile Ihres eigenen Blutes, um die Erneuerung der Gesichtshaut anzuregen." },
+          { name: "PRP fürs Gesicht", desc: "Nutzt Bestandteile Ihres eigenen Blutes, um die Erneuerung der Gesichtshaut anzuregen und Flecken wie Melasma aufzuhellen.", kw: "flecken pigmentflecken melasma chloasma pigmentierung fahle haut ausstrahlung plasma blutplättchen" },
           { name: "Fadenlifting", desc: "Resorbierbare Fäden, die die Gewebe des Gesichts neu positionieren und straffen, für einen Lifting-Effekt ohne Operation." },
           { name: "Kollagen-Biostimulation mit Fäden", desc: "Feine Fäden, die die Kollagenbildung anregen und Festigkeit und Hautqualität verbessern." },
         ],
@@ -919,6 +919,7 @@ export const de: Dict = {
       filters: [{ id: "todos", label: "Alle" }, { id: "rostro", label: "Gesicht" }, { id: "mirada", label: "Blick" }, { id: "labios", label: "Lippen" }, { id: "piel", label: "Haut und Haare" }, { id: "cirugia", label: "Mit Operation" }],
       plans: [
         { id: "mirada", tags: ["mirada"], name: "Erholter Blick", goal: "Für einen frischeren, weniger müden Blick", desc: "Mildert Falten an Stirn und um die Augen und füllt eingesunkene Augenringe.", items: [{ id: "botox", zones: [0, 1, 2] }, { id: "filler", zones: [0] }] },
+        { id: "manchas", tags: ["piel", "mirada"], when: "PRP erfolgt in mehreren Sitzungen; der Preis gilt pro Sitzung", name: "Flecken und Augenringe", goal: "Für ebenmäßigere Haut und einen strahlenderen Blick", desc: "Zuerst PRP-Sitzungen fürs Gesicht, um Flecken wie Melasma aufzuhellen und der Haut Ausstrahlung zu geben; danach Hyaluronsäure für eingefallene Augenringe. Mit täglichem Sonnenschutz.", items: [{ id: "prpfac", zones: [0] }, { id: "filler", zones: [0] }] },
         { id: "rejuvenecer", tags: ["rostro"], name: "Natürliche Verjüngung", goal: "Für ein jüngeres Gesicht, das seinen Ausdruck behält", desc: "Glättet mimische Falten, hebt die Mundwinkel an und mildert Nasolabial- und Marionettenfalten.", items: [{ id: "botox", zones: [0, 1, 2, 3] }, { id: "filler", zones: [2, 4] }] },
         { id: "perfil", tags: ["rostro"], name: "Definiertes Profil", goal: "Für eine klarere, ausgewogene Kontur", desc: "Betont das Kinn, zeichnet die Kieferlinie und hebt das Gesichtsoval mit Fäden an.", items: [{ id: "filler", zones: [5, 6] }, { id: "lift", zones: [1] }] },
         { id: "lifting", tags: ["rostro", "piel"], name: "Lifting ohne Operation", goal: "Für straffere, festere Haut", desc: "Liftingfäden heben Wangen und Gesichtsoval an, PDO-Fäden regen das Kollagen an Wangen und Hals an.", items: [{ id: "lift", zones: [0, 1] }, { id: "bio", zones: [0, 1] }] },
