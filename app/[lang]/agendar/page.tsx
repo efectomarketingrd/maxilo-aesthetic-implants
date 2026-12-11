@@ -6,6 +6,7 @@ import BookingWizard from "@/components/BookingWizard";
 import { Calendar, Video, WaIcon } from "@/components/Icons";
 import { dictionaries } from "@/lib/content";
 import { agenda } from "@/lib/agenda";
+import { treatments } from "@/lib/treatments";
 import { site, type Locale, msgInSpanish } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -38,6 +39,8 @@ export default async function Booking({ params }: { params: Promise<{ lang: stri
     ],
   };
 
+  // tratamiento → servicio y posición en la lista (para marcar los tratamientos de un plan recomendado, ?plan=)
+  const procIdx = Object.fromEntries(treatments.map((x) => [x.slug, { service: x.service as string, index: x.index }]));
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
@@ -65,7 +68,7 @@ export default async function Booking({ params }: { params: Promise<{ lang: stri
 
         <section className="bk2-main">
           <div className="container">
-            <BookingWizard t={t} lang={lang} msgT={msgInSpanish(lang) ? dictionaries.es : undefined} />
+            <BookingWizard t={t} lang={lang} msgT={msgInSpanish(lang) ? dictionaries.es : undefined} procIdx={procIdx} />
           </div>
         </section>
       </main>

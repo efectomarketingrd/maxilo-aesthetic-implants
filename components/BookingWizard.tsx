@@ -78,7 +78,7 @@ function Seg<T extends string>({
 
 // msgT: textos del mensaje que recibe la clínica. En la versión francesa llega en español (la clínica no lee francés),
 // igual que en la web del spa; el paciente sigue viendo todo en francés y su enlace «Mi cita» abre en francés.
-export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale; msgT?: Dict }) {
+export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict; lang: Locale; msgT?: Dict; procIdx?: Record<string, { service: string; index: number }> }) {
   const b = t.booking;
   const mb = (msgT ?? t).booking;
   const mLang: Locale = msgT ? "es" : lang;
@@ -144,6 +144,10 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
   const [mkt, setMkt] = useState(false);
   // Código de la solicitud: une la fila de la hoja del centro con la ficha «Antes de su consulta» de «Mi cita»
   const [reqId] = useState(() => Math.random().toString(36).slice(2, 10));
+  // Plan recomendado elegido en /planes/recomendados (?plan=id)
+  const [planId, setPlanId] = useState<string | null>(null);
+  const planName = planId ? (t.plan.rec.plans.find((p) => p.id === planId)?.name ?? "") : "";
+  const planNameM = planId ? ((msgT ?? t).plan.rec.plans.find((p) => p.id === planId)?.name ?? "") : "";
 
   const top = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -319,6 +323,37 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
   // Si se llega desde la página de un tratamiento (?s=servicio&o=opción), dejarlo ya marcado
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
+    // Plan recomendado: servicio del primer tratamiento y, de ese servicio, todos sus tratamientos ya marcados
+    const plan = t.plan.rec.plans.find((p) => p.id === q.get("plan"));
+    if (plan) {
+      const svcIds: Record<string, string> = {
+        "medicina-estetica": "medicina-estetica",
+        "cirugia-estetica-facial": "estetica-facial",
+        "cirugia-reconstructiva": "reconstructiva",
+        "implantes-cirugia-oral": "cirugia-oral",
+      };
+      const defs = t.plan.b.items as { id: string; slug: string; service: string }[];
+      const items = plan.items as { id: string; zones: number[] }[];
+      const first = defs.find((x) => x.id === items[0]?.id);
+      const sv = first ? svcIds[first.service] : undefined;
+      if (sv && b.services.some((x) => x.id === sv)) {
+        const picked: string[] = [];
+        for (const it of items) {
+          const def = defs.find((x) => x.id === it.id);
+          if (!def || svcIds[def.service] !== sv) continue;
+          const pi = procIdx[def.slug];
+          const name = pi ? procs(pi.service)[pi.index] : undefined;
+          if (name && !picked.includes(name)) picked.push(name);
+          if (it.id === "filler") setAreas(it.zones.map((z) => b.fillerAreas[z]).filter(Boolean));
+          if (it.id === "prpcap") setPrp(agenda.prpPlans[it.zones[0] ?? 0]?.id ?? null);
+        }
+        setService(sv);
+        setSubs(picked);
+        setPlanId(plan.id);
+        setForm((f) => ({ ...f, notes: f.notes || b.planNotes.replace("{plan}", plan.name) }));
+        return;
+      }
+    }
     const sId = q.get("s");
     if (!sId || !b.services.some((x) => x.id === sId)) return;
     setService(sId);
@@ -473,6 +508,7 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
       mb.msgTitle,
       msgT ? (lang === "it" ? mb.itClient : lang === "de" ? mb.deClient : mb.frClient) : "",
       "",
+      planNameM ? `${mb.fromPlan}: ${planNameM}` : "",
       `${mb.service}: ${svcFullM}`,
       `${mb.type}: ${mb.types[type]}`,
       `${mb.mode}: ${mb.modes[effMode]}`,
@@ -588,6 +624,14 @@ export default function BookingWizard({ t, lang, msgT }: { t: Dict; lang: Locale
           {step === 0 && (
             <>
               <p className="bk2-help">{b.step1Text}</p>
+              {planName && (
+                <p className="bk2-fromplan">
+                  <span aria-hidden="true">✦</span>
+                  <span>
+                    {b.fromPlan}: <strong>{planName}</strong>
+                  </span>
+                </p>
+              )}
               <div className="bk2-svc" role="radiogroup" aria-label={b.step1}>
                 {b.services.map((s, i) => {
                   const on = service === s.id;

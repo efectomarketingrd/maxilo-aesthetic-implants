@@ -19469,3 +19469,28 @@ body:has(.mc) .wa-float {
   .header__name { letter-spacing: 0.01em; }
   .header__name small { letter-spacing: 0.02em; }
 }
+
+/* Agenda abierta desde un plan recomendado (?plan=) */
+.bk2-fromplan {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--gold-tint);
+  box-shadow: inset 0 0 0 1px rgba(190, 157, 97, 0.4);
+  font-size: 0.84rem;
+  color: var(--slate);
+  animation: bk2-rise 0.5s ease both;
+}
+
+.bk2-fromplan > span:first-child {
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk2-fromplan {
+    animation: none;
+  }
+}

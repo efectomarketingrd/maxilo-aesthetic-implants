@@ -86,7 +86,7 @@ export default async function RecPlans({ params }: { params: Promise<{ lang: str
                         <strong>{total ? rd(total) : t.plan.b.tbc}</strong>
                         {total > 0 && <small>≈ {usd(total)}{pending > 0 && ` · + ${pending} ${r.tbcPlus}`}</small>}
                       </div>
-                      <Link className="btn btn--dark btn--sm rc-btn" href={`/${lang}/planes/crear?plan=${p.id}`}>
+                      <Link className="btn btn--dark btn--sm rc-btn" href={`/${lang}/agendar?plan=${p.id}`}>
                         {r.use} <Arrow size={14} />
                       </Link>
                     </div>
