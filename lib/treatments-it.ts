@@ -906,8 +906,8 @@ export const itTreatments: Record<string, TreatmentDetail> = {
     ],
   },
   "prp-facial": {
-    summary: "Stimoli la rigenerazione della pelle del viso con componenti del Suo stesso sangue.",
-    what: "Il PRP viso utilizza il plasma ricco di piastrine ottenuto da un piccolo prelievo del Suo stesso sangue. Applicato sulla pelle del viso, i suoi fattori di crescita stimolano la produzione di collagene e il rinnovamento della pelle. Aiuta a migliorare texture, luminosità e compattezza in modo graduale e naturale. La dottoressa ha esperienza con i concentrati di piastrine, tema della sua tesi di specializzazione.",
+    summary: "Stimoli la rigenerazione della pelle del viso e aiuti a schiarire macchie come il melasma, con componenti del Suo stesso sangue.",
+    what: "Il PRP viso utilizza il plasma ricco di piastrine ottenuto da un piccolo prelievo del Suo stesso sangue. Applicato sulla pelle del viso, i suoi fattori di crescita stimolano la produzione di collagene e il rinnovamento della pelle. Aiuta a migliorare texture, luminosità e compattezza in modo graduale e naturale. Può anche aiutare a schiarire macchie come il melasma, soprattutto in combinazione con il trattamento indicato dalla dottoressa e con la protezione solare ogni giorno. La dottoressa ha esperienza con i concentrati di piastrine, tema della sua tesi di specializzazione.",
     art: {
       labels: [
         { t: "Il Suo plasma", s: "fattori di crescita" },
@@ -924,6 +924,7 @@ export const itTreatments: Record<string, TreatmentDetail> = {
     ],
     forWho: [
       "Pelle spenta, stanca o irregolare.",
+      "Macchie sul viso, come il melasma.",
       "Rughette e perdita di compattezza.",
       "Chi preferisce un trattamento a base del proprio sangue.",
       "Come complemento ad altri trattamenti di ringiovanimento.",
@@ -941,6 +942,7 @@ export const itTreatments: Record<string, TreatmentDetail> = {
     },
     faqs: [
       { q: "È sicuro?", a: "Sì. Poiché usa il plasma del Suo stesso sangue, il rischio di reazione è molto basso." },
+      { q: "Il PRP aiuta con le macchie?", a: "Può aiutare, soprattutto con il melasma: negli studi le macchie si schiariscono dopo diverse sedute, in particolare in combinazione con altri trattamenti per le macchie. Il risultato è graduale e dipende dal tipo di macchia, e la protezione solare quotidiana è indispensabile per mantenerlo. La dottoressa valuta le Sue macchie e Le indica la combinazione migliore.", viz: { kind: "chips", items: [{ t: "Melasma" }, { t: "Diverse sedute" }, { t: "Protezione solare quotidiana" }] } },
       { q: "Quante sedute mi servono?", a: "Dipende dalla Sua pelle e dal Suo obiettivo. Di solito si consiglia una serie di sedute; la dottoressa Le dirà quante." },
       { q: "Si può combinare con altri trattamenti?", a: "Sì. Si combina bene con Botox, filler e protocolli di ringiovanimento." },
     ],

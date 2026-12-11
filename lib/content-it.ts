@@ -146,7 +146,7 @@ export const it: Dict = {
           { name: "Acido ialuronico e filler", desc: "Restituisce volume e idratazione a labbra, zigomi, mento e solchi." },
           { name: "Ringiovanimento del viso", desc: "Protocolli per migliorare texture, compattezza e luminosità della pelle." },
           { name: "PRP per capelli", desc: "Plasma ricco di piastrine applicato sul cuoio capelluto per ridurre la caduta e stimolare la crescita. I primi cambiamenti si vedono di solito dal terzo mese." },
-          { name: "PRP viso", desc: "Utilizza componenti del Suo stesso sangue per stimolare la rigenerazione della pelle del viso." },
+          { name: "PRP viso", desc: "Utilizza componenti del Suo stesso sangue per stimolare la rigenerazione della pelle del viso e aiutare a schiarire macchie come il melasma.", kw: "macchie macchia melasma cloasma pigmentazione pelle spenta luminosità plasma piastrine" },
           { name: "Lifting con fili di sospensione", desc: "Fili riassorbibili che riposizionano e ritendono i tessuti del viso per un effetto lifting senza chirurgia." },
           { name: "Biostimolazione del collagene con fili", desc: "Fili sottili che stimolano la produzione di collagene per migliorare compattezza e qualità della pelle." },
         ],

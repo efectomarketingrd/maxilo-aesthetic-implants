@@ -2882,8 +2882,8 @@ const base: Omit<Treatment, "it" | "de">[] = [
     slug: "prp-facial",
     booking: { s: "medicina-estetica", withOption: true },
     es: {
-      summary: "Estimule la regeneración de la piel del rostro con los componentes de su propia sangre.",
-      what: "El PRP facial utiliza plasma rico en plaquetas obtenido de una pequeña muestra de su propia sangre. Aplicado en la piel del rostro, sus factores de crecimiento estimulan la producción de colágeno y la renovación de la piel. Ayuda a mejorar la textura, la luminosidad y la firmeza de forma progresiva y natural. La doctora tiene experiencia en el uso de derivados plaquetarios, tema de su tesis de especialidad.",
+      summary: "Estimule la regeneración de la piel del rostro y ayude a aclarar manchas como el melasma, con los componentes de su propia sangre.",
+      what: "El PRP facial utiliza plasma rico en plaquetas obtenido de una pequeña muestra de su propia sangre. Aplicado en la piel del rostro, sus factores de crecimiento estimulan la producción de colágeno y la renovación de la piel. Ayuda a mejorar la textura, la luminosidad y la firmeza de forma progresiva y natural. También puede ayudar a aclarar manchas como el melasma («paño»), sobre todo combinado con el tratamiento que indique la doctora y con protector solar todos los días. La doctora tiene experiencia en el uso de derivados plaquetarios, tema de su tesis de especialidad.",
       art: {
         labels: [
           { t: "Su plasma", s: "factores de crecimiento" },
@@ -2900,6 +2900,7 @@ const base: Omit<Treatment, "it" | "de">[] = [
       ],
       forWho: [
         "Piel opaca, cansada o con textura irregular.",
+        "Manchas en el rostro, como el melasma («paño»).",
         "Líneas finas y pérdida de firmeza.",
         "Quienes prefieren un tratamiento a partir de su propia sangre.",
         "Como complemento de otros tratamientos de rejuvenecimiento.",
@@ -2917,13 +2918,14 @@ const base: Omit<Treatment, "it" | "de">[] = [
       },
       faqs: [
         { q: "¿Es seguro?", a: "Sí. Como se usa plasma de su propia sangre, el riesgo de reacciones es muy bajo." },
+        { q: "¿El PRP ayuda con las manchas?", a: "Puede ayudar, sobre todo con el melasma («paño»): en los estudios, las manchas se aclaran después de varias sesiones, en especial cuando se combina con otros tratamientos para manchas. El resultado es progresivo y depende del tipo de mancha, y el protector solar diario es imprescindible para mantenerlo. La doctora valora su mancha y le indica la mejor combinación.", viz: { kind: "chips", items: [{ t: "Melasma («paño»)" }, { t: "Varias sesiones" }, { t: "Protector solar diario" }] } },
         { q: "¿Cuántas sesiones necesito?", a: "Depende de su piel y del objetivo. Por lo general se recomienda una serie de sesiones; la doctora le indicará cuántas." },
         { q: "¿Se puede combinar con otros tratamientos?", a: "Sí. Se combina bien con bótox, rellenos y protocolos de rejuvenecimiento." },
       ],
     },
     en: {
-      summary: "Stimulate skin regeneration on the face with components from your own blood.",
-      what: "Facial PRP uses platelet-rich plasma obtained from a small sample of your own blood. Applied to the facial skin, its growth factors stimulate collagen production and skin renewal. It helps improve texture, radiance and firmness gradually and naturally. The doctor is experienced in the use of platelet concentrates, the subject of her specialty thesis.",
+      summary: "Stimulate skin regeneration on the face and help lighten dark patches such as melasma, with components from your own blood.",
+      what: "Facial PRP uses platelet-rich plasma obtained from a small sample of your own blood. Applied to the facial skin, its growth factors stimulate collagen production and skin renewal. It helps improve texture, radiance and firmness gradually and naturally. It can also help lighten dark patches such as melasma, especially combined with the treatment the doctor recommends and daily sunscreen. The doctor is experienced in the use of platelet concentrates, the subject of her specialty thesis.",
       art: {
         labels: [
           { t: "Your plasma", s: "growth factors" },
@@ -2940,6 +2942,7 @@ const base: Omit<Treatment, "it" | "de">[] = [
       ],
       forWho: [
         "Dull, tired or uneven skin.",
+        "Dark patches on the face, such as melasma.",
         "Fine lines and loss of firmness.",
         "Those who prefer a treatment made from their own blood.",
         "As a complement to other rejuvenation treatments.",
@@ -2957,13 +2960,14 @@ const base: Omit<Treatment, "it" | "de">[] = [
       },
       faqs: [
         { q: "Is it safe?", a: "Yes. Because it uses plasma from your own blood, the risk of reactions is very low." },
+        { q: "Does PRP help with dark spots?", a: "It can help, especially with melasma: in studies, the patches lighten after several sessions, particularly when combined with other treatments for pigmentation. The result is gradual and depends on the type of spot, and daily sunscreen is essential to keep it. The doctor assesses your spots and recommends the best combination.", viz: { kind: "chips", items: [{ t: "Melasma" }, { t: "Several sessions" }, { t: "Daily sunscreen" }] } },
         { q: "How many sessions do I need?", a: "It depends on your skin and your goal. A series of sessions is usually recommended; the doctor will tell you how many." },
         { q: "Can it be combined with other treatments?", a: "Yes. It combines well with Botox, fillers and rejuvenation protocols." },
       ],
     },
     fr: {
-      summary: "Stimulez la régénération de la peau du visage avec des composants de votre propre sang.",
-      what: "Le PRP du visage utilise le plasma riche en plaquettes obtenu à partir d'un petit prélèvement de votre propre sang. Appliqué sur la peau du visage, ses facteurs de croissance stimulent la production de collagène et le renouvellement de la peau. Il aide à améliorer la texture, l'éclat et la fermeté de façon progressive et naturelle. La docteure a l'expérience des concentrés de plaquettes, sujet de sa thèse de spécialité.",
+      summary: "Stimulez la régénération de la peau du visage et aidez à éclaircir les taches comme le mélasma, avec des composants de votre propre sang.",
+      what: "Le PRP du visage utilise le plasma riche en plaquettes obtenu à partir d'un petit prélèvement de votre propre sang. Appliqué sur la peau du visage, ses facteurs de croissance stimulent la production de collagène et le renouvellement de la peau. Il aide à améliorer la texture, l'éclat et la fermeté de façon progressive et naturelle. Il peut aussi aider à éclaircir les taches comme le mélasma, surtout associé au traitement indiqué par la docteure et à une protection solaire quotidienne. La docteure a l'expérience des concentrés de plaquettes, sujet de sa thèse de spécialité.",
       art: {
         labels: [
           { t: "Votre plasma", s: "facteurs de croissance" },
@@ -2980,6 +2984,7 @@ const base: Omit<Treatment, "it" | "de">[] = [
       ],
       forWho: [
         "Peau terne, fatiguée ou irrégulière.",
+        "Des taches sur le visage, comme le mélasma.",
         "Ridules et perte de fermeté.",
         "Celles qui préfèrent un soin fait à partir de leur propre sang.",
         "En complément d'autres soins de rajeunissement.",
@@ -2997,6 +3002,7 @@ const base: Omit<Treatment, "it" | "de">[] = [
       },
       faqs: [
         { q: "Est-ce sûr ?", a: "Oui. Comme il utilise le plasma de votre propre sang, le risque de réaction est très faible." },
+        { q: "Le PRP aide-t-il contre les taches ?", a: "Il peut aider, surtout pour le mélasma : dans les études, les taches s'éclaircissent après plusieurs séances, en particulier en association avec d'autres traitements des taches. Le résultat est progressif et dépend du type de tache, et une protection solaire quotidienne est indispensable pour le garder. La docteure évalue vos taches et vous indique la meilleure combinaison.", viz: { kind: "chips", items: [{ t: "Mélasma" }, { t: "Plusieurs séances" }, { t: "Protection solaire quotidienne" }] } },
         { q: "Combien de séances me faut-il ?", a: "Cela dépend de votre peau et de votre objectif. Une série de séances est généralement recommandée ; la docteure vous dira combien." },
         { q: "Peut-on le combiner avec d'autres soins ?", a: "Oui. Il se combine bien avec le Botox, les injections et les protocoles de rajeunissement." },
       ],
