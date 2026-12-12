@@ -407,23 +407,23 @@ export const itTreatments: Record<string, TreatmentDetail> = {
       { t: "Bendaggio o mentoniera", d: "Alla fine si applica un indumento compressivo che aiuta la pelle ad adattarsi al nuovo contorno." },
       { t: "Follow-up", d: "La dottoressa controlla la Sua evoluzione nelle visite di controllo fino al risultato finale." },
     ],
-    recovery: "I primi 3 giorni sono di riposo, con la mentoniera tutto il giorno. Dal giorno 4 può riprendere le attività normali con prudenza, portando la mentoniera solo di notte per una settimana. L'esercizio intenso, come palestra o corsa, si riprende dalla terza settimana. Un po' di gonfiore e qualche livido nei primi giorni sono normali; il contorno finale appare man mano che il gonfiore diminuisce. Il recupero è lo stesso per la liposuzione del doppio mento e per la definizione mandibolare.",
+    recovery: "I primi 3 giorni sono di riposo, con la mentoniera tutto il giorno. Dal giorno 4 può riprendere le attività normali con prudenza, portando la mentoniera tutte le notti e, di giorno, quando è a casa, per una settimana. L'esercizio intenso, come palestra o corsa, si riprende dalla terza settimana. Un po' di gonfiore e qualche livido nei primi giorni sono normali; il contorno finale appare man mano che il gonfiore diminuisce. Il recupero è lo stesso per la liposuzione del doppio mento e per la definizione mandibolare.",
     care: {
       expect: [
         { ic: "bed", t: "Giorni 1–3: riposo", s: "Con la mentoniera tutto il giorno." },
-        { ic: "moon", t: "Dal giorno 4 al 10", s: "Attività con prudenza; la mentoniera solo di notte." },
+        { ic: "moon", t: "Dal giorno 4 al 10", s: "Attività con prudenza; la mentoniera di notte e a casa." },
         { ic: "run", t: "Dalla 3ª settimana", s: "Palestra, corsa ed esercizio intenso." },
         { ic: "sparkle", t: "Risultato finale", s: "Il contorno si definisce man mano che il gonfiore diminuisce." },
       ],
       items: [
-        { ic: "band", t: "Mentoniera", s: "3 giorni sempre; poi 1 settimana di notte" },
+        { ic: "band", t: "Mentoniera", s: "3 giorni sempre; poi 1 settimana di notte e a casa" },
         { ic: "pill", t: "Farmaci", s: "Quelli prescritti dalla dottoressa" },
         { ic: "pause", t: "Niente sforzi intensi", s: "Fino alla 3ª settimana" },
         { ic: "calendar", t: "Controlli", s: "Venga agli appuntamenti di controllo" },
       ],
     },
     faqs: [
-      { q: "Quanti giorni di riposo servono?", a: "Tre giorni di riposo, con la mentoniera tutto il giorno. Dal quarto giorno può tornare al lavoro e alle Sue attività con prudenza, portando la mentoniera solo di notte per una settimana. Per palestra o corsa, aspetti la terza settimana.", viz: { kind: "flow", items: [{ t: "Giorni 1–3", s: "Riposo con mentoniera" }, { t: "Giorno 4", s: "Vita normale, mentoniera di notte" }, { t: "Settimana 3", s: "Esercizio intenso" }] } },
+      { q: "Quanti giorni di riposo servono?", a: "Tre giorni di riposo, con la mentoniera tutto il giorno. Dal quarto giorno può tornare al lavoro e alle Sue attività con prudenza, portando la mentoniera tutte le notti e, di giorno, quando è a casa, per una settimana. Per palestra o corsa, aspetti la terza settimana.", viz: { kind: "flow", items: [{ t: "Giorni 1–3", s: "Riposo con mentoniera" }, { t: "Giorno 4", s: "Vita normale; mentoniera di notte e a casa" }, { t: "Settimana 3", s: "Esercizio intenso" }] } },
       { q: "Lascia cicatrici?", a: "Le incisioni sono molto piccole e si trovano in zone discrete, come sotto il mento, quindi di solito sono appena visibili." },
       { q: "Il risultato è definitivo?", a: "Le cellule di grasso rimosse non si riformano. Mantenere un peso stabile aiuta a conservare il risultato." },
       { q: "Quando vedrò il risultato?", a: "Il cambiamento si nota dalle prime settimane, ma il contorno finale appare quando il gonfiore si è riassorbito del tutto." },

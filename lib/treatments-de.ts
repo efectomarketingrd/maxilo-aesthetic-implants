@@ -407,23 +407,23 @@ export const deTreatments: Record<string, TreatmentDetail> = {
       { t: "Verband oder Kinnband", d: "Am Ende wird ein Kompressionsband angelegt, das der Haut hilft, sich der neuen Kontur anzupassen." },
       { t: "Nachsorge", d: "Die Ärztin kontrolliert Ihren Verlauf bei den Kontrollterminen bis zum Endergebnis." },
     ],
-    recovery: "Die ersten 3 Tage sind Ruhe, mit dem Kinnband den ganzen Tag. Ab Tag 4 können Sie Ihre normalen Aktivitäten vorsichtig wieder aufnehmen und tragen das Kinnband eine Woche lang nur nachts. Intensiver Sport wie Fitnessstudio oder Laufen ist ab der dritten Woche möglich. Etwas Schwellung und einige blaue Flecken in den ersten Tagen sind normal; die endgültige Kontur zeigt sich, während die Schwellung abklingt. Die Erholung ist bei Doppelkinn-Fettabsaugung und Kieferkonturierung gleich.",
+    recovery: "Die ersten 3 Tage sind Ruhe, mit dem Kinnband den ganzen Tag. Ab Tag 4 können Sie Ihre normalen Aktivitäten vorsichtig wieder aufnehmen und tragen das Kinnband eine Woche lang jede Nacht und tagsüber, wenn Sie zu Hause sind. Intensiver Sport wie Fitnessstudio oder Laufen ist ab der dritten Woche möglich. Etwas Schwellung und einige blaue Flecken in den ersten Tagen sind normal; die endgültige Kontur zeigt sich, während die Schwellung abklingt. Die Erholung ist bei Doppelkinn-Fettabsaugung und Kieferkonturierung gleich.",
     care: {
       expect: [
         { ic: "bed", t: "Tag 1–3: Ruhe", s: "Mit dem Kinnband den ganzen Tag." },
-        { ic: "moon", t: "Tag 4 bis 10", s: "Aktivitäten mit Vorsicht; das Kinnband nur nachts." },
+        { ic: "moon", t: "Tag 4 bis 10", s: "Aktivitäten mit Vorsicht; das Kinnband nachts und zu Hause." },
         { ic: "run", t: "Ab der 3. Woche", s: "Fitnessstudio, Laufen und intensiver Sport." },
         { ic: "sparkle", t: "Endergebnis", s: "Die Kontur wird klarer, während die Schwellung abklingt." },
       ],
       items: [
-        { ic: "band", t: "Kinnband", s: "3 Tage durchgehend; dann 1 Woche nachts" },
+        { ic: "band", t: "Kinnband", s: "3 Tage durchgehend; dann 1 Woche nachts und zu Hause" },
         { ic: "pill", t: "Medikamente", s: "Die von der Ärztin verschriebenen" },
         { ic: "pause", t: "Keine starke Anstrengung", s: "Bis zur 3. Woche" },
         { ic: "calendar", t: "Kontrollen", s: "Kommen Sie zu den Kontrollterminen" },
       ],
     },
     faqs: [
-      { q: "Wie viele Tage Ruhe brauche ich?", a: "Drei Tage Ruhe, mit dem Kinnband den ganzen Tag. Ab dem vierten Tag können Sie vorsichtig zur Arbeit und zu Ihren Aktivitäten zurückkehren und tragen das Kinnband eine Woche lang nur nachts. Für Fitnessstudio oder Laufen warten Sie bis zur dritten Woche.", viz: { kind: "flow", items: [{ t: "Tag 1–3", s: "Ruhe mit Kinnband" }, { t: "Tag 4", s: "Normaler Alltag, Kinnband nachts" }, { t: "Woche 3", s: "Intensiver Sport" }] } },
+      { q: "Wie viele Tage Ruhe brauche ich?", a: "Drei Tage Ruhe, mit dem Kinnband den ganzen Tag. Ab dem vierten Tag können Sie vorsichtig zur Arbeit und zu Ihren Aktivitäten zurückkehren und tragen das Kinnband eine Woche lang jede Nacht und tagsüber, wenn Sie zu Hause sind. Für Fitnessstudio oder Laufen warten Sie bis zur dritten Woche.", viz: { kind: "flow", items: [{ t: "Tag 1–3", s: "Ruhe mit Kinnband" }, { t: "Tag 4", s: "Alltag; Kinnband nachts und zu Hause" }, { t: "Woche 3", s: "Intensiver Sport" }] } },
       { q: "Bleiben Narben?", a: "Die Schnitte sind sehr klein und liegen an unauffälligen Stellen wie unter dem Kinn, daher sind sie meist kaum sichtbar." },
       { q: "Ist das Ergebnis dauerhaft?", a: "Die entfernten Fettzellen bilden sich nicht neu. Ein stabiles Gewicht hilft, das Ergebnis zu erhalten." },
       { q: "Wann sehe ich das Ergebnis?", a: "Die Veränderung ist ab den ersten Wochen sichtbar, aber die endgültige Kontur zeigt sich, wenn die Schwellung ganz abgeklungen ist." },
