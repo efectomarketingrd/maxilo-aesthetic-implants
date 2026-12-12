@@ -111,7 +111,7 @@ export default async function PostPage({ params }: { params: Params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <Header t={t} lang={lang} />
+      <Header t={t} lang={lang} only={locales.filter((l) => p[l])} fallback="/blog" />
       <main>
         <article>
           <header className="page-hero page-hero--simple">

@@ -8,7 +8,8 @@ import type { Dict } from "@/lib/content";
 import { langNames, locales, type Locale } from "@/lib/site";
 import ServiceIcon from "./ServiceIcon";
 
-export default function Header({ t, lang }: { t: Dict; lang: Locale }) {
+// only: idiomas en los que existe esta página (p. ej. un artículo solo en ES/EN); los demás llevan a fallback (p. ej. /fr/blog).
+export default function Header({ t, lang, only, fallback = "" }: { t: Dict; lang: Locale; only?: Locale[]; fallback?: string }) {
   const [open, setOpen] = useState(false);
   const [drop, setDrop] = useState(false);
   const [svcOpen, setSvcOpen] = useState(false);
@@ -41,7 +42,7 @@ export default function Header({ t, lang }: { t: Dict; lang: Locale }) {
   const home = `/${lang}`;
   // los otros dos idiomas (ES · EN · FR)
   const others = locales.filter((l) => l !== lang);
-  const pathFor = (l: Locale) => (pathname ? pathname.replace(/^\/(es|en|fr|it|de)/, `/${l}`) : `/${l}`);
+  const pathFor = (l: Locale) => (only && !only.includes(l) ? `/${l}${fallback}` : pathname ? pathname.replace(/^\/(es|en|fr|it|de)/, `/${l}`) : `/${l}`);
   const svc = t.services.items.map((s) => ({ href: `${home}/servicios/${s.slug}`, label: s.title }));
   const links = [
     { href: `${home}/sobre-nosotros`, label: t.nav.about },
