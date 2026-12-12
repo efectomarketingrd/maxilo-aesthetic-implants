@@ -115,6 +115,7 @@ Paso 2 de la agenda (8 dic 2026, Omar: la casilla «Necesito otro día u horario
 4. **Correo electrónico**: elegir herramienta, bienvenida, recordatorio de cita, boletín con el artículo de la semana; SOLO contactos con permiso (pestaña Marketing de la hoja), nunca a menores ni con datos de salud.
 5. **WhatsApp**: canal (1–2 publicaciones por semana con el artículo) y estados (tarjetas 1080×1920 del kit de cada artículo).
 6. **Redes sociales, YouTube y Google**: Instagram/Facebook, videos cortos y largos en YouTube, publicaciones semanales en el perfil de Google.
+7. **Turismo médico** (12 dic 2026, Omar: «fundamental» para atraer extranjeros): estudiar el caso y cómo aplicarlo a la clínica — mercados de origen (EE. UU., Canadá, Europa: Francia, Italia, Alemania), competencia en R.D. y destinos rivales, precios comparados con los países de origen, paquete con estadía (ya existe la página del paquete de implantes: faltan precios, hoteles y duración), logística (traslados desde Samaná/Santo Domingo/Punta Cana, alojamiento, recuperación en Las Terrenas), confianza (membresías, reseñas, idiomas, valoración a distancia con DICOM/fotos), canales (Google/Meta por país, foros de expatriados, plataformas de turismo médico) y cambios en la web (páginas por país e idioma).
 
 ## Pendientes (los aporta la doctora / el cliente)
 
