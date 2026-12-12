@@ -77,6 +77,7 @@ const basePosts: Post[] = [
   {
     slug: "manchas-melasma-ojeras-prp-facial-acido-hialuronico",
     date: "2026-12-12",
+    cover: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZ8my4o5R9prXx0ZTCU28u6qVU/hf_20261212_232059_81e8be81-8581-4a94-90b3-460fa99c453f.png", // Higgsfield, 12 dic 2026 (bodegón: tubo de plasma, gotero de ácido hialurónico y protector con color; variante 1 elegida por Omar)
     service: "medicina-estetica",
     readMinutes: 7,
     es: {
