@@ -6,7 +6,8 @@ import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Arrow, WaIcon } from "@/components/Icons";
-import { BlogChecklist, BlogCustomImplant, BlogRecovery, BlogDoc, BlogCompare, BlogFaq, BlogMap, BlogPoints, BlogRefs, BlogTimeline } from "@/components/BlogBlocks";
+import TreatmentVisual from "@/components/TreatmentVisual";
+import { BlogEyes, BlogSkinPlan, BlogChecklist, BlogCustomImplant, BlogRecovery, BlogDoc, BlogCompare, BlogFaq, BlogMap, BlogPoints, BlogRefs, BlogTimeline } from "@/components/BlogBlocks";
 import { dictionaries } from "@/lib/content";
 import { findPost, formatDate, posts, postsFor, type Block } from "@/lib/blog";
 import { bookingHref, findTreatment } from "@/lib/treatments";
@@ -36,6 +37,9 @@ function Render({ b, t, lang }: { b: Block; t: (typeof dictionaries)["es"]; lang
   if ("h" in b) return <h2>{b.h}</h2>;
   if ("map" in b) return <BlogMap zones={t.plan.b.items.find((i) => i.id === b.map)!.zones} caption={b.caption} phases={b.phases} />;
   if ("timeline" in b) return <BlogTimeline steps={b.timeline} />;
+  if ("skin" in b) return <BlogSkinPlan {...b.skin} />;
+  if ("eyes" in b) return <BlogEyes items={b.eyes} helpLabel={b.helpLabel} />;
+  if ("tv" in b) return <TreatmentVisual slug={b.tv} labels={b.labels} caption={b.caption} />;
   if ("recovery" in b) return <BlogRecovery {...b.recovery} />;
   if ("ci" in b) return <BlogCustomImplant kind={b.ci} labels={b.labels} caption={b.caption} />;
   if ("compare" in b) return <BlogCompare yes={b.compare.yes} no={b.compare.no} />;
@@ -44,7 +48,7 @@ function Render({ b, t, lang }: { b: Block; t: (typeof dictionaries)["es"]; lang
   if ("doc" in b) {
     const tr = findTreatment(b.doc.service, b.doc.slug);
     const proc = t.services.items.find((s) => s.slug === b.doc.service)?.procedures[tr?.index ?? 0];
-    const bookHref = tr && proc ? bookingHref(lang, b.doc.service, tr.index, proc.name) : `/${lang}/agendar`;
+    const bookHref = b.doc.plan ? `/${lang}/agendar?plan=${b.doc.plan}` : tr && proc ? bookingHref(lang, b.doc.service, tr.index, proc.name) : `/${lang}/agendar`;
     return <BlogDoc {...b.doc} lang={lang} bookHref={bookHref} />;
   }
   if ("checklist" in b) return <BlogChecklist items={b.checklist.items} done={b.checklist.done} send={b.checklist.send} />;

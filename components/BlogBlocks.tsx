@@ -425,8 +425,9 @@ const REC_ICONS = [
   "M5 19c0-8 5-13 14-14 0 9-5 14-13 14z M5 19l8-8", // mejora
   "M4 6h16v14H4z M4 10h16 M8 4v4 M16 4v4 M9 15l2 2 4-4", // control
   "M8 4.5c-2.3 0-3.8 1.7-3.8 4.2 0 2.1.9 3.6 1.3 6.2.3 2.1.6 5.1 2.1 5.1 1.3 0 1.5-3 2.1-4.6.3-.8.7-1.3 1.3-1.3h1.6c.6 0 1 .5 1.3 1.3.6 1.6.8 4.6 2.1 4.6 1.5 0 1.8-3 2.1-5.1.4-2.6 1.3-4.1 1.3-6.2 0-2.5-1.5-4.2-3.8-4.2-1.7 0-2.4 1-4 1s-2.3-1-4-1z", // diente
+  "M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z", // brillo (piel)
 ];
-export function BlogRecovery({ steps, care, careTitle, stat }: { steps: Pair[]; care: string[]; careTitle: string; stat?: { n: string; t: string; note?: string } }) {
+export function BlogRecovery({ steps, care, careTitle, stat, icons }: { steps: Pair[]; care: string[]; careTitle: string; stat?: { n: string; t: string; note?: string }; icons?: number[] }) {
   return (
     <InView className="bb-rec">
       <ol className="bb-rec__path">
@@ -434,7 +435,7 @@ export function BlogRecovery({ steps, care, careTitle, stat }: { steps: Pair[]; 
           <li key={s.t} style={{ "--i": i } as React.CSSProperties}>
             <span className="bb-rec__ico" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-                <path d={REC_ICONS[i % REC_ICONS.length]} />
+                <path d={REC_ICONS[icons?.[i] ?? i % 4]} />
               </svg>
             </span>
             <strong>{s.t}</strong>
@@ -464,6 +465,114 @@ export function BlogRecovery({ steps, care, careTitle, stat }: { steps: Pair[]; 
           {stat.note && <p>{stat.note}</p>}
         </div>
       )}
+    </InView>
+  );
+}
+
+// Plan «Manchas y ojeras» en un rostro: ciclo de ~14 s que se repite mientras está en pantalla.
+// 1) manchas (melasma) y ojeras visibles → 2) sesiones de PRP (puntos dorados) y las manchas se aclaran
+// → 3) relleno de ojeras (hilo dorado) y la sombra desaparece → 4) resultado.
+export function BlogSkinPlan({ phases, legend, caption }: { phases: string[]; legend: string[]; caption: string }) {
+  const crescent = (x: number) => `M${x} 175.5 Q${x + 10} 189 ${x + 20} 175.5 Q${x + 10} 181 ${x} 175.5Z`;
+  return (
+    <InView className="bb-sp">
+      <div className="bb-sp__face">
+        <div className="bb-sp__phase" aria-hidden="true">
+          {phases.map((p, k) => (
+            <span key={p} style={{ "--k": k } as React.CSSProperties}>
+              {p}
+            </span>
+          ))}
+        </div>
+        <div className="bb-sp__stage">
+          <PlanFace layers={[{ kind: "prpfac", on: [0] }, { kind: "filler", on: [0] }]} label={caption} combined />
+          <svg className="bb-sp__over" viewBox="34 84 168 240" aria-hidden="true">
+            <defs>
+              <filter id="bbspBlur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="2.6" />
+              </filter>
+              <filter id="bbspBlur2" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="1.4" />
+              </filter>
+            </defs>
+            <g className="bb-sp__spots" fill="#9a6a45" filter="url(#bbspBlur)">
+              <ellipse cx="112" cy="136" rx="13" ry="5" />
+              <ellipse cx="128" cy="139" rx="7" ry="3.5" />
+              <ellipse cx="72" cy="204" rx="11" ry="8" />
+              <ellipse cx="82" cy="215" rx="6" ry="4" />
+              <ellipse cx="164" cy="204" rx="11" ry="8" />
+              <ellipse cx="154" cy="215" rx="6" ry="4" />
+              <ellipse cx="118" cy="224" rx="9" ry="2.6" />
+            </g>
+            <g className="bb-sp__circles" fill="#5e4b5c" filter="url(#bbspBlur2)">
+              <path d={crescent(82)} />
+              <path d={crescent(134)} />
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div className="bb-sp__legend">
+        <ol>
+          {legend.map((z, k) => (
+            <li key={z} style={{ "--k": k } as React.CSSProperties}>
+              <span>{k + 1}</span>
+              {z}
+            </li>
+          ))}
+        </ol>
+        <figcaption>{caption}</figcaption>
+      </div>
+    </InView>
+  );
+}
+
+// Los 3 tipos de ojeras: un ojo de cerca por tarjeta; la sombra aparece al entrar en pantalla
+// y debajo, «Lo que ayuda».
+export type EyeType = { t: string; s: string; help: string };
+const EYE_KIND = ["pig", "vas", "str"] as const;
+export function BlogEyes({ items, helpLabel }: { items: EyeType[]; helpLabel: string }) {
+  return (
+    <InView as="ul" className="bb-eyes">
+      {items.map((it, i) => (
+        <li key={it.t} className={`bb-eyes__card bb-eyes__card--${EYE_KIND[i % 3]}`} style={{ "--i": i } as React.CSSProperties}>
+          <svg viewBox="0 0 140 76" aria-hidden="true">
+            <defs>
+              <filter id={`bbeye${i}`} x="-40%" y="-80%" width="180%" height="260%">
+                <feGaussianBlur stdDeviation={i === 2 ? 2.2 : 3} />
+              </filter>
+            </defs>
+            <rect width="140" height="76" rx="14" fill="#f3e7d6" />
+            {/* sombra según el tipo */}
+            <g className="bb-eyes__shade" filter={`url(#bbeye${i})`}>
+              {i === 2 ? (
+                <path d="M34 47 C 52 62, 88 62, 106 47" fill="none" stroke="#7b6a5c" strokeWidth="7" strokeLinecap="round" />
+              ) : (
+                <path d="M30 44 C 48 66, 92 66, 110 44 C 92 54, 48 54, 30 44 Z" fill={i === 0 ? "#8f5f3c" : "#6d5f8c"} />
+              )}
+            </g>
+            {i === 1 && (
+              <g className="bb-eyes__veins" fill="none" stroke="#7e74ad" strokeWidth="0.9" strokeLinecap="round">
+                <path d="M46 52 q 6 3 10 1 q 4 -2 8 1" />
+                <path d="M74 53 q 5 2 9 0 q 4 -2 8 1" />
+              </g>
+            )}
+            {i === 2 && <path className="bb-eyes__groove" d="M40 49 C 56 58, 84 58, 100 49" fill="none" stroke="#5c4c40" strokeWidth="1.1" strokeLinecap="round" />}
+            {/* ojo */}
+            <path d="M28 38 C 46 18, 94 18, 112 38 C 94 50, 46 50, 28 38 Z" fill="#fff" stroke="#253035" strokeWidth="1.8" />
+            <circle cx="70" cy="36" r="9" fill="#4a3a2e" />
+            <circle cx="70" cy="36" r="4" fill="#1c2529" />
+            <circle cx="73" cy="33" r="1.8" fill="#fff" />
+            <path d="M28 38 C 46 18, 94 18, 112 38" fill="none" stroke="#253035" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M32 24 C 50 10, 90 10, 108 24" fill="none" stroke="#2e3b41" strokeWidth="2.2" strokeLinecap="round" opacity="0.55" />
+          </svg>
+          <strong>{it.t}</strong>
+          <p>{it.s}</p>
+          <p className="bb-eyes__help">
+            <span>{helpLabel}</span>
+            {it.help}
+          </p>
+        </li>
+      ))}
     </InView>
   );
 }

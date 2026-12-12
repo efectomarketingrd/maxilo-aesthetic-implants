@@ -23,8 +23,12 @@ import { dePosts } from "./blog-de";
 //   { refs: [{ t, url }] }         → fuentes
 //   { doc: { eyebrow, name, role, text, chips, book, more, service, slug } } → tarjeta de la doctora con botones
 //   { ci: "arch" | "compare", labels, caption } → implante personalizado animado (arcada desde arriba / corte del hueso)
-//   { recovery: { steps, care, careTitle, stat? } } → recuperación animada (camino + cuidados ✓ + dato destacado)
+//   { recovery: { steps, care, careTitle, stat?, icons? } } (icons: 0 protección, 1 mejora, 2 control, 3 diente, 4 brillo) → recuperación animada (camino + cuidados ✓ + dato destacado)
 //   { checklist: { items: [{ ic, t, d }], done } } → lista de verificación animada (ic: person | box | clipboard | clinic | tag | calendar)
+//   { skin: { phases, legend, caption } } → plan «Manchas y ojeras» en un rostro (manchas que se aclaran, ojeras que se rellenan)
+//   { eyes: [{ t, s, help }] x3, helpLabel } → los 3 tipos de ojeras (pigmentadas, vasculares, hundidas)
+//   { tv: "prp-facial", labels, caption } → infografía animada de un tratamiento (la misma de su página)
+//   doc.plan → el botón Agendar abre la agenda con un plan recomendado (/agendar?plan=…)
 
 type Pair = { t: string; d: string };
 export type Block =
@@ -39,9 +43,12 @@ export type Block =
   | { faq: { q: string; a: string }[] }
   | { refs: { t: string; url: string }[] }
   | { checklist: { items: (Pair & { ic: CheckIcon })[]; done: string; send?: { mail: string; wa: string; subject: string; msg: string } } }
-  | { recovery: { steps: Pair[]; care: string[]; careTitle: string; stat?: { n: string; t: string; note?: string } } }
+  | { recovery: { steps: Pair[]; care: string[]; careTitle: string; stat?: { n: string; t: string; note?: string }; icons?: number[] } }
   | { ci: "arch" | "compare"; labels: { t: string; s?: string }[]; caption: string }
-  | { doc: { eyebrow: string; name: string; role: string; text: string; chips: string[]; book: string; more: string; service: ServiceSlug; slug: string } };
+  | { skin: { phases: string[]; legend: string[]; caption: string } }
+  | { eyes: { t: string; s: string; help: string }[]; helpLabel: string }
+  | { tv: string; labels: { t: string; s: string }[]; caption: string }
+  | { doc: { eyebrow: string; name: string; role: string; text: string; chips: string[]; book: string; more: string; service: ServiceSlug; slug: string; plan?: string } };
 
 export type CheckIcon = "person" | "box" | "clipboard" | "clinic" | "tag" | "calendar";
 
@@ -66,6 +73,219 @@ export type Post = {
 };
 
 const basePosts: Post[] = [
+  // Texto para revisión de la doctora (12 dic 2026). Solo ES/EN hasta que ella lo apruebe; luego FR/IT/DE.
+  {
+    slug: "manchas-melasma-ojeras-prp-facial-acido-hialuronico",
+    date: "2026-12-12",
+    service: "medicina-estetica",
+    readMinutes: 7,
+    es: {
+      title: "Manchas (melasma) y ojeras: cómo ayudan el PRP facial y el ácido hialurónico",
+      excerpt: "Por qué salen el paño y las ojeras, qué tipo tiene usted, cómo actúan el PRP facial y el relleno de ácido hialurónico, y cómo es el plan «Manchas y ojeras» paso a paso.",
+      category: "Medicina estética",
+      body: [
+        { p: "El paño (melasma) y las ojeras son dos de las consultas más frecuentes en estética facial, y en un lugar con sol todo el año como Las Terrenas aparecen todavía más. Ninguno de los dos se resuelve con una crema milagrosa ni en una sola sesión. Lo que funciona es entender qué tipo de mancha y de ojera tiene, y tratarlas en orden." },
+        { skin: { phases: ["Manchas y ojeras", "Sesiones de PRP facial", "Relleno de ojeras", "Piel más uniforme"], legend: ["PRP facial: frente, mejillas y mentón", "Ácido hialurónico: ojeras hundidas"], caption: "Primero el PRP aclara y da luz a la piel; después, el relleno corrige la sombra de las ojeras." } },
+        { h: "¿Qué es el melasma, el «paño»?" },
+        { p: "Son manchas marrones, casi siempre parecidas en los dos lados de la cara, que salen en las mejillas, la frente, el labio superior y el mentón. Es más frecuente en mujeres y en pieles morenas. No es peligroso, pero sí persistente: puede aclararse mucho y volver a oscurecerse si la piel no se protege." },
+        {
+          points: [
+            { t: "El sol y la luz", d: "Los rayos UV, pero también la luz visible, oscurecen las manchas. Por eso empeoran en verano y en la playa." },
+            { t: "Las hormonas", d: "El embarazo y los anticonceptivos pueden activarlo." },
+            { t: "La herencia", d: "Si alguien en su familia tiene paño, usted tiene más probabilidad." },
+            { t: "El calor", d: "El calor intenso también puede oscurecer las manchas, aunque no le dé el sol directo." },
+          ],
+        },
+        { h: "¿Por qué salen las ojeras? Hay tres tipos" },
+        { p: "No todas las ojeras son iguales, y eso cambia el tratamiento. Muchas personas tienen una mezcla de dos o de las tres." },
+        {
+          eyes: [
+            { t: "Pigmentadas", s: "Color marrón, por exceso de pigmento en la piel bajo el ojo. Son frecuentes en pieles morenas.", help: "PRP facial y protector solar" },
+            { t: "Vasculares", s: "Tono azulado o violáceo: la piel es fina y deja ver los vasos sanguíneos. Empeoran con el cansancio.", help: "Mejorar la calidad de la piel; la doctora valora cada caso" },
+            { t: "Hundidas", s: "No es color, es sombra: con los años se pierde volumen y se forma un surco bajo el ojo.", help: "Ácido hialurónico" },
+          ],
+          helpLabel: "Lo que ayuda",
+        },
+        { tip: "Por eso el primer paso es la valoración: la doctora identifica qué tipo de mancha y de ojera tiene, y le indica qué tratamiento le conviene." },
+        { h: "¿Cómo ayuda el PRP facial?" },
+        { tv: "prp-facial", labels: [{ t: "Su plasma", s: "factores de crecimiento" }, { t: "Aplicación", s: "microinyecciones" }, { t: "Luminosidad", s: "piel renovada" }], caption: "Los factores de crecimiento de su plasma estimulan el colágeno y renuevan la piel." },
+        { p: "El PRP (plasma rico en plaquetas) se obtiene de una pequeña muestra de su propia sangre, que se procesa en el momento. Aplicado en la piel del rostro, sus factores de crecimiento estimulan el colágeno y la renovación de la piel: mejoran la textura, la luminosidad y la firmeza de forma progresiva." },
+        { p: "En el melasma, una revisión de 10 estudios con 395 pacientes encontró que las manchas se aclararon después del tratamiento con PRP, con efectos secundarios leves y pasajeros. Funciona mejor como parte de un plan, junto con el protector solar diario y el tratamiento que indique la doctora. El resultado es gradual y depende del tipo de mancha." },
+        { h: "¿Y el ácido hialurónico en las ojeras?" },
+        { p: "Cuando la ojera es hundida, la sombra no se quita aclarando la piel: hay que devolver el volumen. El ácido hialurónico es una sustancia que su cuerpo ya produce. Aplicado con aguja fina o cánula bajo el ojo, rellena el surco y la sombra desaparece. El resultado se ve al terminar, y el producto incluye anestésico para que sea más cómodo." },
+        { p: "En los estudios, la mayoría de los pacientes queda satisfecha y el efecto suele durar entre 6 y 12 meses, según la persona. El relleno no aclara el pigmento: por eso, si su ojera es mixta, se combina con el PRP." },
+        {
+          compare: {
+            yes: { t: "Lo que sí ayuda", items: ["Protector solar con color todos los días, también en casa", "Volver a aplicarlo cada 2 o 3 horas si está al sol", "Sombrero y lentes de sol", "El tratamiento que le indique la doctora", "Paciencia: el cambio es progresivo"] },
+            no: { t: "Lo que empeora las manchas", items: ["Limón, bicarbonato u otros remedios caseros en la piel", "Cremas aclarantes sin indicación médica", "Exfoliar o frotar la piel con fuerza", "Sol sin protección, aunque sea poco rato", "Calor intenso, como saunas o cocinas muy calientes"] },
+          },
+        },
+        { tip: "El protector solar con color (con óxidos de hierro) protege también de la luz visible, que oscurece el melasma. Un protector sin color no la bloquea." },
+        { h: "El plan «Manchas y ojeras», paso a paso" },
+        {
+          timeline: [
+            { t: "Valoración", d: "La doctora revisa sus manchas y sus ojeras, y le explica qué tratamiento conviene y cuántas sesiones." },
+            { t: "Sesiones de PRP facial", d: "Varias sesiones separadas por algunas semanas. La piel gana luz y las manchas se aclaran poco a poco." },
+            { t: "Relleno de ojeras", d: "Si sus ojeras son hundidas, se rellenan con ácido hialurónico. El cambio se ve al terminar." },
+            { t: "Mantenimiento", d: "Protector solar todos los días y controles. El relleno suele durar de 6 a 12 meses." },
+          ],
+        },
+        { h: "Después de cada sesión" },
+        {
+          recovery: {
+            steps: [
+              { t: "Mismo día", d: "Enrojecimiento leve o pequeñas marcas durante unas horas." },
+              { t: "Primeros días", d: "Tras el relleno, puede haber algo de inflamación o un pequeño moretón." },
+              { t: "Semanas siguientes", d: "La piel mejora de forma progresiva entre sesiones." },
+              { t: "Control", d: "La doctora revisa la evolución y el resultado del relleno." },
+            ],
+            icons: [0, 1, 4, 2],
+            careTitle: "Sus cuidados",
+            care: ["No maquillarse el mismo día", "Evitar el sol directo", "Protector solar con color", "Sin ejercicio intenso ni masajes en la zona los primeros días"],
+            stat: { n: "84 %", t: "de los pacientes, satisfechos con el relleno de ojeras", note: "Revisión de estudios con más de 1.900 pacientes. La doctora le explica qué esperar en su caso." },
+          },
+        },
+        {
+          doc: {
+            eyebrow: "Manchas y ojeras en Las Terrenas",
+            name: "Dra. Celia Hernández Mauricio",
+            role: "Cirujana maxilofacial · Maxilo Aesthetic Implants",
+            text: "Valora el tipo de mancha y de ojera, y le propone un plan por etapas con plasma de su propia sangre y ácido hialurónico. Tiene experiencia en derivados plaquetarios, tema de su tesis de especialidad.",
+            chips: ["PRP facial · RD$10,000 por sesión", "Ojeras · RD$30,000", "Plan desde RD$40,000", "Con su propia sangre"],
+            book: "Agendar con este plan",
+            more: "Ver el PRP facial",
+            service: "medicina-estetica",
+            slug: "prp-facial",
+            plan: "manchas",
+          },
+        },
+        { h: "Preguntas frecuentes" },
+        {
+          faq: [
+            { q: "¿El melasma se quita para siempre?", a: "El melasma se puede aclarar mucho, pero tiende a volver si la piel no se protege, porque el sol, la luz y las hormonas lo reactivan. Por eso el protector solar diario y los controles forman parte del tratamiento." },
+            { q: "¿Cuántas sesiones de PRP necesito?", a: "Depende de su piel y del tipo de mancha. Por lo general se hace una serie de sesiones separadas por algunas semanas. La doctora le indica cuántas en la valoración." },
+            { q: "¿Duele?", a: "Las molestias son leves y pasajeras. El ácido hialurónico que usamos lleva lidocaína, un anestésico local, y la doctora le explica cómo hacer más cómoda cada aplicación." },
+            { q: "¿Cuánto cuesta el plan «Manchas y ojeras»?", a: "Cada sesión de PRP facial cuesta RD$10,000 y el relleno de ojeras, RD$30,000. Con una sesión de PRP y el relleno, el plan cuesta RD$40,000; cada sesión de PRP adicional son RD$10,000. La consulta de valoración es aparte." },
+            { q: "¿Puedo hacerlo si estoy embarazada o lactando?", a: "El relleno de ácido hialurónico no se recomienda durante el embarazo ni la lactancia. Tampoco se recomienda el PRP si tiene ciertas enfermedades de la sangre o toma anticoagulantes. Coménteselo a la doctora en la valoración." },
+            { q: "¿Sirve un protector solar cualquiera?", a: "Para el melasma conviene un protector de amplio espectro y con color, porque el color (óxidos de hierro) bloquea también la luz visible. Aplíquelo todos los días, aunque esté en casa o nublado." },
+          ],
+        },
+        {
+          refs: [
+            { t: "Efficacy and Safety of Platelet-Rich Plasma in Melasma: A Systematic Review and Meta-Analysis. Dermatol Ther, 2021.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8484406" },
+            { t: "Rejuvenating the periorbital area using platelet-rich plasma: a systematic review and meta-analysis. Arch Dermatol Res, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/33433716/" },
+            { t: "Treatments of Periorbital Hyperpigmentation: A Systematic Review. Dermatol Surg, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/32740208/" },
+            { t: "Nonsurgical Tear Trough Volumization: A Systematic Review of Patient Satisfaction. Aesthet Surg J, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/33693530/" },
+            { t: "Dermal Fillers for Tear Trough Rejuvenation: A Systematic Review. Facial Plast Surg, 2022.", url: "https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0041-1731348" },
+            { t: "Photoprotection beyond ultraviolet radiation: A review of tinted sunscreens. J Am Acad Dermatol, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/32335182/" },
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "Dark spots (melasma) and under-eye circles: how facial PRP and hyaluronic acid help",
+      excerpt: "Why melasma and dark circles appear, which type you have, how facial PRP and hyaluronic acid filler work, and the «Dark spots and under-eyes» plan step by step.",
+      category: "Aesthetic medicine",
+      body: [
+        { p: "Melasma and dark under-eye circles are two of the most common concerns in facial aesthetics, and in a place with sun all year round like Las Terrenas they are even more frequent. Neither one goes away with a miracle cream or in a single session. What works is understanding which type of spot and dark circle you have, and treating them in the right order." },
+        { skin: { phases: ["Dark spots and circles", "Facial PRP sessions", "Under-eye filler", "More even skin"], legend: ["Facial PRP: forehead, cheeks and chin", "Hyaluronic acid: hollow under-eyes"], caption: "First, PRP lightens and brightens the skin; then filler corrects the under-eye shadow." } },
+        { h: "What is melasma?" },
+        { p: "Melasma causes brown patches, usually similar on both sides of the face, on the cheeks, forehead, upper lip and chin. It is more common in women and in darker skin. It is not dangerous, but it is persistent: it can lighten a lot and darken again if the skin is not protected." },
+        {
+          points: [
+            { t: "Sun and light", d: "UV rays, and visible light too, darken the patches. That is why they get worse in summer and at the beach." },
+            { t: "Hormones", d: "Pregnancy and birth control pills can trigger it." },
+            { t: "Genetics", d: "If someone in your family has melasma, you are more likely to get it." },
+            { t: "Heat", d: "Intense heat can also darken the patches, even without direct sun." },
+          ],
+        },
+        { h: "Why do dark circles appear? There are three types" },
+        { p: "Not all dark circles are the same, and that changes the treatment. Many people have a mix of two or all three." },
+        {
+          eyes: [
+            { t: "Pigmented", s: "Brown in color, from excess pigment in the skin under the eye. Common in darker skin.", help: "Facial PRP and sunscreen" },
+            { t: "Vascular", s: "Bluish or purplish: the skin is thin and the blood vessels show through. They get worse when you are tired.", help: "Improving skin quality; the doctor assesses each case" },
+            { t: "Hollow", s: "It is not color, it is shadow: with age the area loses volume and a groove forms under the eye.", help: "Hyaluronic acid" },
+          ],
+          helpLabel: "What helps",
+        },
+        { tip: "That is why the first step is an assessment: the doctor identifies which type of spot and dark circle you have, and tells you which treatment suits you." },
+        { h: "How does facial PRP help?" },
+        { tv: "prp-facial", labels: [{ t: "Your plasma", s: "growth factors" }, { t: "Application", s: "micro-injections" }, { t: "Radiance", s: "renewed skin" }], caption: "The growth factors in your plasma stimulate collagen and renew the skin." },
+        { p: "PRP (platelet-rich plasma) is obtained from a small sample of your own blood, processed on the spot. Applied to the facial skin, its growth factors stimulate collagen and skin renewal, gradually improving texture, radiance and firmness." },
+        { p: "For melasma, a review of 10 studies with 395 patients found that the patches lightened after PRP treatment, with mild, temporary side effects. It works best as part of a plan, together with daily sunscreen and the treatment the doctor recommends. The result is gradual and depends on the type of spot." },
+        { h: "And hyaluronic acid for under-eye circles?" },
+        { p: "When the dark circle is hollow, lightening the skin will not remove the shadow: the volume has to be restored. Hyaluronic acid is a substance your body already produces. Applied under the eye with a fine needle or cannula, it fills the groove and the shadow disappears. The result is visible right away, and the product contains an anesthetic for a more comfortable application." },
+        { p: "In studies, most patients are satisfied and the effect usually lasts 6 to 12 months, depending on the person. Filler does not lighten pigment: that is why, if your dark circles are mixed, it is combined with PRP." },
+        {
+          compare: {
+            yes: { t: "What helps", items: ["Tinted sunscreen every day, even at home", "Reapplying every 2 to 3 hours in the sun", "A hat and sunglasses", "The treatment the doctor recommends", "Patience: the change is gradual"] },
+            no: { t: "What makes spots worse", items: ["Lemon, baking soda or other home remedies on the skin", "Lightening creams without medical advice", "Scrubbing or rubbing the skin hard", "Unprotected sun, even briefly", "Intense heat, such as saunas or very hot kitchens"] },
+          },
+        },
+        { tip: "Tinted sunscreen (with iron oxides) also protects against visible light, which darkens melasma. Untinted sunscreen does not block it." },
+        { h: "The «Dark spots and under-eyes» plan, step by step" },
+        {
+          timeline: [
+            { t: "Assessment", d: "The doctor examines your spots and dark circles, and explains which treatment suits you and how many sessions." },
+            { t: "Facial PRP sessions", d: "Several sessions a few weeks apart. The skin gains radiance and the spots lighten little by little." },
+            { t: "Under-eye filler", d: "If your dark circles are hollow, they are filled with hyaluronic acid. The change is visible right away." },
+            { t: "Maintenance", d: "Daily sunscreen and check-ups. Filler usually lasts 6 to 12 months." },
+          ],
+        },
+        { h: "After each session" },
+        {
+          recovery: {
+            steps: [
+              { t: "Same day", d: "Mild redness or small marks for a few hours." },
+              { t: "First days", d: "After filler, there may be some swelling or a small bruise." },
+              { t: "Following weeks", d: "The skin improves gradually between sessions." },
+              { t: "Check-up", d: "The doctor reviews your progress and the filler result." },
+            ],
+            icons: [0, 1, 4, 2],
+            careTitle: "Your care",
+            care: ["No makeup the same day", "Avoid direct sun", "Tinted sunscreen", "No intense exercise or massage on the area for the first days"],
+            stat: { n: "84 %", t: "of patients satisfied with under-eye filler", note: "Review of studies with more than 1,900 patients. The doctor explains what to expect in your case." },
+          },
+        },
+        {
+          doc: {
+            eyebrow: "Dark spots and under-eye circles in Las Terrenas",
+            name: "Dr. Celia Hernández Mauricio",
+            role: "Maxillofacial surgeon · Maxilo Aesthetic Implants",
+            text: "She assesses your type of spots and dark circles, and proposes a step-by-step plan with plasma from your own blood and hyaluronic acid. She is experienced in platelet concentrates, the subject of her specialty thesis.",
+            chips: ["Facial PRP · RD$10,000 per session", "Under-eye · RD$30,000", "Plan from RD$40,000", "With your own blood"],
+            book: "Book with this plan",
+            more: "See facial PRP",
+            service: "medicina-estetica",
+            slug: "prp-facial",
+            plan: "manchas",
+          },
+        },
+        { h: "Frequently asked questions" },
+        {
+          faq: [
+            { q: "Does melasma go away for good?", a: "Melasma can lighten a lot, but it tends to come back if the skin is not protected, because sun, light and hormones reactivate it. That is why daily sunscreen and check-ups are part of the treatment." },
+            { q: "How many PRP sessions do I need?", a: "It depends on your skin and the type of spot. Usually a series of sessions a few weeks apart is done. The doctor tells you how many at your assessment." },
+            { q: "Does it hurt?", a: "Discomfort is mild and brief. The hyaluronic acid we use contains lidocaine, a local anesthetic, and the doctor explains how to make each application more comfortable." },
+            { q: "How much does the «Dark spots and under-eyes» plan cost?", a: "Each facial PRP session costs RD$10,000 and under-eye filler RD$30,000. With one PRP session and the filler, the plan costs RD$40,000; each additional PRP session is RD$10,000. The assessment consultation is separate." },
+            { q: "Can I have it if I am pregnant or breastfeeding?", a: "Hyaluronic acid filler is not recommended during pregnancy or breastfeeding. PRP is not recommended either if you have certain blood disorders or take anticoagulants. Tell the doctor at your assessment." },
+            { q: "Will any sunscreen do?", a: "For melasma, a broad-spectrum tinted sunscreen is best, because the tint (iron oxides) also blocks visible light. Apply it every day, even at home or when it is cloudy." },
+          ],
+        },
+        {
+          refs: [
+            { t: "Efficacy and Safety of Platelet-Rich Plasma in Melasma: A Systematic Review and Meta-Analysis. Dermatol Ther, 2021.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8484406" },
+            { t: "Rejuvenating the periorbital area using platelet-rich plasma: a systematic review and meta-analysis. Arch Dermatol Res, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/33433716/" },
+            { t: "Treatments of Periorbital Hyperpigmentation: A Systematic Review. Dermatol Surg, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/32740208/" },
+            { t: "Nonsurgical Tear Trough Volumization: A Systematic Review of Patient Satisfaction. Aesthet Surg J, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/33693530/" },
+            { t: "Dermal Fillers for Tear Trough Rejuvenation: A Systematic Review. Facial Plast Surg, 2022.", url: "https://www.thieme-connect.com/products/ejournals/html/10.1055/s-0041-1731348" },
+            { t: "Photoprotection beyond ultraviolet radiation: A review of tinted sunscreens. J Am Acad Dermatol, 2021.", url: "https://pubmed.ncbi.nlm.nih.gov/32335182/" },
+          ],
+        },
+      ],
+    },
+  },
   {
     slug: "implantes-personalizados-cuando-no-hay-hueso-suficiente",
     date: "2026-12-03",
