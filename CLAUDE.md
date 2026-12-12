@@ -107,6 +107,15 @@ Paso 2 de la agenda (8 dic 2026, Omar: la casilla «Necesito otro día u horario
 - «Mi cita»: ficha **«Antes de su consulta»** (`components/PreVisitForm.tsx` → `/api/ficha` → script `action: "ficha"` completa la fila por código): fecha de nacimiento, ciudad y sector, «¿Tiene alguna condición de salud, alergia o toma medicamentos?» Sí/No (obligatoria) + detalle, casilla de promociones. Al enviarla queda «¡Gracias! Recibimos su ficha» (recordado en el teléfono). El centro recibe un correo SIN datos de salud con el enlace a la hoja. Se muestra solo si `patientSheet.ficha` (`lib/site.ts`) es true: activarlo cuando Omar haya actualizado el script (con el script viejo la ficha no se guarda).
 - Privacidad actualizada en los 4 idiomas (9 dic 2026): registro privado en Hojas de Google, fecha de nacimiento y ficha, promociones solo con permiso y baja cuando quiera, nada de promociones a menores, salud nunca para publicidad.
 
+## Plan de marketing (tareas pendientes, pedidas por Omar el 12 dic 2026; trabajar en este orden)
+
+1. **Artículo del blog PRP facial + ácido hialurónico** (manchas/melasma y ojeras), formato animado de siempre, a partir de la página de PRP facial y del plan «Manchas y ojeras».
+2. **Estrategia y calendario del blog**: 1 artículo fijo por semana (prioridad implantes y servicios principales, ~la mitad de los temas) + un 2.º artículo corto de actualidad cuando la doctora pueda revisar al ritmo; temas elegidos según lo que se busca ahora y novedades verificadas con fuentes. Cada artículo alimenta correo, WhatsApp y redes.
+3. **Datos de pacientes**: Omar pega la versión nueva de `docs/apps-script/Code.gs` en Apps Script → prueba con una cita → activar `patientSheet.ficha`. Sin eso la hoja no guarda fecha de nacimiento/permiso/idioma alemán y la ficha «Antes de su consulta» sigue oculta.
+4. **Correo electrónico**: elegir herramienta, bienvenida, recordatorio de cita, boletín con el artículo de la semana; SOLO contactos con permiso (pestaña Marketing de la hoja), nunca a menores ni con datos de salud.
+5. **WhatsApp**: canal (1–2 publicaciones por semana con el artículo) y estados (tarjetas 1080×1920 del kit de cada artículo).
+6. **Redes sociales, YouTube y Google**: Instagram/Facebook, videos cortos y largos en YouTube, publicaciones semanales en el perfil de Google.
+
 ## Pendientes (los aporta la doctora / el cliente)
 
 - **Bing (a partir del 7 dic 2026):** cuando aparezcan los primeros datos en Bing Webmaster Tools, Omar lanza **Site Scan** y envía el resultado para revisarlo; revisar también páginas indexadas y búsquedas. Tras cada publicación importante, reenviar las páginas con `POST /api/indexnow`.
