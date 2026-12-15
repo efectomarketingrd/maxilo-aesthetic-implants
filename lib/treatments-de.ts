@@ -378,6 +378,63 @@ export const deTreatments: Record<string, TreatmentDetail> = {
       { q: "Wann ist es ein Notfall?", a: "Bei hohem Fieber, einer Schwellung, die schnell wächst oder sich auf Gesicht oder Hals ausbreitet, Schwierigkeiten beim Schlucken oder Mundöffnen oder Atemnot. In diesen Fällen lassen Sie sich sofort untersuchen.", viz: { kind: "chips", items: [{ t: "Hohes Fieber" }, { t: "Wachsende Schwellung" }, { t: "Schluckbeschwerden" }, { t: "Atemnot" }] } },
     ],
   },
+  "limpieza-dental": {
+    summary: "Entfernen Sie Zahnstein und Beläge und gehen Sie mit polierten Zähnen und gesünderem Zahnfleisch nach Hause – in einem einzigen Termin.",
+    what: "Die professionelle Zahnreinigung entfernt Beläge und Zahnstein, die sich auf den Zähnen und unter dem Zahnfleischrand ansammeln, wo die Zahnbürste nicht hinkommt. Sie erfolgt mit einem Ultraschallgerät und feinen Instrumenten; zum Schluss werden die Zähne poliert. Sie beugt Zahnfleischentzündung und -bluten, Mundgeruch und Karies vor und ist besonders wichtig, wenn Sie Implantate haben. Wenn Sie nur zur Reinigung kommen, brauchen Sie keine Untersuchung vorher: Sie zahlen nur die Reinigung.",
+    art: {
+      labels: [
+        { t: "Ultraschall", s: "löst den Zahnstein" },
+        { t: "Politur", s: "glatte Zähne" },
+        { t: "Zahnstein", s: "am Zahnfleischrand" },
+        { t: "Zahnfleisch", s: "weniger entzündet" },
+      ],
+      caption: "Der Ultraschall löst den Zahnstein, die Zähne werden poliert und das Zahnfleisch beruhigt sich.",
+    },
+    facts: [
+      { i: "tag", t: "RD$3,500", s: "Ohne Untersuchungsgebühr" },
+      { i: "home", t: "Am selben Tag", s: "Auch für heute buchbar" },
+      { i: "time", t: "Ein Termin", s: "Kurze Sitzung" },
+      { i: "follow", t: "Alle 6–12 Monate", s: "Nach Empfehlung der Ärztin" },
+    ],
+    forWho: [
+      "Zahnstein oder Verfärbungen (Kaffee, Tee, Tabak).",
+      "Zahnfleisch, das beim Putzen blutet oder entzündet ist.",
+      "Mundgeruch, der nicht besser wird.",
+      "Patienten mit Implantaten, Kronen oder Brücken, zu deren Pflege.",
+      "Ihre Routinereinigung, alle 6–12 Monate.",
+    ],
+    steps: [
+      { t: "Kontrolle", d: "Die Ärztin untersucht Zähne und Zahnfleisch, bevor sie beginnt." },
+      { t: "Ultraschall", d: "Der Zahnstein wird von den Zähnen und unter dem Zahnfleischrand entfernt." },
+      { t: "Politur", d: "Die Zähne werden poliert, um oberflächliche Verfärbungen zu entfernen und die Oberfläche zu glätten." },
+      { t: "Tipps", d: "Wir geben Ihnen Tipps zu Zahnbürste und Zahnseide und sagen Ihnen, wann Sie wiederkommen sollten." },
+    ],
+    recovery: "Sie können sofort zu Ihrem Alltag zurückkehren. Etwas Empfindlichkeit oder leichtes Zahnfleischbluten an diesem Tag sind normal, vor allem bei viel Zahnstein. Verzichten Sie einige Stunden auf Kaffee, Tee oder Rotwein, damit die Politur erhalten bleibt.",
+    care: {
+      expect: [
+        { ic: "shield", t: "Während der Reinigung", s: "Sie spüren die Vibration und etwas Empfindlichkeit; es sollte nicht wehtun." },
+        { ic: "leaf", t: "Am selben Tag", s: "Etwas Empfindlichkeit oder leichtes Bluten, das schnell vergeht." },
+        { ic: "crown", t: "Danach", s: "Glatte Zähne und gesünderes Zahnfleisch." },
+      ],
+      items: [
+        { ic: "brush", t: "Putzen und Zahnseide", s: "Jeden Tag" },
+        { ic: "bowl", t: "Nicht verfärben", s: "Kaffee, Tee oder Wein, einige Stunden" },
+        { ic: "pill", t: "Empfindlichkeit", s: "Zahnpasta für empfindliche Zähne, falls nötig" },
+        { ic: "calendar", t: "Nächste Reinigung", s: "In 6–12 Monaten" },
+      ],
+    },
+    price: {
+      lines: [{ label: "Professionelle Zahnreinigung", value: "RD$3,500" }],
+      note: "Wenn Sie nur zur Reinigung kommen, zahlen Sie keine Untersuchung. Möchten Sie zusätzlich eine Untersuchung für eine andere Behandlung, kommt die Untersuchungsgebühr (RD$3,000) hinzu.",
+    },
+    faqs: [
+      { q: "Brauche ich vorher eine Untersuchung?", a: "Nein. Wenn Sie nur zur Reinigung kommen, buchen Sie sie direkt und zahlen nur die Reinigung (RD$3,500). Möchten Sie, dass die Ärztin im selben Termin eine andere Behandlung beurteilt, kommt die Untersuchung hinzu.", viz: { kind: "flow", items: [{ t: "Nur Reinigung", s: "RD$3,500" }, { t: "Reinigung + Untersuchung", s: "RD$3,500 + RD$3,000" }] } },
+      { q: "Tut es weh?", a: "Meist nicht. Sie spüren die Vibration des Ultraschalls und, bei viel Zahnstein oder entzündetem Zahnfleisch, etwas Empfindlichkeit, die schnell vergeht." },
+      { q: "Wie oft sollte ich eine Reinigung machen lassen?", a: "Üblich ist alle 6–12 Monate. Mit Implantaten, empfindlichem Zahnfleisch oder viel Zahnstein kann die Ärztin häufigere Reinigungen empfehlen.", viz: { kind: "chips", items: [{ t: "Alle 6–12 Monate" }, { t: "Mit Implantaten öfter" }] } },
+      { q: "Macht die Reinigung die Zähne weißer?", a: "Sie entfernt oberflächliche Verfärbungen (Kaffee, Tee, Tabak), sodass die Zähne sauberer und heller wirken, verändert aber nicht die natürliche Zahnfarbe wie ein Bleaching." },
+      { q: "Brauche ich ein Röntgenbild?", a: "Für die Reinigung nicht. Wenn die Ärztin etwas sieht, das untersucht werden sollte, sagt sie es Ihnen." },
+    ],
+  },
   "lipopapada-perfilamiento-mandibular": {
     summary: "Reduzieren Sie das Fett unter dem Kinn und betonen Sie die Kieferlinie für ein ausgewogeneres Profil.",
     what: "Die Doppelkinn-Fettabsaugung entfernt das angesammelte Fett unter dem Kinn über winzige Schnitte. Sie lässt sich mit der Kieferkonturierung kombinieren, die das Fett entlang des Unterkieferrands behandelt, um den Winkel zwischen Hals und Gesicht deutlicher zu betonen. Ziel ist ein klareres Profil, das natürlich bleibt.",

@@ -105,7 +105,7 @@ export const de: Dict = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Implantate und Oralchirurgie",
-        short: "Zahnimplantate, Weisheitszahnentfernung, Frenektomien, Veränderungen im Mund, Infektionen im Mund sowie Mund-, Kiefer- und Gesichtschirurgie.",
+        short: "Zahnimplantate, Weisheitszahnentfernung, Frenektomien, Veränderungen im Mund, Infektionen im Mund, professionelle Zahnreinigung sowie Mund-, Kiefer- und Gesichtschirurgie.",
         intro: "Wir ersetzen fehlende Zähne und behandeln Probleme in Mund und Kiefer mit präzisen chirurgischen Techniken, immer nach einer vollständigen Untersuchung Ihres Falls.",
         procedures: [
           { name: "Zahnimplantate", desc: "Künstliche Zahnwurzeln im Knochen, die Kronen oder festsitzenden Zahnersatz tragen, mit einem stabilen und natürlichen Ergebnis." },
@@ -115,6 +115,7 @@ export const de: Dict = {
           { name: "Zungenbändchen-Entfernung", desc: "Lösen des Zungenbändchens, wenn es zu kurz ist und die Bewegung der Zunge einschränkt." },
           { name: "Veränderungen im Mund", desc: "Knoten, Flecken oder wunde Stellen an Zahnfleisch, Gaumen, Zunge oder Lippen: Untersuchung und Biopsie.", kw: "knoten beule schwellung wunde stelle aphthe geschwür fleck zahnfleisch gaumen zunge lippe wange verletzung biopsie zyste" },
           { name: "Infektionen im Mund", desc: "Infektionen im Mund und Komplikationen nach einer Zahnentfernung: anhaltende Schmerzen, Schwellung, Eiter oder schlechter Geschmack.", kw: "infektion abszess eiter schwellung geschwollen entzündung alveolitis trockene alveole schmerzen nach zahnentfernung gezogener zahn weisheitszahn schlechter geschmack mundgeruch antibiotikum" },
+          { name: "Professionelle Zahnreinigung", desc: "Entfernt Zahnstein und Beläge, poliert die Zähne und sorgt für gesünderes Zahnfleisch. Wenn Sie nur zur Reinigung kommen, zahlen Sie keine Untersuchung.", kw: "zahnreinigung reinigung prophylaxe zahnstein belag plaque mundgeruch zahnfleischbluten politur verfärbungen kaffee" },
         ],
       },
       {
@@ -540,7 +541,7 @@ export const de: Dict = {
     },
     services: [
       { id: "implantes", name: "Zahnimplantate" },
-      { id: "cirugia-oral", name: "Oralchirurgie und Weisheitszähne" },
+      { id: "cirugia-oral", name: "Oralchirurgie, Weisheitszähne und Zahnreinigung" },
       { id: "estetica-facial", name: "Ästhetische Gesichtschirurgie" },
       { id: "medicina-estetica", name: "Ästhetische Medizin (Botox, Filler, PRP)" },
       { id: "reconstructiva", name: "Rekonstruktive Chirurgie" },
@@ -575,6 +576,7 @@ export const de: Dict = {
     nudgeText: "An diesem Tag gibt es keine üblichen Zeiten, aber Sie können ihn anfragen. Wir bestätigen, ob die Ärztin Zeit hat.",
     nudgeToday: "Heute sind keine üblichen Zeiten mehr frei, aber Sie können eine Zeit am Nachmittag anfragen. Wir bestätigen, ob die Ärztin Zeit hat.",
     nudgeBtn: "Diesen Tag anfragen",
+    cleanOnly: "Nur Zahnreinigung: direkt buchbar, ohne Untersuchung. Sie zahlen nur die Reinigung (RD$3,500).",
     fromPlan: "Empfohlener Plan",
     planNotes: "Ich interessiere mich für den Plan „{plan}“.",
     birth: "Geburtsdatum",

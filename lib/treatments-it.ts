@@ -378,6 +378,63 @@ export const itTreatments: Record<string, TreatmentDetail> = {
       { q: "Quando è un'urgenza?", a: "In caso di febbre alta, gonfiore che cresce in fretta o si estende al viso o al collo, difficoltà a deglutire o ad aprire la bocca, o difficoltà a respirare. In questi casi si faccia visitare subito.", viz: { kind: "chips", items: [{ t: "Febbre alta" }, { t: "Gonfiore che cresce" }, { t: "Difficoltà a deglutire" }, { t: "Difficoltà a respirare" }] } },
     ],
   },
+  "limpieza-dental": {
+    summary: "Elimini tartaro e placca ed esca con i denti lucidati e le gengive più sane, in una sola visita.",
+    what: "La pulizia dentale (igiene professionale) elimina la placca e il tartaro che si accumulano sui denti e sotto il bordo della gengiva, dove lo spazzolino non arriva. Si esegue con un apparecchio a ultrasuoni e strumenti sottili e, alla fine, i denti vengono lucidati. Aiuta a prevenire infiammazione e sanguinamento delle gengive, alito cattivo e carie, ed è particolarmente importante se ha impianti. Se viene solo per la pulizia, non serve una visita prima: paga solo la pulizia.",
+    art: {
+      labels: [
+        { t: "Ultrasuoni", s: "staccano il tartaro" },
+        { t: "Lucidatura", s: "denti lisci" },
+        { t: "Tartaro", s: "al bordo della gengiva" },
+        { t: "Gengiva", s: "meno infiammata" },
+      ],
+      caption: "Gli ultrasuoni staccano il tartaro, i denti vengono lucidati e la gengiva si sgonfia.",
+    },
+    facts: [
+      { i: "tag", t: "RD$3,500", s: "Senza costo della visita" },
+      { i: "home", t: "In giornata", s: "Prenotabile per oggi" },
+      { i: "time", t: "Una sola visita", s: "Seduta breve" },
+      { i: "follow", t: "Ogni 6–12 mesi", s: "Secondo la dottoressa" },
+    ],
+    forWho: [
+      "Tartaro o macchie sui denti (caffè, tè, tabacco).",
+      "Gengive che sanguinano con lo spazzolino o sono infiammate.",
+      "Alito cattivo che non migliora.",
+      "Pazienti con impianti, corone o ponti, per mantenerli.",
+      "La Sua pulizia di routine, ogni 6–12 mesi.",
+    ],
+    steps: [
+      { t: "Controllo", d: "La dottoressa controlla denti e gengive prima di iniziare." },
+      { t: "Ultrasuoni", d: "Si rimuove il tartaro dai denti e da sotto il bordo della gengiva." },
+      { t: "Lucidatura", d: "I denti vengono lucidati per togliere le macchie superficiali e lasciare la superficie liscia." },
+      { t: "Consigli", d: "Le diamo consigli su spazzolino e filo interdentale e Le diciamo quando tornare." },
+    ],
+    recovery: "Può tornare subito alla Sua routine. Un po' di sensibilità o un leggero sanguinamento della gengiva quel giorno sono normali, soprattutto se c'era molto tartaro. Eviti caffè, tè o vino rosso per qualche ora per mantenere la lucidatura.",
+    care: {
+      expect: [
+        { ic: "shield", t: "Durante la pulizia", s: "Si sente la vibrazione e un po' di sensibilità; non deve fare male." },
+        { ic: "leaf", t: "Quel giorno", s: "Un po' di sensibilità o un leggero sanguinamento, che passano presto." },
+        { ic: "crown", t: "Dopo", s: "Denti lisci e gengive più sane." },
+      ],
+      items: [
+        { ic: "brush", t: "Spazzolino e filo", s: "Tutti i giorni" },
+        { ic: "bowl", t: "Eviti di macchiare", s: "Caffè, tè o vino, per qualche ora" },
+        { ic: "pill", t: "Sensibilità", s: "Dentifricio per denti sensibili, se serve" },
+        { ic: "calendar", t: "Prossima pulizia", s: "Tra 6–12 mesi" },
+      ],
+    },
+    price: {
+      lines: [{ label: "Pulizia dentale", value: "RD$3,500" }],
+      note: "Se viene solo per la pulizia, non paga la visita. Se desidera anche una visita per un altro trattamento, si aggiunge il costo della visita (RD$3,000).",
+    },
+    faqs: [
+      { q: "Serve una visita prima?", a: "No. Se viene solo per la pulizia, la prenota direttamente e paga solo la pulizia (RD$3,500). Se desidera anche che la dottoressa valuti un altro trattamento nella stessa visita, si aggiunge la visita.", viz: { kind: "flow", items: [{ t: "Solo pulizia", s: "RD$3,500" }, { t: "Pulizia + visita", s: "RD$3,500 + RD$3,000" }] } },
+      { q: "Fa male?", a: "Di solito no. Si sente la vibrazione degli ultrasuoni e, se c'è molto tartaro o la gengiva è infiammata, un po' di sensibilità che passa presto." },
+      { q: "Ogni quanto fare la pulizia?", a: "Di solito ogni 6–12 mesi. Se ha impianti, gengive delicate o accumula molto tartaro, la dottoressa può consigliarLe di farla più spesso.", viz: { kind: "chips", items: [{ t: "Ogni 6–12 mesi" }, { t: "Più spesso con impianti" }] } },
+      { q: "La pulizia sbianca i denti?", a: "Toglie le macchie superficiali (caffè, tè, tabacco) e i denti appaiono più puliti e luminosi, ma non cambia il colore naturale del dente come uno sbiancamento." },
+      { q: "Serve una radiografia?", a: "Non per la pulizia. Se la dottoressa nota qualcosa da approfondire, glielo dirà." },
+    ],
+  },
   "lipopapada-perfilamiento-mandibular": {
     summary: "Riduca il grasso sotto il mento e disegni la linea della mandibola per un profilo più equilibrato.",
     what: "La liposuzione del doppio mento rimuove il grasso accumulato sotto il mento attraverso incisioni piccolissime. Si può combinare con la definizione mandibolare, che tratta il grasso lungo il bordo della mandibola per marcare meglio l'angolo tra collo e viso. L'obiettivo è un profilo più netto che resti naturale.",

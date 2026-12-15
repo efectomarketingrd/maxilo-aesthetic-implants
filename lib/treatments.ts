@@ -1217,6 +1217,183 @@ const base: Omit<Treatment, "it" | "de">[] = [
     },
   },
   {
+    service: "implantes-cirugia-oral",
+    index: 7,
+    slug: "limpieza-dental",
+    booking: { s: "cirugia-oral", withOption: true },
+    es: {
+      summary: "Elimine el sarro y la placa, y salga con los dientes pulidos y la encía más sana, en una sola visita.",
+      what: "La limpieza dental (profilaxis) elimina la placa y el sarro que se acumulan en los dientes y debajo del borde de la encía, donde el cepillo no llega. Se hace con un aparato de ultrasonido e instrumentos finos y, al final, se pulen los dientes. Ayuda a prevenir la inflamación y el sangrado de las encías, el mal aliento y las caries, y es especialmente importante si tiene implantes. Si solo viene a la limpieza, no necesita consulta previa: paga solo la limpieza.",
+      art: {
+        labels: [
+          { t: "Ultrasonido", s: "desprende el sarro" },
+          { t: "Pulido", s: "dientes lisos" },
+          { t: "Sarro", s: "en el borde de la encía" },
+          { t: "Encía", s: "se desinflama" },
+        ],
+        caption: "El ultrasonido desprende el sarro, se pulen los dientes y la encía se desinflama.",
+      },
+      facts: [
+        { i: "tag", t: "RD$3,500", s: "Sin costo de consulta" },
+        { i: "home", t: "El mismo día", s: "Puede agendar para hoy" },
+        { i: "time", t: "Una sola visita", s: "Sesión breve" },
+        { i: "follow", t: "Cada 6 a 12 meses", s: "Según le indique la doctora" },
+      ],
+      forWho: [
+        "Sarro o manchas en los dientes (café, té, tabaco).",
+        "Encías que sangran al cepillarse o están inflamadas.",
+        "Mal aliento que no mejora.",
+        "Pacientes con implantes, coronas o puentes, para cuidarlos.",
+        "Su limpieza de rutina, cada 6 a 12 meses.",
+      ],
+      steps: [
+        { t: "Revisión", d: "La doctora revisa sus dientes y encías antes de empezar." },
+        { t: "Ultrasonido", d: "Se desprende el sarro de los dientes y de debajo del borde de la encía." },
+        { t: "Pulido", d: "Se pulen los dientes para quitar las manchas superficiales y dejar la superficie lisa." },
+        { t: "Recomendaciones", d: "Le damos consejos de cepillado e hilo dental y le indicamos cuándo volver." },
+      ],
+      recovery: "Puede volver a su rutina de inmediato. Es normal algo de sensibilidad o un leve sangrado de la encía ese día, sobre todo si había mucho sarro. Evite café, té o vino tinto unas horas para conservar el pulido.",
+      care: {
+        expect: [
+          { ic: "shield", t: "Durante la limpieza", s: "Se siente la vibración y algo de sensibilidad; no debe doler." },
+          { ic: "leaf", t: "Ese día", s: "Algo de sensibilidad o un leve sangrado, que pasan pronto." },
+          { ic: "crown", t: "Después", s: "Dientes lisos y encías más sanas." },
+        ],
+        items: [
+          { ic: "brush", t: "Cepillado e hilo", s: "Todos los días" },
+          { ic: "bowl", t: "Evite manchar", s: "Café, té o vino, unas horas" },
+          { ic: "pill", t: "Sensibilidad", s: "Pasta para dientes sensibles, si hace falta" },
+          { ic: "calendar", t: "Próxima limpieza", s: "En 6 a 12 meses" },
+        ],
+      },
+      price: {
+        lines: [{ label: "Limpieza dental", value: "RD$3,500" }],
+        note: "Si solo viene a la limpieza, no paga consulta. Si además quiere una consulta para otro tratamiento, se suma el costo de la consulta (RD$3,000).",
+      },
+      faqs: [
+        { q: "¿Necesito una consulta antes?", a: "No. Si solo viene a la limpieza, la agenda directamente y paga solo la limpieza (RD$3,500). Si además quiere que la doctora valore otro tratamiento en la misma visita, se suma la consulta.", viz: { kind: "flow", items: [{ t: "Solo limpieza", s: "RD$3,500" }, { t: "Limpieza + consulta", s: "RD$3,500 + RD$3,000" }] } },
+        { q: "¿Duele?", a: "No suele doler. Se siente la vibración del ultrasonido y, si hay mucho sarro o la encía está inflamada, algo de sensibilidad que pasa pronto." },
+        { q: "¿Cada cuánto debo hacerme una limpieza?", a: "Lo habitual es cada 6 a 12 meses. Si tiene implantes, encías delicadas o se le acumula mucho sarro, la doctora puede indicarle hacerla más seguido.", viz: { kind: "chips", items: [{ t: "Cada 6 a 12 meses" }, { t: "Más seguido con implantes" }] } },
+        { q: "¿La limpieza blanquea los dientes?", a: "Quita las manchas superficiales (café, té, tabaco) y los dientes se ven más limpios y brillantes, pero no cambia el color natural del diente como lo hace un blanqueamiento." },
+        { q: "¿Necesito radiografía?", a: "No para la limpieza. Si la doctora ve algo que deba estudiarse, se lo indicará." },
+      ],
+    },
+    en: {
+      summary: "Remove tartar and plaque and leave with polished teeth and healthier gums, in a single visit.",
+      what: "A dental cleaning (prophylaxis) removes the plaque and tartar that build up on the teeth and below the gum line, where a toothbrush can't reach. It is done with an ultrasonic scaler and fine instruments, and the teeth are polished at the end. It helps prevent gum inflammation and bleeding, bad breath and cavities, and it is especially important if you have implants. If you only come for the cleaning, you don't need a prior consultation: you pay only for the cleaning.",
+      art: {
+        labels: [
+          { t: "Ultrasound", s: "loosens the tartar" },
+          { t: "Polishing", s: "smooth teeth" },
+          { t: "Tartar", s: "at the gum line" },
+          { t: "Gum", s: "less inflamed" },
+        ],
+        caption: "The ultrasonic tip loosens the tartar, the teeth are polished and the gums calm down.",
+      },
+      facts: [
+        { i: "tag", t: "RD$3,500", s: "No consultation fee" },
+        { i: "home", t: "Same day", s: "You can book for today" },
+        { i: "time", t: "One visit", s: "A short session" },
+        { i: "follow", t: "Every 6 to 12 months", s: "As the doctor advises" },
+      ],
+      forWho: [
+        "Tartar or stains on the teeth (coffee, tea, tobacco).",
+        "Gums that bleed when brushing or are inflamed.",
+        "Bad breath that doesn't improve.",
+        "Patients with implants, crowns or bridges, to look after them.",
+        "Your routine cleaning, every 6 to 12 months.",
+      ],
+      steps: [
+        { t: "Check-up", d: "The doctor checks your teeth and gums before starting." },
+        { t: "Ultrasonic scaling", d: "Tartar is removed from the teeth and from below the gum line." },
+        { t: "Polishing", d: "The teeth are polished to remove surface stains and leave them smooth." },
+        { t: "Advice", d: "We give you brushing and flossing tips and tell you when to come back." },
+      ],
+      recovery: "You can go back to your routine right away. Some sensitivity or slight gum bleeding that day is normal, especially if there was a lot of tartar. Avoid coffee, tea or red wine for a few hours to keep the polish.",
+      care: {
+        expect: [
+          { ic: "shield", t: "During the cleaning", s: "You feel the vibration and some sensitivity; it shouldn't hurt." },
+          { ic: "leaf", t: "That day", s: "Some sensitivity or slight bleeding, which pass quickly." },
+          { ic: "crown", t: "Afterwards", s: "Smooth teeth and healthier gums." },
+        ],
+        items: [
+          { ic: "brush", t: "Brush and floss", s: "Every day" },
+          { ic: "bowl", t: "Avoid staining", s: "Coffee, tea or wine, for a few hours" },
+          { ic: "pill", t: "Sensitivity", s: "Toothpaste for sensitive teeth, if needed" },
+          { ic: "calendar", t: "Next cleaning", s: "In 6 to 12 months" },
+        ],
+      },
+      price: {
+        lines: [{ label: "Dental cleaning", value: "RD$3,500" }],
+        note: "If you only come for the cleaning, there is no consultation fee. If you also want a consultation for another treatment, the consultation fee (RD$3,000) is added.",
+      },
+      faqs: [
+        { q: "Do I need a consultation first?", a: "No. If you only come for the cleaning, you book it directly and pay only for the cleaning (RD$3,500). If you also want the doctor to assess another treatment at the same visit, the consultation is added.", viz: { kind: "flow", items: [{ t: "Cleaning only", s: "RD$3,500" }, { t: "Cleaning + consultation", s: "RD$3,500 + RD$3,000" }] } },
+        { q: "Does it hurt?", a: "It usually doesn't hurt. You feel the vibration of the ultrasonic scaler and, if there is a lot of tartar or the gums are inflamed, some sensitivity that passes quickly." },
+        { q: "How often should I have a cleaning?", a: "Usually every 6 to 12 months. If you have implants, delicate gums or build up a lot of tartar, the doctor may recommend more frequent cleanings.", viz: { kind: "chips", items: [{ t: "Every 6 to 12 months" }, { t: "More often with implants" }] } },
+        { q: "Does a cleaning whiten the teeth?", a: "It removes surface stains (coffee, tea, tobacco), so the teeth look cleaner and brighter, but it doesn't change the natural colour of the tooth the way whitening does." },
+        { q: "Do I need an X-ray?", a: "Not for the cleaning. If the doctor sees something that needs to be checked, she will let you know." },
+      ],
+    },
+    fr: {
+      summary: "Éliminez le tartre et la plaque, et repartez avec des dents polies et des gencives plus saines, en une seule visite.",
+      what: "Le nettoyage dentaire (détartrage) élimine la plaque et le tartre qui s'accumulent sur les dents et sous le bord de la gencive, là où la brosse n'arrive pas. Il se fait avec un appareil à ultrasons et des instruments fins, puis les dents sont polies. Il aide à prévenir l'inflammation et le saignement des gencives, la mauvaise haleine et les caries, et il est particulièrement important si vous avez des implants. Si vous venez seulement pour le nettoyage, pas besoin de consultation préalable : vous ne payez que le nettoyage.",
+      art: {
+        labels: [
+          { t: "Ultrasons", s: "décollent le tartre" },
+          { t: "Polissage", s: "dents lisses" },
+          { t: "Tartre", s: "au bord de la gencive" },
+          { t: "Gencive", s: "moins enflammée" },
+        ],
+        caption: "Les ultrasons décollent le tartre, les dents sont polies et la gencive se dégonfle.",
+      },
+      facts: [
+        { i: "tag", t: "RD$3,500", s: "Sans frais de consultation" },
+        { i: "home", t: "Le jour même", s: "Réservable pour aujourd'hui" },
+        { i: "time", t: "Une seule visite", s: "Une séance courte" },
+        { i: "follow", t: "Tous les 6 à 12 mois", s: "Selon l'avis de la docteure" },
+      ],
+      forWho: [
+        "Du tartre ou des taches sur les dents (café, thé, tabac).",
+        "Des gencives qui saignent au brossage ou qui sont enflammées.",
+        "Une mauvaise haleine qui ne s'améliore pas.",
+        "Les patients avec implants, couronnes ou bridges, pour les entretenir.",
+        "Votre nettoyage de routine, tous les 6 à 12 mois.",
+      ],
+      steps: [
+        { t: "Contrôle", d: "La docteure examine vos dents et vos gencives avant de commencer." },
+        { t: "Ultrasons", d: "Le tartre est retiré des dents et sous le bord de la gencive." },
+        { t: "Polissage", d: "Les dents sont polies pour enlever les taches superficielles et laisser une surface lisse." },
+        { t: "Conseils", d: "Nous vous donnons des conseils de brossage et de fil dentaire et vous indiquons quand revenir." },
+      ],
+      recovery: "Vous pouvez reprendre vos activités tout de suite. Un peu de sensibilité ou un léger saignement de la gencive ce jour-là sont normaux, surtout s'il y avait beaucoup de tartre. Évitez café, thé ou vin rouge quelques heures pour garder le polissage.",
+      care: {
+        expect: [
+          { ic: "shield", t: "Pendant le nettoyage", s: "On sent la vibration et un peu de sensibilité ; cela ne doit pas faire mal." },
+          { ic: "leaf", t: "Ce jour-là", s: "Un peu de sensibilité ou un léger saignement, qui passent vite." },
+          { ic: "crown", t: "Ensuite", s: "Des dents lisses et des gencives plus saines." },
+        ],
+        items: [
+          { ic: "brush", t: "Brosse et fil", s: "Tous les jours" },
+          { ic: "bowl", t: "Évitez de tacher", s: "Café, thé ou vin, quelques heures" },
+          { ic: "pill", t: "Sensibilité", s: "Dentifrice pour dents sensibles, si besoin" },
+          { ic: "calendar", t: "Prochain nettoyage", s: "Dans 6 à 12 mois" },
+        ],
+      },
+      price: {
+        lines: [{ label: "Nettoyage dentaire", value: "RD$3,500" }],
+        note: "Si vous venez seulement pour le nettoyage, vous ne payez pas de consultation. Si vous souhaitez aussi une consultation pour un autre soin, le prix de la consultation (RD$3,000) s'ajoute.",
+      },
+      faqs: [
+        { q: "Faut-il une consultation avant ?", a: "Non. Si vous venez seulement pour le nettoyage, vous le réservez directement et ne payez que le nettoyage (RD$3,500). Si vous souhaitez aussi que la docteure évalue un autre soin lors de la même visite, la consultation s'ajoute.", viz: { kind: "flow", items: [{ t: "Nettoyage seul", s: "RD$3,500" }, { t: "Nettoyage + consultation", s: "RD$3,500 + RD$3,000" }] } },
+        { q: "Est-ce douloureux ?", a: "En général non. On sent la vibration des ultrasons et, s'il y a beaucoup de tartre ou si la gencive est enflammée, un peu de sensibilité qui passe vite." },
+        { q: "À quelle fréquence faire un nettoyage ?", a: "En général tous les 6 à 12 mois. Si vous avez des implants, des gencives fragiles ou beaucoup de tartre, la docteure peut vous conseiller de le faire plus souvent.", viz: { kind: "chips", items: [{ t: "Tous les 6 à 12 mois" }, { t: "Plus souvent avec des implants" }] } },
+        { q: "Le nettoyage blanchit-il les dents ?", a: "Il enlève les taches superficielles (café, thé, tabac) et les dents paraissent plus propres et plus brillantes, mais il ne change pas la couleur naturelle de la dent comme un blanchiment." },
+        { q: "Faut-il une radiographie ?", a: "Pas pour le nettoyage. Si la docteure voit quelque chose à examiner, elle vous le dira." },
+      ],
+    },
+  },
+  {
     service: "cirugia-estetica-facial",
     index: 0,
     slug: "lipopapada-perfilamiento-mandibular",

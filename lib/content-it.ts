@@ -105,7 +105,7 @@ export const it: Dict = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Impianti e chirurgia orale",
-        short: "Impianti dentali, estrazione dei denti del giudizio, frenulectomie, lesioni della bocca, infezioni orali e chirurgia orale e maxillo-facciale.",
+        short: "Impianti dentali, estrazione dei denti del giudizio, frenulectomie, lesioni della bocca, infezioni orali, pulizia dentale e chirurgia orale e maxillo-facciale.",
         intro: "Sostituiamo i denti mancanti e trattiamo i problemi della bocca e delle mascelle con tecniche chirurgiche precise, sempre dopo una valutazione completa del Suo caso.",
         procedures: [
           { name: "Impianti dentali", desc: "Radici artificiali inserite nell'osso per sostenere corone o protesi fisse, con un risultato stabile e naturale." },
@@ -115,6 +115,7 @@ export const it: Dict = {
           { name: "Frenulectomia linguale", desc: "Liberazione del frenulo della lingua quando è corto e ne limita i movimenti." },
           { name: "Lesioni della bocca", desc: "Noduli, macchie o piaghe su gengiva, palato, lingua o labbra: valutazione e biopsia.", kw: "nodulo bozzo gonfiore piaga afta ulcera macchia gengiva palato lingua labbro guancia ferita biopsia cisti" },
           { name: "Infezioni orali", desc: "Infezioni della bocca e complicanze dopo un'estrazione: dolore che non passa, gonfiore, pus o cattivo sapore.", kw: "infezione ascesso pus gonfiore gonfio infiammazione alveolite dolore dopo estrazione dente tolto dente del giudizio cattivo sapore cattivo odore antibiotico" },
+          { name: "Pulizia dentale", desc: "Elimina tartaro e placca e lascia i denti lucidati e le gengive più sane. Se viene solo per la pulizia, non paga la visita.", kw: "pulizia igiene detartrasi ablazione tartaro placca alito cattivo gengive sanguinanti lucidatura macchie caffè" },
         ],
       },
       {
@@ -540,7 +541,7 @@ export const it: Dict = {
     },
     services: [
       { id: "implantes", name: "Impianti dentali" },
-      { id: "cirugia-oral", name: "Chirurgia orale e denti del giudizio" },
+      { id: "cirugia-oral", name: "Chirurgia orale, denti del giudizio e pulizia dentale" },
       { id: "estetica-facial", name: "Chirurgia estetica del viso" },
       { id: "medicina-estetica", name: "Medicina estetica (Botox, filler, PRP)" },
       { id: "reconstructiva", name: "Chirurgia ricostruttiva" },
@@ -575,6 +576,7 @@ export const it: Dict = {
     nudgeText: "Quel giorno non c'è l'orario abituale, ma può richiederlo. Le confermiamo se la dottoressa ha posto.",
     nudgeToday: "Oggi non restano orari abituali, ma può richiederne uno nel pomeriggio. Le confermiamo se la dottoressa ha posto.",
     nudgeBtn: "Richiedi questo giorno",
+    cleanOnly: "Solo pulizia dentale: si prenota direttamente, senza visita. Paga solo la pulizia (RD$3,500).",
     fromPlan: "Piano consigliato",
     planNotes: "Mi interessa il piano «{plan}».",
     birth: "Data di nascita",

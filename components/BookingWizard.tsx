@@ -126,7 +126,12 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
   }, []);
   const [type, setType] = useState<SlotType>("consulta");
   const [mode, setMode] = useState<"presencial" | "online">("presencial");
-  const effMode = type === "procedimiento" ? "presencial" : mode;
+  // Limpieza dental (15 dic 2026): si es lo único que se agenda, no se cobra consulta (solo RD$3,500), es presencial,
+  // se puede hacer el mismo día y no pide radiografía. Con otro servicio: consulta + limpieza.
+  const cleanOpt = t.services.items.find((x) => x.slug === "implantes-cirugia-oral")?.procedures[7]?.name ?? "";
+  const hasClean = service === "cirugia-oral" && !!cleanOpt && subs.includes(cleanOpt);
+  const onlyClean = hasClean && subs.every((x) => x === cleanOpt);
+  const effMode = type === "procedimiento" || onlyClean ? "presencial" : mode;
   // Lugar: centro principal (agenda propia) u otro centro (por cita: se elige el día y se confirma la hora)
   const [place, setPlace] = useState<string>("maxilo");
   const ext = effMode === "presencial" && place !== "maxilo";
@@ -144,6 +149,9 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
   const [mkt, setMkt] = useState(false);
   // Código de la solicitud: une la fila de la hoja del centro con la ficha «Antes de su consulta» de «Mi cita»
   const [reqId] = useState(() => Math.random().toString(36).slice(2, 10));
+  useEffect(() => {
+    if (onlyClean && type !== "consulta") setType("consulta");
+  }, [onlyClean, type]);
   // Plan recomendado elegido en /planes/recomendados (?plan=id)
   const [planId, setPlanId] = useState<string | null>(null);
   const planName = planId ? (t.plan.rec.plans.find((p) => p.id === planId)?.name ?? "") : "";
@@ -279,7 +287,8 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
     (service === "estetica-facial" && subs.some((x) => x === lobuleOpt || x === wartOpt)) ||
     (service === "cirugia-oral" && subs.some((x) => x === molarOpt || x === b.frenChip || x === b.infectChip)); // cordales, frenillos y procesos infecciosos: confirmados por la doctora
   // en cirugía oral, si solo se eligen frenillos no se pide radiografía
-  const onlyFren = service === "cirugia-oral" && subs.length > 0 && subs.every((x) => x === b.frenChip);
+  // (frenillos y limpieza dental tampoco: son tejidos blandos / limpieza)
+  const onlyFren = service === "cirugia-oral" && subs.length > 0 && subs.every((x) => x === b.frenChip || x === cleanOpt);
   const xray = ["implantes", "cirugia-oral", "reconstructiva", "paquete"].includes(service ?? "") && !onlyFren;
   // implantes, cordales y lesiones de la boca: radiografía panorámica (indicación de la doctora)
   const pano = ["implantes", "cirugia-oral", "paquete"].includes(service ?? "") && !onlyFren;
@@ -403,7 +412,8 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
 
   // Costo estimado
   const isProc = type === "procedimiento";
-  const base = isProc ? 0 : agenda.prices[effMode];
+  const base = isProc || onlyClean ? 0 : agenda.prices[effMode];
+  const cleanAmt = hasClean ? agenda.cleanPrice : 0;
   // Tratamientos con precio conocido
   const molarN = needMolars && molars && molars !== "?" ? Number(molars) : 0;
   const molarUnit = molarN === 4 ? agenda.molarPriceAll4 : molarN >= 2 ? agenda.molarPrice23 : agenda.molarPrice;
@@ -411,7 +421,7 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
   const wartN = needWarts && warts && warts !== "?" ? Number(warts) : 0;
   const botoxOpt = procs("medicina-estetica")[0] ?? "";
   const hasBotox = service === "medicina-estetica" && subs.includes(botoxOpt);
-  const priced: { label: string; detail: string; amount: number }[] = [
+  const priced: { label: string; detail: string; amount: number; sum?: boolean }[] = [
     ...(molarN ? [{ label: b.cost.molars, detail: `${molarN} × ${rd(molarUnit)}`, amount: molarN * molarUnit }] : []),
     ...(hasBotox ? [{ label: botoxOpt, detail: b.cost.botoxIncl, amount: agenda.botoxPrice }] : []),
     ...(needAreas && areas.length ? [{ label: fillerOpt, detail: `${areas.length} × ${rd(areas.length > 1 ? agenda.fillerPriceMulti : agenda.fillerPrice)} · ${areas.join(", ")}`, amount: areas.length * (areas.length > 1 ? agenda.fillerPriceMulti : agenda.fillerPrice) }] : []),
@@ -421,6 +431,7 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
     ...(earN ? [{ label: lobuleOpt, detail: `${earN} × ${rd(agenda.lobulePrice)}`, amount: earN * agenda.lobulePrice }] : []),
     ...(frenN ? [{ label: frenLabOpt, detail: `${frenN} × ${rd(agenda.frenLabPrice)} · ${fren.filter((x) => x !== b.frenOpts[2]).join(", ")}`, amount: frenN * agenda.frenLabPrice }] : []),
     ...(hasFrenLing ? [{ label: frenLingOpt, detail: "", amount: agenda.frenLingPrice }] : []),
+    ...(hasClean ? [{ label: cleanOpt, detail: "", amount: agenda.cleanPrice, sum: true }] : []),
     ...(wartN ? [{ label: wartOpt, detail: `${wartN} × ${rd(agenda.wartPrice)}`, amount: wartN * agenda.wartPrice }] : []),
     ...(needPrp && prpPlan ? [{ label: prpOpt, detail: prpPlan.sessions > 1 ? `${prpText} · ${b.cost.prpPaid}` : prpText, amount: prpPlan.price }] : []),
   ];
@@ -433,10 +444,12 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
     (inMed && (x === prpFacialOpt || x === liftOpt || x === bioOpt)) ||
     (x === lobuleOpt && earN > 0) ||
     (x === b.frenChip && frenKnown) ||
+    (x === cleanOpt && hasClean) ||
     (x === wartOpt && wartN > 0);
   const unpriced = subs.some((x) => x !== b.unsure && !isPriced(x)) || subs.includes(b.unsure);
   const procTbd = isProc && (!priced.length || unpriced);
-  const total = isProc ? pricedSum : base;
+  // en consulta, la limpieza se suma (se hace en la misma visita); lo demás es solo referencia
+  const total = isProc ? pricedSum : base + cleanAmt;
   const money = (n: number) => `${rd(n)} (≈ ${usd(n)})`;
   const costLine = isProc
     ? priced.length
@@ -449,7 +462,7 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
   const depositBase = pricedSum - planFull;
   // Consulta en otros centros: anticipo del 50% para confirmar (el resto, el día de la cita)
   const extDeposit = ext && !isProc;
-  const deposit = isProc && depositBase > 0 ? Math.ceil((depositBase * agenda.procDeposit) / 100) : extDeposit ? Math.ceil(base / 2) : 0;
+  const deposit = isProc && depositBase > 0 ? Math.ceil((depositBase * agenda.procDeposit) / 100) : extDeposit ? Math.ceil((base + cleanAmt) / 2) : 0;
   const showDeposit = (isProc && (deposit > 0 || procTbd)) || extDeposit;
   const valid = okStep[0] && okStep[1] && okStep[2];
 
@@ -520,7 +533,7 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
       planFull ? `${mb.cost.msgPlanFull} (${money(planFull)})` : "",
       showDeposit && !extDeposit ? `${mb.cost.msgDeposit}: ${deposit ? money(deposit) : mb.cost.depositTbd}` : "",
       extDeposit ? `${mb.cost.msgDepositExt}: ${money(deposit)} — ${mb.cost.msgPending}` : "",
-      extDeposit ? `${mb.cost.msgRest}: ${money(base - deposit)}` : "",
+      extDeposit ? `${mb.cost.msgRest}: ${money(base + cleanAmt - deposit)}` : "",
       ext ? mb.cost.cancel : "",
       myCita ? `${mb.cita.msgLink}: ${myCita}` : "",
       "",
@@ -872,6 +885,12 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
               </div>
 
               <div className="bk2-opts">
+                {onlyClean ? (
+                  <div>
+                    <p className="bk2-label">{b.typeLabel}</p>
+                    <p className="bk2-cleanonly">{b.cleanOnly}</p>
+                  </div>
+                ) : (
                 <div>
                   <p className="bk2-label">{b.typeLabel}</p>
                   <Seg
@@ -886,6 +905,7 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
                   />
                   <p className="bk2-help bk2-help--sm" key={type}>{b.typeHelp[type]}</p>
                 </div>
+                )}
                 <div>
                   <p className="bk2-label">{b.modeLabel}</p>
                   <Seg
@@ -893,11 +913,11 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
                     options={["presencial", "online"] as const}
                     value={effMode}
                     names={b.modes}
-                    locked={type === "procedimiento" ? ["online"] : []}
+                    locked={type === "procedimiento" || onlyClean ? ["online"] : []}
                     onChange={setMode}
                   />
                   <p className="bk2-help bk2-help--sm" key={effMode + type}>
-                    {type === "procedimiento" ? b.modeOnlyPresencial : b.modeHelp[effMode]}
+                    {type === "procedimiento" || onlyClean ? b.modeOnlyPresencial : b.modeHelp[effMode]}
                   </p>
                   {effMode === "presencial" && (
                     <div className="bk2-place bk2-in" role="radiogroup" aria-label={b.placeLabel}>
@@ -943,8 +963,8 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
                     </div>
                   )}
                   <p className="bk2-price" key={`p-${effMode}-${type}`}>
-                    <span>{isProc ? b.cost.proc : b.cost.consult[effMode]}</span>
-                    <strong>{isProc ? b.cost.toConfirm : money(base)}</strong>
+                    <span>{onlyClean ? cleanOpt : isProc ? b.cost.proc : b.cost.consult[effMode]}</span>
+                    <strong>{onlyClean ? money(agenda.cleanPrice) : isProc ? b.cost.toConfirm : money(base)}</strong>
                   </p>
                 </div>
               </div>
@@ -1278,14 +1298,14 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
               <div className="bk2-cost">
                 <p className="bk2-cost__title">{b.cost.title}</p>
                 <ul>
-                  {!isProc && (
+                  {!isProc && !onlyClean && (
                     <li style={{ "--i": 0 } as React.CSSProperties}>
                       <span>{b.cost.consult[effMode]}</span>
                       <strong><Amt n={base} /></strong>
                     </li>
                   )}
                   {priced.map((x, k) => (
-                    <li key={x.label} className={isProc ? "" : "is-ref"} style={{ "--i": 1 + k } as React.CSSProperties}>
+                    <li key={x.label} className={isProc || x.sum ? "" : "is-ref"} style={{ "--i": 1 + k } as React.CSSProperties}>
                       <span>
                         {x.label}
                         <small>{x.detail}</small>
@@ -1300,7 +1320,7 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
                     </li>
                   )}
                 </ul>
-                {!isProc && effMode === "presencial" && sameDay && <p className="bk2-cost__credit">{b.cost.consultCredit}</p>}
+                {!isProc && !onlyClean && effMode === "presencial" && sameDay && <p className="bk2-cost__credit">{b.cost.consultCredit}</p>}
                 <div className="bk2-cost__total">
                   <span>{b.cost.total}</span>
                   {isProc && !priced.length ? (
@@ -1312,7 +1332,7 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
                     </strong>
                   )}
                 </div>
-                {!isProc && priced.length > 0 && <p className="bk2-cost__note">{b.cost.molarsRef}</p>}
+                {!isProc && priced.some((x) => !x.sum) && <p className="bk2-cost__note">{b.cost.molarsRef}</p>}
                 <p className="bk2-cost__note">{procTbd ? `${b.cost.procNote} ${b.cost.note}` : b.cost.note}</p>
                 {planFull > 0 && (
                   <div className="bk2-deposit">
@@ -1332,7 +1352,7 @@ export default function BookingWizard({ t, lang, msgT, procIdx = {} }: { t: Dict
                       </span>
                       <strong>{deposit ? <Amt n={deposit} /> : b.cost.depositTbd}</strong>
                     </div>
-                    <p>{extDeposit ? b.cost.extDepositWhy.replace("{rest}", rd(base - deposit)).replace("{phone}", site.phones[0]) : b.cost.depositWhy}</p>
+                    <p>{extDeposit ? b.cost.extDepositWhy.replace("{rest}", rd(base + cleanAmt - deposit)).replace("{phone}", site.phones[0]) : b.cost.depositWhy}</p>
                     {ext && <p className="bk2-deposit__cancel">{b.cost.cancel}</p>}
                   </div>
                 )}

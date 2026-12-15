@@ -121,7 +121,7 @@ const es = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Implantes y cirugía oral",
-        short: "Implantes dentales, extracción de cordales, frenilectomías, lesiones en la boca, procesos infecciosos y cirugía oral y maxilofacial.",
+        short: "Implantes dentales, extracción de cordales, frenilectomías, lesiones en la boca, procesos infecciosos, limpieza dental y cirugía oral y maxilofacial.",
         intro:
           "Reponemos dientes perdidos y resolvemos problemas de la boca y los maxilares con técnicas quirúrgicas precisas, siempre después de una valoración completa de su caso.",
         procedures: [
@@ -132,6 +132,7 @@ const es = {
           { name: "Frenilectomía lingual", desc: "Liberación del frenillo de la lengua cuando es corto y limita sus movimientos." },
           { name: "Lesiones en la boca", desc: "Bultos, manchas o llagas en la encía, el paladar, la lengua o los labios: valoración y biopsia.", kw: "bulto llaga mancha encia paladar lengua labio mejilla herida biopsia quiste" },
           { name: "Procesos infecciosos", desc: "Infecciones de la boca y complicaciones después de una extracción: dolor que no cede, hinchazón, pus o mal sabor.", kw: "infección infeccion absceso pus hinchazón hinchado inflamado inflamación alveolitis dolor después de extracción me sacaron muela cordal mal sabor mal olor flemón antibiótico" },
+          { name: "Limpieza dental", desc: "Elimina el sarro y la placa y deja los dientes pulidos y la encía más sana. Si solo viene a la limpieza, no paga consulta.", kw: "limpieza profilaxis sarro placa tártaro mal aliento encías sangran sangrado pulido dientes sucios manchas café" },
         ],
       },
       {
@@ -561,7 +562,7 @@ const es = {
     },
     services: [
       { id: "implantes", name: "Implantes dentales" },
-      { id: "cirugia-oral", name: "Cirugía oral y extracción de cordales" },
+      { id: "cirugia-oral", name: "Cirugía oral, cordales y limpieza dental" },
       { id: "estetica-facial", name: "Cirugía estética facial" },
       { id: "medicina-estetica", name: "Medicina estética (bótox, rellenos, PRP)" },
       { id: "reconstructiva", name: "Cirugía reconstructiva" },
@@ -596,6 +597,7 @@ const es = {
     nudgeText: "Ese día no hay horario habitual, pero puede pedirlo. Le confirmamos si la doctora tiene espacio.",
     nudgeToday: "Hoy ya no quedan horas en el horario habitual, pero puede pedir una por la tarde. Le confirmamos si la doctora tiene espacio.",
     nudgeBtn: "Pedir este día",
+    cleanOnly: "Solo limpieza dental: se agenda directamente, sin consulta. Paga solo la limpieza (RD$3,500).",
     fromPlan: "Plan recomendado",
     planNotes: "Me interesa el plan «{plan}».",
     birth: "Fecha de nacimiento",
@@ -1135,7 +1137,7 @@ const en: Dict = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Implants & oral surgery",
-        short: "Dental implants, wisdom tooth extraction, frenectomies, mouth lesions, oral infections and oral & maxillofacial surgery.",
+        short: "Dental implants, wisdom tooth extraction, frenectomies, mouth lesions, oral infections, dental cleaning and oral & maxillofacial surgery.",
         intro: "We replace missing teeth and treat problems of the mouth and jaws with precise surgical techniques, always after a complete assessment of your case.",
         procedures: [
           { name: "Dental implants", desc: "Artificial roots placed in the bone to support crowns or fixed prostheses, for a stable, natural result." },
@@ -1145,6 +1147,7 @@ const en: Dict = {
           { name: "Tongue frenectomy", desc: "Release of the tongue frenulum when it is short and limits movement." },
           { name: "Mouth lesions", desc: "Lumps, patches or sores on the gums, palate, tongue or lips: assessment and biopsy.", kw: "lump bump sore ulcer patch spot gum palate tongue lip cheek wound biopsy cyst" },
           { name: "Oral infections", desc: "Mouth infections and complications after an extraction: pain that won't settle, swelling, pus or a bad taste.", kw: "infection abscess pus swelling swollen inflamed dry socket pain after extraction tooth pulled wisdom tooth bad taste bad smell antibiotics" },
+          { name: "Dental cleaning", desc: "Removes tartar and plaque and leaves the teeth polished and the gums healthier. If you only come for the cleaning, there is no consultation fee.", kw: "cleaning prophylaxis tartar plaque calculus bad breath bleeding gums polish stains coffee" },
         ],
       },
       {
@@ -1569,7 +1572,7 @@ const en: Dict = {
     },
     services: [
       { id: "implantes", name: "Dental implants" },
-      { id: "cirugia-oral", name: "Oral surgery & wisdom teeth" },
+      { id: "cirugia-oral", name: "Oral surgery, wisdom teeth & dental cleaning" },
       { id: "estetica-facial", name: "Facial aesthetic surgery" },
       { id: "medicina-estetica", name: "Aesthetic medicine (Botox, fillers, PRP)" },
       { id: "reconstructiva", name: "Reconstructive surgery" },
@@ -1604,6 +1607,7 @@ const en: Dict = {
     nudgeText: "There are no regular hours that day, but you can request it. We will confirm if the doctor has room.",
     nudgeToday: "There are no regular hours left today, but you can request one this afternoon. We will confirm if the doctor has room.",
     nudgeBtn: "Request this day",
+    cleanOnly: "Dental cleaning only: booked directly, with no consultation. You pay only for the cleaning (RD$3,500).",
     fromPlan: "Recommended plan",
     planNotes: "I'm interested in the “{plan}” plan.",
     birth: "Date of birth",
@@ -2141,7 +2145,7 @@ const fr: Dict = {
         slug: "implantes-cirugia-oral",
         icon: "tooth",
         title: "Implants et chirurgie buccale",
-        short: "Implants dentaires, extraction des dents de sagesse, frénectomies, lésions de la bouche, infections buccales et chirurgie buccale et maxillo-faciale.",
+        short: "Implants dentaires, extraction des dents de sagesse, frénectomies, lésions de la bouche, infections buccales, nettoyage dentaire et chirurgie buccale et maxillo-faciale.",
         intro: "Nous remplaçons les dents manquantes et traitons les problèmes de la bouche et des mâchoires avec des techniques chirurgicales précises, toujours après une évaluation complète de votre cas.",
         procedures: [
           { name: "Implants dentaires", desc: "Racines artificielles placées dans l'os pour soutenir des couronnes ou des prothèses fixes, pour un résultat stable et naturel." },
@@ -2151,6 +2155,7 @@ const fr: Dict = {
           { name: "Frénectomie linguale", desc: "Libération du frein de la langue lorsqu'il est court et limite ses mouvements." },
           { name: "Lésions de la bouche", desc: "Boules, taches ou plaies sur la gencive, le palais, la langue ou les lèvres : évaluation et biopsie.", kw: "boule bosse plaie aphte ulcere tache gencive palais langue levre joue blessure biopsie kyste" },
           { name: "Infections buccales", desc: "Infections de la bouche et complications après une extraction : douleur qui ne passe pas, gonflement, pus ou mauvais goût.", kw: "infection abcès pus gonflement gonflé inflammation alvéolite douleur après extraction dent arrachée dent de sagesse mauvais goût mauvaise odeur antibiotique" },
+          { name: "Nettoyage dentaire", desc: "Élimine le tartre et la plaque et laisse des dents polies et des gencives plus saines. Si vous venez seulement pour le nettoyage, pas de frais de consultation.", kw: "nettoyage détartrage tartre plaque prophylaxie mauvaise haleine gencives qui saignent polissage taches café" },
         ],
       },
       {
@@ -2576,7 +2581,7 @@ const fr: Dict = {
     },
     services: [
       { id: "implantes", name: "Implants dentaires" },
-      { id: "cirugia-oral", name: "Chirurgie buccale et dents de sagesse" },
+      { id: "cirugia-oral", name: "Chirurgie buccale, dents de sagesse et nettoyage dentaire" },
       { id: "estetica-facial", name: "Chirurgie esthétique du visage" },
       { id: "medicina-estetica", name: "Médecine esthétique (Botox, injections, PRP)" },
       { id: "reconstructiva", name: "Chirurgie reconstructive" },
@@ -2611,6 +2616,7 @@ const fr: Dict = {
     nudgeText: "Pas d'horaires habituels ce jour-là, mais vous pouvez le demander. Nous confirmons si la docteure a de la place.",
     nudgeToday: "Plus d'horaires habituels aujourd'hui, mais vous pouvez en demander un cet après-midi. Nous confirmons si la docteure a de la place.",
     nudgeBtn: "Demander ce jour",
+    cleanOnly: "Nettoyage dentaire seul : réservé directement, sans consultation. Vous ne payez que le nettoyage (RD$3,500).",
     fromPlan: "Plan recommandé",
     planNotes: "Le plan « {plan} » m'intéresse.",
     birth: "Date de naissance",

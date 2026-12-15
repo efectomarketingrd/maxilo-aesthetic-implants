@@ -1636,6 +1636,72 @@ function InfectionDiagram({ labels }: { labels: ArtLabel[] }) {
   );
 }
 
+// Limpieza dental: dos dientes con sarro en el borde de la encía (inflamada); la punta del ultrasonido pasa a lo largo,
+// el sarro desaparece, la encía se desinflama y los dientes brillan.
+function CleaningDiagram({ labels }: { labels: ArtLabel[] }) {
+  const tartar = [
+    { x: 58, o: 2.0 },
+    { x: 84, o: 2.3 },
+    { x: 142, o: 2.8 },
+    { x: 168, o: 3.1 },
+  ];
+  return (
+    <svg className="tx-svg" viewBox="0 56 374 240" role="img" aria-label={aria(labels)}>
+      <defs>
+        <linearGradient id="txTooth6" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#f1e9da" />
+        </linearGradient>
+      </defs>
+
+      {/* dientes */}
+      <g className="tx-in" style={css({ "--d": 0 })}>
+        <path d={MOLAR} transform="translate(46 92) scale(1.1)" fill="url(#txTooth6)" stroke="#d8c39b" strokeWidth="1.8" />
+        <path d={MOLAR} transform="translate(130 92) scale(1.1)" fill="url(#txTooth6)" stroke="#d8c39b" strokeWidth="1.8" />
+      </g>
+
+      {/* encía: sana debajo; la capa roja (inflamada) se apaga al final */}
+      <g className="tx-in" style={css({ "--d": 0.2 })}>
+        <path d="M10 160 C 30 146, 50 144, 71 150 C 92 144, 112 144, 113 152 C 134 144, 154 144, 155 150 C 176 144, 200 146, 230 158 V 290 H 10 Z" fill="#efc9bf" />
+        <path className="tx-inflam" d="M10 160 C 30 146, 50 144, 71 150 C 92 144, 112 144, 113 152 C 134 144, 154 144, 155 150 C 176 144, 200 146, 230 158 V 290 H 10 Z" fill="#e0897e" />
+      </g>
+
+      {/* sarro en el borde de la encía */}
+      {tartar.map((t) => (
+        <ellipse key={t.x} className="tx-tartar" style={css({ "--o": t.o })} cx={t.x} cy="149" rx="11" ry="5.5" fill="#d8c174" stroke="#c4aa5c" strokeWidth="1" />
+      ))}
+
+      {/* punta del ultrasonido que recorre el borde */}
+      <g transform="translate(52 146)">
+        <g className="tx-scaler">
+          <path d="M0 0 Q 4 -10 10 -14 L 62 -74" fill="none" stroke="#253035" strokeWidth="3" strokeLinecap="round" />
+          <path d="M52 -62 L 78 -92" stroke="#253035" strokeWidth="9" strokeLinecap="round" />
+          <circle cx="0" cy="0" r="3" fill="#be9d61" />
+        </g>
+      </g>
+
+      {/* brillo final */}
+      {[
+        { x: 76, y: 112 },
+        { x: 160, y: 108 },
+        { x: 104, y: 128 },
+      ].map((p, k) => (
+        <path key={k} className="tx-shine" style={css({ "--k": k })} d={`M${p.x} ${p.y - 8} L ${p.x + 2} ${p.y - 2} L ${p.x + 8} ${p.y} L ${p.x + 2} ${p.y + 2} L ${p.x} ${p.y + 8} L ${p.x - 2} ${p.y + 2} L ${p.x - 8} ${p.y} L ${p.x - 2} ${p.y - 2} Z`} fill="#be9d61" />
+      ))}
+
+      <Labels
+        labels={labels}
+        items={[
+          { d: "M200 100 H226", x: 200, y: 100, ly: 100, t: 1.8 },
+          { d: "M150 112 L 206 148 H226", x: 150, y: 112, ly: 148, t: 4.2 },
+          { d: "M168 149 L 206 196 H226", x: 168, y: 149, ly: 196, t: 0.9 },
+          { d: "M150 230 L 206 244 H226", x: 150, y: 230, ly: 244, t: 3.4 },
+        ]}
+      />
+    </svg>
+  );
+}
+
 const arts: Record<string, (p: { labels: ArtLabel[] }) => React.ReactElement> = {
   "implantes-dentales": ImplantDiagram,
   "extraccion-cordales": WisdomDiagram,
@@ -1644,6 +1710,7 @@ const arts: Record<string, (p: { labels: ArtLabel[] }) => React.ReactElement> = 
   "frenilectomia-lingual": TongueFrenumDiagram,
   "lesiones-en-la-boca": MouthLesionDiagram,
   "procesos-infecciosos": InfectionDiagram,
+  "limpieza-dental": CleaningDiagram,
   "lipopapada-perfilamiento-mandibular": DoubleChinDiagram,
   platismoplastia: NeckBandsDiagram,
   blefaroplastia: EyelidDiagram,

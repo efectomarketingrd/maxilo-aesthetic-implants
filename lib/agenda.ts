@@ -78,6 +78,7 @@ export const agenda = {
   lobulePrice: 10000,
   frenLabPrice: 15000, // frenilectomía labial, por frenillo (superior o inferior)
   frenLingPrice: 25000, // frenilectomía lingual
+  cleanPrice: 3500, // limpieza dental (sola: sin costo de consulta)
   wartPrice: 8000,
 
   // PRP capilar: precio por sesión y planes (los planes se pagan completos al inicio)
