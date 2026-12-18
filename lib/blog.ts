@@ -82,7 +82,7 @@ const basePosts: Post[] = [
   {
     slug: "irrigador-dental-portatil-para-que-sirve-beneficios",
     date: "2026-12-18",
-    cover: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZ8my4o5R9prXx0ZTCU28u6qVU/hf_20261218_193407_3f789844-cd02-4147-8d69-e130e6fad93d.png", // Higgsfield, 18 dic 2026 (irrigador genérico sin marca, bodegón; variante 1 provisional hasta que Omar elija)
+    cover: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZ8my4o5R9prXx0ZTCU28u6qVU/hf_20261218_193407_3f789844-cd02-4147-8d69-e130e6fad93d.png", // Higgsfield, 18 dic 2026 (irrigador genérico sin marca, bodegón; variante 1 elegida por Omar)
     service: "implantes-cirugia-oral",
     readMinutes: 6,
     es: {
