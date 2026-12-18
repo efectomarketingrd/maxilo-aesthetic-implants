@@ -576,3 +576,117 @@ export function BlogEyes({ items, helpLabel }: { items: EyeType[]; helpLabel: st
     </InView>
   );
 }
+
+// Irrigador dental: corte de dos dientes con la encía; la boquilla entra, el chorro a pulsos
+// arrastra los restos entre los dientes, la encía se desinflama y queda el brillo. Ciclo de 10 s.
+export function BlogIrrigator({ legend, caption }: { legend: string[]; caption: string }) {
+  const crown = (x: number) => `M${x} 122 C${x - 2} 92 ${x - 2} 62 ${x + 8} 46 C${x + 18} 30 ${x + 62} 30 ${x + 72} 46 C${x + 82} 62 ${x + 82} 92 ${x + 80} 122 Z`;
+  return (
+    <InView className="bb-irr">
+      <figure className="bb-irr__fig">
+        <svg viewBox="40 14 260 150" role="img" aria-label={caption}>
+          <defs>
+            <filter id="bbIrrBlur" x="-20%" y="-80%" width="140%" height="260%">
+              <feGaussianBlur stdDeviation="2.4" />
+            </filter>
+            <linearGradient id="bbIrrTooth" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="1" stopColor="#efe8dc" />
+            </linearGradient>
+          </defs>
+          <path d={crown(72)} fill="url(#bbIrrTooth)" stroke="#d8c39b" strokeWidth="1.6" />
+          <path d={crown(170)} fill="url(#bbIrrTooth)" stroke="#d8c39b" strokeWidth="1.6" />
+          {/* placa en el borde de la encía y entre los dientes */}
+          <g className="bb-irr__debris" fill="#d6b65a">
+            {[
+              [158, 104, 5, 4],
+              [166, 110, 4, 3],
+              [152, 114, 4, 3],
+              [138, 118, 5, 2.6],
+              [184, 118, 5, 2.6],
+              [161, 96, 3, 2.6],
+            ].map(([cx, cy, rx, ry], k) => (
+              <ellipse key={k} cx={cx} cy={cy} rx={rx} ry={ry} style={{ "--k": k } as React.CSSProperties} />
+            ))}
+          </g>
+          {/* encía con la papila entre los dientes */}
+          <path d="M44 124 Q100 112 140 118 Q154 120 161 104 Q168 120 182 118 Q222 112 296 124 L296 210 L44 210 Z" fill="#e9a5a0" />
+          <path className="bb-irr__inflam" d="M112 121 Q136 115 150 116 Q156 112 161 106 Q166 112 172 116 Q186 115 210 121" fill="none" stroke="#d1544b" strokeWidth="9" strokeLinecap="round" filter="url(#bbIrrBlur)" />
+          <path d="M44 150 Q170 136 296 150" fill="none" stroke="#d98d87" strokeWidth="1.2" opacity=".6" />
+          {/* boquilla y chorro */}
+          <g className="bb-irr__tool">
+            <path d="M300 2 L214 70" stroke="#253035" strokeWidth="16" strokeLinecap="round" />
+            <path d="M218 67 L184 92" stroke="#f8f6f2" strokeWidth="6" strokeLinecap="round" />
+            <path d="M218 67 L184 92" stroke="#be9d61" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity=".8" />
+            <circle cx="262" cy="32" r="3.4" fill="#be9d61" />
+            <path className="bb-irr__jet" d="M183 93 L162 106" stroke="#7cc3e6" strokeWidth="4" strokeLinecap="round" strokeDasharray="5 5" />
+          </g>
+          <g className="bb-irr__drops" fill="#7cc3e6">
+            <circle cx="150" cy="100" r="2" style={{ "--k": 0 } as React.CSSProperties} />
+            <circle cx="172" cy="98" r="1.6" style={{ "--k": 1 } as React.CSSProperties} />
+            <circle cx="146" cy="108" r="1.4" style={{ "--k": 2 } as React.CSSProperties} />
+          </g>
+          <g className="bb-irr__shine" fill="#be9d61">
+            <path d="M104 52 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" style={{ "--k": 0 } as React.CSSProperties} />
+            <path d="M226 58 l2.4 5.6 5.6 2.4 -5.6 2.4 -2.4 5.6 -2.4 -5.6 -5.6 -2.4 5.6 -2.4z" style={{ "--k": 1 } as React.CSSProperties} />
+          </g>
+        </svg>
+      </figure>
+      <div className="bb-irr__legend">
+        <ol>
+          {legend.map((z, k) => (
+            <li key={z} style={{ "--k": k } as React.CSSProperties}>
+              <span>{k + 1}</span>
+              {z}
+            </li>
+          ))}
+        </ol>
+        <figcaption>{caption}</figcaption>
+      </div>
+    </InView>
+  );
+}
+
+// Portátil o de sobremesa: dos tarjetas con su dibujo; la recomendada lleva una etiqueta.
+type VsSide = { t: string; s: string; items: string[]; badge?: string; con?: string };
+export function BlogVs({ a, b }: { a: VsSide; b: VsSide }) {
+  const icon = (kind: "hand" | "desk") =>
+    kind === "hand" ? (
+      <svg viewBox="0 0 60 80" aria-hidden="true">
+        <rect x="20" y="30" width="20" height="44" rx="9" fill="#253035" />
+        <rect x="22" y="52" width="16" height="18" rx="6" fill="#7cc3e6" opacity=".55" />
+        <path d="M30 30 L30 12" stroke="#f8f6f2" strokeWidth="4" strokeLinecap="round" />
+        <path d="M30 30 L30 12" stroke="#be9d61" strokeWidth="1" fill="none" />
+        <circle cx="30" cy="40" r="2.6" fill="#be9d61" />
+        <path className="bb-vs__jet" d="M30 10 L30 2" stroke="#7cc3e6" strokeWidth="3" strokeLinecap="round" strokeDasharray="3 3" />
+      </svg>
+    ) : (
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <rect x="8" y="40" width="40" height="34" rx="7" fill="#253035" />
+        <rect x="12" y="18" width="32" height="24" rx="5" fill="#7cc3e6" opacity=".5" />
+        <circle cx="28" cy="58" r="4" fill="#be9d61" />
+        <path d="M48 62 C60 62 62 50 62 40" stroke="#9aa5aa" strokeWidth="2" fill="none" />
+        <rect x="57" y="22" width="10" height="20" rx="4" fill="#253035" />
+        <path d="M62 22 L62 10" stroke="#f8f6f2" strokeWidth="3" strokeLinecap="round" />
+        <path className="bb-vs__jet" d="M62 8 L62 2" stroke="#7cc3e6" strokeWidth="3" strokeLinecap="round" strokeDasharray="3 3" />
+      </svg>
+    );
+  return (
+    <InView className="bb-vs">
+      {([a, b] as VsSide[]).map((x, k) => (
+        <div key={x.t} className={`bb-vs__card${x.badge ? " is-pick" : ""}`} style={{ "--k": k } as React.CSSProperties}>
+          {x.badge && <span className="bb-vs__badge">{x.badge}</span>}
+          <div className="bb-vs__ic">{icon(k === 0 ? "hand" : "desk")}</div>
+          <h3 className="bb-vs__t">{x.t}</h3>
+          <p className="bb-vs__s">{x.s}</p>
+          <ul>
+            {x.items.map((i) => (
+              <li key={i}>{i}</li>
+            ))}
+            {x.con && <li className="is-con">{x.con}</li>}
+          </ul>
+        </div>
+      ))}
+    </InView>
+  );
+}

@@ -19880,3 +19880,257 @@ body:has(.mc) .wa-float {
   line-height: 1.45;
   color: var(--slate);
 }
+
+/* ===== Blog: irrigador dental (BlogIrrigator) ===== */
+.bb-irr {
+  display: grid;
+  gap: 14px;
+  margin: 1.6em 0;
+  padding: 18px;
+  border-radius: 22px;
+  background: var(--ivory);
+}
+.bb-irr__fig {
+  margin: 0;
+}
+.bb-irr__fig svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+}
+.bb-irr ol {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bb-irr li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+  font-size: 0.86rem;
+  color: var(--slate) !important;
+}
+.bb-irr li span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--slate);
+  color: var(--gold-soft, #d8c39b);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.bb-irr figcaption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #5b666b;
+}
+.bb-irr__inflam {
+  opacity: 0;
+}
+.bb-irr__drops circle,
+.bb-irr__shine path {
+  opacity: 0;
+}
+.bb-irr.js-anim .bb-irr__inflam {
+  opacity: 0.7;
+}
+.bb-irr.js-anim .bb-irr__tool {
+  opacity: 0;
+}
+.bb-irr.js-anim li {
+  opacity: 0;
+}
+.bb-irr.is-in .bb-irr__tool {
+  animation: bb-irr-tool 10s ease-in-out infinite;
+}
+.bb-irr.is-in .bb-irr__jet {
+  animation: bb-irr-jet 10s linear infinite, bb-irr-dash 0.45s linear infinite;
+}
+.bb-irr.is-in .bb-irr__debris ellipse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bb-irr-wash 10s ease-in infinite;
+  animation-delay: calc(var(--k) * 0.35s);
+}
+.bb-irr.is-in .bb-irr__inflam {
+  animation: bb-irr-calm 10s ease-in-out infinite;
+}
+.bb-irr.is-in .bb-irr__drops circle {
+  animation: bb-irr-drop 10s ease-out infinite;
+  animation-delay: calc(var(--k) * 0.3s);
+}
+.bb-irr.is-in .bb-irr__shine path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bb-irr-shine 10s ease-out infinite;
+  animation-delay: calc(var(--k) * 0.3s);
+}
+.bb-irr.is-in li {
+  animation: bb-irr-li 0.6s ease-out both;
+  animation-delay: calc(0.6s + var(--k) * 0.9s);
+}
+@keyframes bb-irr-tool {
+  0% { opacity: 0; transform: translate(40px, -30px); }
+  8%, 82% { opacity: 1; transform: none; }
+  92%, 100% { opacity: 0; transform: translate(40px, -30px); }
+}
+@keyframes bb-irr-jet {
+  0%, 10% { opacity: 0; }
+  13%, 70% { opacity: 1; }
+  74%, 100% { opacity: 0; }
+}
+@keyframes bb-irr-dash {
+  to { stroke-dashoffset: -10; }
+}
+@keyframes bb-irr-wash {
+  0%, 18% { opacity: 1; transform: none; }
+  34%, 92% { opacity: 0; transform: translate(-6px, 14px) scale(0.4); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes bb-irr-calm {
+  0%, 30% { opacity: 0.7; }
+  62%, 92% { opacity: 0; }
+  100% { opacity: 0.7; }
+}
+@keyframes bb-irr-drop {
+  0%, 16% { opacity: 0; transform: none; }
+  22% { opacity: 1; }
+  40%, 100% { opacity: 0; transform: translateY(-14px); }
+}
+@keyframes bb-irr-shine {
+  0%, 72% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  78% { opacity: 1; transform: scale(1.1) rotate(20deg); }
+  88% { opacity: 1; transform: scale(1) rotate(30deg); }
+  94%, 100% { opacity: 0; }
+}
+@keyframes bb-irr-li {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (min-width: 720px) {
+  .bb-irr {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-irr.is-in .bb-irr__tool,
+  .bb-irr.is-in .bb-irr__jet,
+  .bb-irr.is-in .bb-irr__debris ellipse,
+  .bb-irr.is-in .bb-irr__inflam,
+  .bb-irr.is-in .bb-irr__drops circle,
+  .bb-irr.is-in .bb-irr__shine path,
+  .bb-irr.is-in li {
+    animation: none;
+  }
+  .bb-irr.js-anim .bb-irr__tool,
+  .bb-irr.js-anim li,
+  .bb-irr .bb-irr__shine path {
+    opacity: 1;
+  }
+  .bb-irr.js-anim .bb-irr__inflam,
+  .bb-irr .bb-irr__debris {
+    opacity: 0;
+  }
+}
+
+/* ===== Blog: portátil o de sobremesa (BlogVs) ===== */
+.bb-vs {
+  display: grid;
+  gap: 14px;
+  margin: 1.6em 0;
+}
+.bb-vs__card {
+  position: relative;
+  padding: 18px 18px 14px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(37, 48, 53, 0.1);
+}
+.bb-vs__card.is-pick {
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+.bb-vs__badge {
+  position: absolute;
+  top: -11px;
+  right: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--slate);
+  color: #d8c39b;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.bb-vs__ic svg {
+  display: block;
+  height: 64px;
+  width: auto;
+}
+.bb-vs h3.bb-vs__t {
+  margin: 8px 0 2px;
+  font-size: 1rem;
+}
+.bb-vs__s {
+  margin: 0 0 8px !important;
+  font-size: 0.84rem !important;
+  color: #5b666b !important;
+}
+.bb-vs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bb-vs li {
+  position: relative;
+  margin: 0 0 6px !important;
+  padding-left: 22px;
+  font-size: 0.86rem;
+}
+.bb-vs li.is-con {
+  color: #5b666b;
+}
+.bb-vs li.is-con::before {
+  content: "–";
+  color: #5b666b;
+}
+.bb-vs li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #86672f;
+  font-weight: 700;
+}
+.bb-vs.js-anim .bb-vs__card {
+  opacity: 0;
+}
+.bb-vs.is-in .bb-vs__card {
+  animation: bb-irr-li 0.7s ease-out both;
+  animation-delay: calc(var(--k) * 0.25s);
+}
+.bb-vs.is-in .bb-vs__jet {
+  animation: bb-irr-dash 0.45s linear infinite;
+}
+@media (min-width: 640px) {
+  .bb-vs {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-vs.is-in .bb-vs__card,
+  .bb-vs.is-in .bb-vs__jet {
+    animation: none;
+  }
+  .bb-vs.js-anim .bb-vs__card {
+    opacity: 1;
+  }
+}

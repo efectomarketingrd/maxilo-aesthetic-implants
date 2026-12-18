@@ -7,7 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Arrow, WaIcon } from "@/components/Icons";
 import TreatmentVisual from "@/components/TreatmentVisual";
-import { BlogEyes, BlogSkinPlan, BlogChecklist, BlogCustomImplant, BlogRecovery, BlogDoc, BlogCompare, BlogFaq, BlogMap, BlogPoints, BlogRefs, BlogTimeline } from "@/components/BlogBlocks";
+import { BlogIrrigator, BlogVs, BlogEyes, BlogSkinPlan, BlogChecklist, BlogCustomImplant, BlogRecovery, BlogDoc, BlogCompare, BlogFaq, BlogMap, BlogPoints, BlogRefs, BlogTimeline } from "@/components/BlogBlocks";
 import { dictionaries } from "@/lib/content";
 import { findPost, formatDate, posts, postsFor, type Block } from "@/lib/blog";
 import { bookingHref, findTreatment } from "@/lib/treatments";
@@ -39,6 +39,8 @@ function Render({ b, t, lang }: { b: Block; t: (typeof dictionaries)["es"]; lang
   if ("timeline" in b) return <BlogTimeline steps={b.timeline} />;
   if ("skin" in b) return <BlogSkinPlan {...b.skin} />;
   if ("eyes" in b) return <BlogEyes items={b.eyes} helpLabel={b.helpLabel} />;
+  if ("irr" in b) return <BlogIrrigator {...b.irr} />;
+  if ("vs" in b) return <BlogVs {...b.vs} />;
   if ("tv" in b) return <TreatmentVisual slug={b.tv} labels={b.labels} caption={b.caption} />;
   if ("recovery" in b) return <BlogRecovery {...b.recovery} />;
   if ("ci" in b) return <BlogCustomImplant kind={b.ci} labels={b.labels} caption={b.caption} />;

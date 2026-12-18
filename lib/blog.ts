@@ -28,6 +28,8 @@ import { dePosts } from "./blog-de";
 //   { skin: { phases, legend, caption } } → plan «Manchas y ojeras» en un rostro (manchas que se aclaran, ojeras que se rellenan)
 //   { eyes: [{ t, s, help }] x3, helpLabel } → los 3 tipos de ojeras (pigmentadas, vasculares, hundidas)
 //   { tv: "prp-facial", labels, caption } → infografía animada de un tratamiento (la misma de su página)
+//   { irr: { legend, caption } } → irrigador dental animado (chorro entre dos dientes, restos que salen, encía que se calma)
+//   { vs: { a, b } } → dos tarjetas para comparar (a = portátil, b = de sobremesa; badge opcional en la recomendada)
 //   doc.plan → el botón Agendar abre la agenda con un plan recomendado (/agendar?plan=…)
 
 type Pair = { t: string; d: string };
@@ -48,6 +50,8 @@ export type Block =
   | { skin: { phases: string[]; legend: string[]; caption: string } }
   | { eyes: { t: string; s: string; help: string }[]; helpLabel: string }
   | { tv: string; labels: { t: string; s: string }[]; caption: string }
+  | { irr: { legend: string[]; caption: string } }
+  | { vs: { a: { t: string; s: string; items: string[]; badge?: string; con?: string }; b: { t: string; s: string; items: string[]; badge?: string; con?: string } } }
   | { doc: { eyebrow: string; name: string; role: string; text: string; chips: string[]; book: string; more: string; service: ServiceSlug; slug: string; plan?: string } };
 
 export type CheckIcon = "person" | "box" | "clipboard" | "clinic" | "tag" | "calendar";
@@ -73,6 +77,185 @@ export type Post = {
 };
 
 const basePosts: Post[] = [
+  // Texto para revisión de la doctora (18 dic 2026). Solo ES/EN hasta que ella lo apruebe; luego FR/IT/DE.
+  // Sin marcas hasta cerrar el acuerdo con el distribuidor; cuando haya unidades, añadir «Disponible en la clínica».
+  {
+    slug: "irrigador-dental-portatil-para-que-sirve-beneficios",
+    date: "2026-12-18",
+    cover: "https://d8j0ntlcm91z4.cloudfront.net/user_3LZ8my4o5R9prXx0ZTCU28u6qVU/hf_20261218_193407_3f789844-cd02-4147-8d69-e130e6fad93d.png", // Higgsfield, 18 dic 2026 (irrigador genérico sin marca, bodegón; variante 1 provisional hasta que Omar elija)
+    service: "implantes-cirugia-oral",
+    readMinutes: 6,
+    es: {
+      title: "Irrigador dental portátil: qué es, para qué sirve y quién lo necesita",
+      excerpt: "Cómo limpia el irrigador entre los dientes y bajo la encía, qué dicen los estudios, si conviene portátil o de sobremesa, y cómo usarlo bien en cinco pasos.",
+      category: "Higiene oral",
+      body: [
+        { p: "El cepillo limpia muy bien las caras de los dientes, pero no llega bien a los espacios entre ellos ni al borde de la encía, que es justo donde empiezan la inflamación, el sangrado y el mal aliento. El hilo dental ayuda, pero a muchas personas les cuesta usarlo todos los días. El irrigador dental es una forma más cómoda de limpiar esas zonas." },
+        { irr: { legend: ["Un chorro de agua a pulsos entra entre los dientes", "Arrastra los restos de comida y la placa blanda", "La encía se desinflama y sangra menos"], caption: "El irrigador limpia donde el cepillo no llega: entre los dientes y bajo el borde de la encía." } },
+        { h: "¿Qué es un irrigador dental?" },
+        { p: "Es un aparato que lanza un chorro fino de agua a pulsos. Usted lo pasa por el borde de la encía y entre los dientes, y el agua arrastra los restos de comida y la placa blanda. También masajea la encía. Se usa junto con el cepillo, no en su lugar." },
+        { h: "Lo que dicen los estudios" },
+        {
+          points: [
+            { t: "Encías más sanas", d: "En un estudio con personas con gingivitis moderada, después de 4 semanas el irrigador redujo el sangrado de las encías más que el cepillo interdental.", ic: "shield" },
+            { t: "Alrededor de los implantes", d: "Una revisión de estudios de 2025 encontró que el cepillado más el irrigador controla mejor la placa y la inflamación alrededor de los implantes que el cepillado solo.", ic: "anatomy" },
+            { t: "Un complemento, no un sustituto", d: "No todos los estudios encuentran la misma diferencia. Lo que sí está claro es que funciona como ayuda del cepillado, nunca como reemplazo.", ic: "face" },
+          ],
+        },
+        { tip: "El irrigador no elimina el sarro que ya está duro. Eso solo se quita en la limpieza dental en la clínica. Lo que hace el irrigador es ayudar a que se forme menos entre una limpieza y otra." },
+        { h: "¿Para quién es especialmente útil?" },
+        {
+          ul: [
+            "Personas con implantes dentales, coronas o puentes, donde la comida se queda atrapada con facilidad.",
+            "Personas con brackets o retenedores.",
+            "Quien tiene encías que sangran o se inflaman.",
+            "Quien no logra usar el hilo dental todos los días, o tiene poca destreza en las manos.",
+            "Quien viaja a menudo: los portátiles caben en el equipaje.",
+          ],
+        },
+        { h: "¿Portátil o de sobremesa?" },
+        {
+          vs: {
+            a: { t: "Portátil (inalámbrico)", s: "Recargable, del tamaño de un cepillo eléctrico.", badge: "Suficiente para la mayoría", items: ["Ocupa poco espacio en el baño", "Se puede usar en la ducha", "Ideal para viajar" ], con: "Depósito pequeño: a veces hay que rellenarlo a mitad de uso" },
+            b: { t: "De sobremesa", s: "Se conecta a la corriente y tiene un depósito grande.", items: ["Más niveles de presión", "Depósito grande, sin rellenar", "Bueno para varias personas en casa" ], con: "Ocupa más espacio y no es para viajar" },
+          },
+        },
+        { h: "Cómo usarlo bien en 5 pasos" },
+        {
+          timeline: [
+            { t: "Llene el depósito", d: "Con agua tibia. Si la doctora se lo indica, puede añadir un enjuague." },
+            { t: "Empiece suave", d: "Use la presión más baja los primeros días y súbala poco a poco." },
+            { t: "Inclínese sobre el lavamanos", d: "Ponga la boquilla en la boca antes de encender y deje la boca entreabierta para que el agua caiga." },
+            { t: "Recorra el borde de la encía", d: "Dirija el chorro a la línea de la encía y pare un segundo en cada espacio entre dientes, por fuera y por dentro." },
+            { t: "Una vez al día", d: "Lo ideal es por la noche, junto con el cepillado. Todo toma uno o dos minutos." },
+          ],
+        },
+        {
+          compare: {
+            yes: { t: "Buenas prácticas", items: ["Cepillarse siempre, también con irrigador", "Limpiar y secar el depósito", "Cambiar la boquilla cada 3 a 6 meses", "Usar una boquilla para cada persona"] },
+            no: { t: "Errores comunes", items: ["Dejar de cepillarse porque «ya usa irrigador»", "Empezar con la presión al máximo", "Apuntar el chorro directo hacia dentro de la encía con fuerza", "Pensar que sustituye la limpieza en la clínica"] },
+          },
+        },
+        { tip: "Es normal que la encía sangre un poco los primeros días si estaba inflamada. Debe mejorar con el uso diario. Si el sangrado sigue después de dos semanas, coménteselo a la doctora." },
+        {
+          doc: {
+            eyebrow: "Higiene oral en Las Terrenas",
+            name: "Dra. Celia Hernández Mauricio",
+            role: "Cirujana maxilofacial · Maxilo Aesthetic Implants",
+            text: "En su limpieza dental le revisamos las encías, eliminamos el sarro y le recomendamos el irrigador y la boquilla que mejor le convienen, sobre todo si tiene implantes.",
+            chips: ["Limpieza dental · RD$3,500", "Sin consulta si es solo limpieza", "Puede ser el mismo día"],
+            book: "Agendar mi limpieza",
+            more: "Ver la limpieza dental",
+            service: "implantes-cirugia-oral",
+            slug: "limpieza-dental",
+          },
+        },
+        { h: "Preguntas frecuentes" },
+        {
+          faq: [
+            { q: "¿El irrigador reemplaza el hilo dental?", a: "Para muchas personas es una buena alternativa al hilo, sobre todo si no logran usarlo a diario o tienen implantes, puentes o brackets. Lo importante es limpiar entre los dientes todos los días con el método que usted sí va a usar. La doctora le indica qué le conviene." },
+            { q: "¿Duele?", a: "No debería. Si la encía está inflamada, empiece con la presión más baja. Las primeras veces puede sangrar un poco y eso mejora con el uso." },
+            { q: "¿Puedo usarlo si tengo implantes?", a: "Sí, y es especialmente útil alrededor de los implantes y las coronas. Use una presión baja o media y la boquilla que le recomiende la doctora." },
+            { q: "¿Se le puede poner enjuague bucal?", a: "Algunos modelos lo permiten, diluido en agua. Revise las instrucciones del aparato y pregúntele a la doctora antes de usar enjuagues con medicamento." },
+            { q: "¿Cada cuánto se cambia la boquilla?", a: "En general, cada 3 a 6 meses, o antes si se ve gastada. Cada persona debe tener su propia boquilla." },
+          ],
+        },
+        {
+          refs: [
+            { t: "Efficacy of oral irrigators compared to other interdental aids for managing peri-implant diseases: a systematic review. BDJ Open, 2025.", url: "https://pubmed.ncbi.nlm.nih.gov/39880827/" },
+            { t: "Efficacy of a water flosser compared to an interdental brush on gingival bleeding and gingival abrasion: a 4-week randomized controlled trial. Int J Dent Hyg, 2024.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11717974" },
+            { t: "Optimizing implant hygiene: the added value of interproximal cleaning devices around implant-supported restorations. Int J Implant Dent, 2025.", url: "https://pubmed.ncbi.nlm.nih.gov/41114861/" },
+            { t: "Oral irrigators: a scoping review of the literature. 2024.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11180943" },
+          ],
+        },
+      ],
+    },
+    en: {
+      title: "Portable water flosser: what it is, what it does and who needs one",
+      excerpt: "How a water flosser cleans between teeth and below the gumline, what the studies say, portable or countertop, and how to use it well in five steps.",
+      category: "Oral hygiene",
+      body: [
+        { p: "A toothbrush cleans the surfaces of the teeth very well, but it doesn't reach the spaces between them or the edge of the gum well, which is exactly where inflammation, bleeding and bad breath begin. Floss helps, but many people find it hard to use every day. A water flosser is a more comfortable way to clean those areas." },
+        { irr: { legend: ["A pulsing stream of water reaches between the teeth", "It flushes out food debris and soft plaque", "The gum calms down and bleeds less"], caption: "A water flosser cleans where the brush can't reach: between the teeth and below the gumline." } },
+        { h: "What is a water flosser?" },
+        { p: "It is a device that sends a thin, pulsing stream of water. You guide it along the gumline and between the teeth, and the water flushes out food debris and soft plaque. It also massages the gums. It is used together with your toothbrush, not instead of it." },
+        { h: "What the studies say" },
+        {
+          points: [
+            { t: "Healthier gums", d: "In a study of people with moderate gingivitis, after 4 weeks the water flosser reduced gum bleeding more than an interdental brush.", ic: "shield" },
+            { t: "Around implants", d: "A 2025 review of studies found that brushing plus a water flosser controls plaque and inflammation around implants better than brushing alone.", ic: "anatomy" },
+            { t: "An add-on, not a replacement", d: "Not every study finds the same difference. What is clear is that it works as a help to brushing, never as a replacement.", ic: "face" },
+          ],
+        },
+        { tip: "A water flosser does not remove tartar that has already hardened. That can only be removed with a dental cleaning at the clinic. What the water flosser does is help less of it build up between cleanings." },
+        { h: "Who benefits most?" },
+        {
+          ul: [
+            "People with dental implants, crowns or bridges, where food gets trapped easily.",
+            "People with braces or retainers.",
+            "Anyone whose gums bleed or get inflamed.",
+            "Anyone who can't manage to floss every day, or has limited hand dexterity.",
+            "Frequent travellers: portable models fit in your luggage.",
+          ],
+        },
+        { h: "Portable or countertop?" },
+        {
+          vs: {
+            a: { t: "Portable (cordless)", s: "Rechargeable, about the size of an electric toothbrush.", badge: "Enough for most people", items: ["Takes up little space in the bathroom", "Can be used in the shower", "Ideal for travel" ], con: "Small tank: sometimes you refill it halfway" },
+            b: { t: "Countertop", s: "Plugs into the wall and has a large tank.", items: ["More pressure settings", "Large tank, no refilling", "Good for several people at home" ], con: "Takes more space and isn't for travel" },
+          },
+        },
+        { h: "How to use it well in 5 steps" },
+        {
+          timeline: [
+            { t: "Fill the tank", d: "With lukewarm water. If the doctor recommends it, you can add a rinse." },
+            { t: "Start gently", d: "Use the lowest pressure for the first few days and increase it little by little." },
+            { t: "Lean over the sink", d: "Put the tip in your mouth before switching it on and keep your lips slightly open so the water can drain." },
+            { t: "Follow the gumline", d: "Aim the stream at the gumline and pause for a second at each space between the teeth, outside and inside." },
+            { t: "Once a day", d: "Ideally at night, together with brushing. It takes one or two minutes." },
+          ],
+        },
+        {
+          compare: {
+            yes: { t: "Good habits", items: ["Always brush, even with a water flosser", "Clean and dry the tank", "Replace the tip every 3 to 6 months", "One tip per person"] },
+            no: { t: "Common mistakes", items: ["Stopping brushing because you \"already use a water flosser\"", "Starting at maximum pressure", "Forcing the stream straight into the gum", "Thinking it replaces cleanings at the clinic"] },
+          },
+        },
+        { tip: "It's normal for the gums to bleed a little in the first days if they were inflamed. It should improve with daily use. If the bleeding continues after two weeks, tell the doctor." },
+        {
+          doc: {
+            eyebrow: "Oral hygiene in Las Terrenas",
+            name: "Dr. Celia Hernández Mauricio",
+            role: "Oral and maxillofacial surgeon · Maxilo Aesthetic Implants",
+            text: "At your dental cleaning we check your gums, remove tartar and recommend the water flosser and tip that suit you best, especially if you have implants.",
+            chips: ["Dental cleaning · RD$3,500", "No consultation fee for a cleaning only", "Same-day possible"],
+            book: "Book my cleaning",
+            more: "See dental cleaning",
+            service: "implantes-cirugia-oral",
+            slug: "limpieza-dental",
+          },
+        },
+        { h: "Frequently asked questions" },
+        {
+          faq: [
+            { q: "Does a water flosser replace dental floss?", a: "For many people it is a good alternative to floss, especially if they can't manage to floss daily or have implants, bridges or braces. What matters is cleaning between your teeth every day with the method you will actually use. The doctor will tell you what suits you." },
+            { q: "Does it hurt?", a: "It shouldn't. If your gums are inflamed, start at the lowest pressure. They may bleed a little the first few times, and that improves with use." },
+            { q: "Can I use it if I have implants?", a: "Yes, and it is especially useful around implants and crowns. Use low or medium pressure and the tip the doctor recommends." },
+            { q: "Can I put mouthwash in it?", a: "Some models allow it, diluted in water. Check the device instructions and ask the doctor before using medicated rinses." },
+            { q: "How often should I replace the tip?", a: "Generally every 3 to 6 months, or sooner if it looks worn. Each person should have their own tip." },
+          ],
+        },
+        {
+          refs: [
+            { t: "Efficacy of oral irrigators compared to other interdental aids for managing peri-implant diseases: a systematic review. BDJ Open, 2025.", url: "https://pubmed.ncbi.nlm.nih.gov/39880827/" },
+            { t: "Efficacy of a water flosser compared to an interdental brush on gingival bleeding and gingival abrasion: a 4-week randomized controlled trial. Int J Dent Hyg, 2024.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11717974" },
+            { t: "Optimizing implant hygiene: the added value of interproximal cleaning devices around implant-supported restorations. Int J Implant Dent, 2025.", url: "https://pubmed.ncbi.nlm.nih.gov/41114861/" },
+            { t: "Oral irrigators: a scoping review of the literature. 2024.", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11180943" },
+          ],
+        },
+      ],
+    },
+  },
   // Texto para revisión de la doctora (12 dic 2026). Solo ES/EN hasta que ella lo apruebe; luego FR/IT/DE.
   {
     slug: "manchas-melasma-ojeras-prp-facial-acido-hialuronico",
